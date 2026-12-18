@@ -8,9 +8,10 @@ Provides information about clinic services, horse profiles, service bookings, cu
 
 ## Tech Stack
 
-- Frontend: TBD
-- Backend: TBD
-- Database: TBD
+- Frontend: Next.js
+- Backend: NestJS
+- Database: PostgreSQL
+- Intended hosting: Hostinger, with deployment details pending confirmation
 
 ## Structure
 
@@ -18,3 +19,4 @@ Provides information about clinic services, horse profiles, service bookings, cu
 - `backend/` — APIs, business logic, and database layer
 - `docs/` — SRS, diagrams, and meeting notes
 - `assets/` — Shared project assets
+- `AGENTS.md` — Repository instructions for coding agents
