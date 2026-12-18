@@ -22,6 +22,7 @@ Use these files when requirements are unclear:
 - [SRS](docs/SRS/SRS.md): primary requirements document
 - [Platform Design](docs/diagrams/Platform%20Design.md): architecture and workflow diagrams
 - [Client Information Checklist](docs/SRS/Client%20Information%20Checklist.md): content and configuration inputs
+- [Open Questions](docs/Open%20Questions.md): unresolved clinic, operations, finance, and deployment decisions
 - [One-Month Delivery Plan](docs/plan/FLA%20Clinic%20-%20One-Month%20Delivery%20Plan.md): delivery schedule and open decisions
 - [Meeting minutes](docs/MOMs/FLA_Clinic_Meeting_Minutes_15-12-2026.md): decisions and unresolved clinic workflows
 - [Harness Engineering Guide](docs/Harness%20Engineering%20Guide.md): developer workflow, testing, CI, and diagnostics guidance
@@ -78,16 +79,21 @@ Both application directories are currently placeholders until implementation sta
 
 - Require a signed-in customer for bookings.
 - Treat clinic-owned catalogue horses separately from customer-registered horses; customer requests to publish a horse require clinic approval.
+- Customers cannot edit registered horse details directly; route changes through administrator-reviewed update requests.
 - Show no more than five pedigree generations.
 - Use 15-minute slots during clinic-configured consultation hours. Boarding and teasing use flexible requested dates and durations.
 - Do not treat overlapping bookings for the same stallion as a conflict. Do not invent a mare-conflict rule; it remains unresolved.
+- Do not enforce a general daily service-capacity cap; apply only clinic-approved service-specific restrictions.
 - Validate booking data before saving or processing.
 - Preserve booked prices when catalogue prices change later.
 - Treat payment status, booking status, and service tracking as separate states.
-- Apply clinic working hours, appointment availability, and service capacity.
+- Apply clinic working hours and consultation availability.
 - Hide optional service steps that do not apply, such as transport-only steps.
-- Support full and installment payments; follow clinic and accounting approval for installment terms.
+- Support full payments and installments through the selected external installment provider. Provider rules determine eligibility; the project does not manage or collect installments.
 - Use WhatsApp as the primary customer notification and communication channel.
+- In-website notifications may also be provided.
+- The project team defines the three administrative permission levels.
+- The project team translates clinic-provided content into English; the clinic reviews and approves translations.
 - Keep service tracking updates text-only; staff may select a predefined status or enter text.
 - Do not implement online auction, bidding, or sales transactions. Event and auction information is published as announcements only.
 - Do not migrate historical bookings; records begin at platform launch.
@@ -96,9 +102,9 @@ Both application directories are currently placeholders until implementation sta
 ## Media Rules
 
 - Attach horse video files to horse profiles; do not use YouTube embeds, external video links, or on-site video players.
-- General clinic videos belong in FLA Clinic News.
+- Keep the Media Library independent from FLA Clinic News. Horse videos may appear in both the library and their horse profiles; general clinic videos may appear in FLA Clinic News.
 - Confirm file sizes, storage limits, and the horse-video presentation method before implementation.
-- Articles may be deferred or omitted from the initial release.
+- Educational articles, FAQs, and general educational content are postponed.
 
 ## Development Guidelines
 

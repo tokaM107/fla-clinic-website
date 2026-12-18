@@ -1,6 +1,6 @@
 # Clinic FLA Platform Design
 
-**Version:** 1.2 — Updated by Ghada following the 15 December 2026 clinic meeting
+**Version:** 1.3 — Updated following the consolidated project requirements
 
 **Date:** 18 December 2026
 
@@ -38,7 +38,10 @@ flowchart TB
 
     DB[(PostgreSQL database)]
     PAY[Online payment gateway]
-    NOTIFY[WhatsApp notifications<br/>Primary channel]
+    INSTALL[External installment provider]
+    NOTIFY[Customer notification handling]
+    WA[WhatsApp provider<br/>Primary channel]
+    INAPP[In-website notifications<br/>Optional]
 
     V --> PUB
     C --> PUB
@@ -57,7 +60,11 @@ flowchart TB
     SEC --> DB
     BOOK --> PAY
     SEC --> PAY
-    SEC --> NOTIFY
+    PAY --> INSTALL
+    BOOK --> NOTIFY
+    NOTIFY --> WA
+    NOTIFY --> INAPP
+    INAPP --> DB
 ```
 
 ### Architecture Layers
@@ -75,6 +82,8 @@ flowchart TB
    - Admin dashboard
    - Horse profiles, pedigree views, and comparison
    - Services and booking flows
+   - Independent Media Library
+   - FLA Clinic News
 
 3. **Backend**
    - Authentication and authorization
@@ -103,7 +112,7 @@ flowchart LR
     A[System administrator]
 
     V --> V1[Browse services<br/>View horses and pedigrees<br/>Compare horses<br/>Read FLA Clinic News]
-    C --> C1[Sign in to book and pay<br/>Track horses at the clinic<br/>Manage registered horses and bookings]
+    C --> C1[Sign in to book and pay<br/>Track horses at the clinic<br/>Request horse detail changes<br/>Manage bookings]
     T --> T1[Manage bookings and status<br/>Manage services and prices<br/>Manage horses and content<br/>Manage customers]
     A --> A1[Manage users and roles<br/>Manage all dashboard areas]
 ```
@@ -112,8 +121,9 @@ The permission model is additive:
 
 - Customer permissions include visitor permissions.
 - Clinic team permissions include operational booking, customer, horse, service, and content management.
-- The admin dashboard must support three administrative levels. Exact role names and permissions remain to be confirmed by the clinic; one person currently administers the website.
+- The admin dashboard must support three administrative levels. The project team defines the exact roles and permissions; one person currently administers the website.
 - Customers must sign in before booking. They can register their horses for services; those records are not automatically public.
+- Customers cannot directly edit registered horse details; they submit update requests for administrative review.
 - Public stallion and mare catalogue records are clinic-owned. A customer's request to publish their own horse requires clinic review and approval.
 
 ## 3. Booking Flow
@@ -124,8 +134,11 @@ flowchart TD
     LOGIN[Sign in or register]
     SERVICE[Choose service]
     MODE{Selected service}
-    CONSULT[Choose an available<br/>15-minute consultation slot]
-    BOARDING[Request flexible date<br/>and duration for boarding/teasing]
+    APPOINTMENT[Choose an available<br/>15-minute appointment slot]
+    BREEDING[Provide relevant mare,<br/>stallion, or both]
+    BOARDING[Request flexible start date<br/>and duration for boarding/teasing]
+    REQUEST[Submit horse, location,<br/>and service details]
+    CLINIC_REVIEW[Clinic confirms arrangements,<br/>schedule, and applicable costs]
     HORSE[Choose horse<br/>if required]
     PACKAGE[Choose package]
     LOCATION[Set horse location<br/>transport or delivery only]
@@ -139,14 +152,18 @@ flowchart TD
     START --> LOGIN
     LOGIN --> SERVICE
     SERVICE --> MODE
-    MODE -->|Consultation| CONSULT
-    MODE -->|Boarding or teasing| BOARDING
-    MODE -->|Other service| HORSE
-    CONSULT --> HORSE
+    MODE -->|Appointment-based| APPOINTMENT
+    MODE -->|Breeding and reproduction| BREEDING
+    MODE -->|Flexible-duration| BOARDING
+    MODE -->|Request-based| REQUEST
+    APPOINTMENT --> HORSE
+    BREEDING --> HORSE
     BOARDING --> HORSE
     HORSE --> PACKAGE
     PACKAGE --> LOCATION
     LOCATION --> REVIEW
+    REQUEST --> CLINIC_REVIEW
+    CLINIC_REVIEW --> REVIEW
     REVIEW --> PAYMENT
     PAYMENT --> CHECK
     CHECK -->|Yes| CONFIRM
@@ -155,9 +172,9 @@ flowchart TD
     ERROR --> PAYMENT
 ```
 
-Booking steps are service-specific. Customers must be signed in. Consultations use clinic-configured working hours and 15-minute slots; unavailable slots cannot be booked. Boarding and teasing use a flexible requested date and duration rather than fixed appointment slots. Full and installment payments are supported subject to clinic and accounting approval.
+The four booking-method groups shown are proposed workflow groupings only. They do not change the website's service categories or merge individually listed services. Their service mappings and flows require clinic review and approval before backend implementation. Customers must create an account and sign in. Appointment-based services use clinic-configured working hours and 15-minute slots; unavailable slots cannot be booked. Boarding and teasing use flexible requested dates and durations rather than fixed appointment slots. For request-based services, the clinic reviews the request and confirms arrangements, scheduling, and applicable costs. There is no general daily service-capacity limit; only clinic-approved service-specific restrictions apply. Full and installment payments are supported, with installment eligibility determined by the selected external provider.
 
-Overlapping bookings for the same stallion are allowed. The clinic has not yet clarified how conflicts involving mares should be handled; do not infer a mare-conflict rule.
+For breeding and reproduction services, collect information about the mare, stallion, or both as applicable; clinic confirmation may be required. Overlapping bookings for the same stallion are allowed. The clinic has not yet clarified how conflicts involving mares should be handled; do not infer a mare-conflict rule. Whether teasing is booked independently or as part of boarding must also be confirmed.
 
 ## 4. Service Tracking
 
@@ -182,7 +199,7 @@ stateDiagram-v2
 
 Clinic staff update applicable stages from the dashboard. Optional stages, such as transport stages, are hidden when they do not apply to a service.
 
-Updates are text-only. Staff may select a predefined status or enter a text update. Customer notifications use WhatsApp as the primary channel. Image attachments are not supported for these updates.
+Updates are text-only. Staff may select a saved status or enter a custom text update. Customer notifications use WhatsApp as the primary channel; in-website notifications may also be shown. Image attachments are not supported for these updates.
 
 ## 5. Entity Relationship Model
 
@@ -191,6 +208,7 @@ erDiagram
     CUSTOMER o|--o{ HORSE : registers
     CUSTOMER ||--o{ BOOKING : creates
     CUSTOMER ||--o{ PAYMENT : makes
+    CUSTOMER ||--o{ HORSE_UPDATE_REQUEST : submits
 
     SERVICE ||--o{ PACKAGE : offers
     SERVICE ||--o{ BOOKING : selected_for
@@ -202,6 +220,7 @@ erDiagram
 
     HORSE ||--o{ ACHIEVEMENT : has
     HORSE ||--o{ MEDIA_ASSET : has
+    HORSE ||--o{ HORSE_UPDATE_REQUEST : receives
     SERVICE ||--o{ MEDIA_ASSET : uses
     HORSE }o--o{ HORSE : sire_or_dam
 
@@ -257,6 +276,13 @@ erDiagram
         string invoice
     }
 
+    HORSE_UPDATE_REQUEST {
+        string proposed_changes
+        string status
+        datetime submitted_at
+        string reviewed_by
+    }
+
     TRACKING_STEP {
         string stage
         string status
@@ -301,13 +327,17 @@ flowchart TB
         DB[(PostgreSQL)]
     end
     PAY[Payment gateway]
+    INSTALL[External installment provider]
+    INVOICE[Digital invoicing system/provider]
     WA[WhatsApp notification provider]
 
     USERS -->|HTTPS| WEB
     WEB -->|Secured APIs| SERVER
     SERVER --> DB
     SERVER --> PAY
+    SERVER --> INSTALL
+    SERVER --> INVOICE
     SERVER --> WA
 ```
 
-The final Hostinger plan, service placement, storage approach for uploaded horse videos, and deployment method remain undecided. The clinic expects approximately 25-30 horses with 1-2 uploaded video files per horse; confirm file sizes and storage requirements before deployment.
+The final Hostinger plan, service placement, storage approach for uploaded horse videos, and deployment method remain undecided. Installment eligibility is determined by the external provider; the project does not manage or collect installments. The clinic expects approximately 25-30 horses with 1-2 uploaded video files per horse; confirm file sizes and storage requirements before deployment.

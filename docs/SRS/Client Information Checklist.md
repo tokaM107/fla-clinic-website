@@ -2,19 +2,31 @@
 
 This checklist contains project inputs that should be supplied by Clinic FLA. It is separate from the Software Requirements Specification because these items are content and configuration inputs rather than software requirements.
 
-## Minimum Information Before UX/UI Design
+The project team should collect architecture, core booking, and integration decisions before implementing those parts. The complete clinic profile, horse inventory, pedigrees, and expanded content do not need to be ready before development starts; they can be added through the Admin Dashboard later.
 
-- Logo in high-quality SVG or PNG format
-- Brand colors and fonts
-- Visual identity guide, if available
-- Approved Arabic and English names for the service list
-- At least three stallions and two mares as design samples
-- Expected initial catalogue of approximately 25-30 horses for launch planning
-- Target audience: local breeders, international breeders, or both
-- Examples of preferred websites or clinics and elements to avoid
-- Initial online payment preferences
+## Inputs Required for Design and Core Implementation
+
+- Final service list, names, categories, and which services can be booked online
+- Review and approve the proposed booking-method mapping for each service; this does not change service catalogue categories or merge services
+- Core booking steps and required information for each service, including whether a mare, stallion, or both are involved
+- Appointment-based service working hours and 15-minute slot configuration
+- Request-based service details, review process, and how the clinic confirms scheduling and applicable costs
+- Whether teasing is booked independently or as part of boarding
+- Unavailable-slot display choice (hidden or shown as unavailable)
+- Service-specific horse attendance, transport, availability, and request-review rules
+- Mare booking-conflict rule
+- Payment gateway and installment-provider choices before integration
+- Digital invoicing requirements from the accounting team
+- Official phone and WhatsApp details for customer communication
+- Preferred design selection and requested revisions
+
+Logo, brand colors, fonts, target audience, and preferred-site examples should be supplied for design where available.
+
+Representative sample clinic, service, horse, and media records may be used for prototypes and tests. The full horse inventory is not a prerequisite for starting development.
 
 ## Clinic Information
+
+The supplied mission statement, slogan, phone number, and service-area notes are organized in [Clinic data](../Clinic%20data.md). Confirm items marked there before publication.
 
 - Year founded and years of experience
 - Clinic story, vision, mission, and values
@@ -25,16 +37,20 @@ This checklist contains project inputs that should be supplied by Clinic FLA. It
 
 ## Service Information
 
+Confirm the final service catalog and core booking rules before implementing booking. Detailed promotional descriptions, media, and expanded instructions can be added later.
+
 For each service, provide:
 
-- Name in Arabic and English
-- Short and detailed descriptions
-- Service stages
+- Confirmed service name and category
+- Which services are available for online booking
 - Service-specific booking process and required information
+- Required horse, stallion, mare, package, location, and appointment selections
+- Whether a booking is immediate or requires clinic review
+- Service-specific restrictions and follow-up stages
 - Tests, vaccinations, or documents the customer must prepare
-- Prices and packages and what each package includes
+- Prices and packages before the relevant service is launched
 - Cancellation, modification, and refund policy
-- Photos and illustrative videos
+- Short and detailed descriptions, photos, and videos can be supplied later through the Admin Dashboard
 
 For special services, provide:
 
@@ -44,7 +60,9 @@ For special services, provide:
 
 ## Stallion Information
 
-For each stallion, provide:
+Define the horse data structure and access rules before implementation. The complete horse inventory and pedigree data can be entered later through the Admin Dashboard.
+
+For each stallion, the Admin Dashboard should support:
 
 - Name in Arabic and English
 - Photos and videos
@@ -57,6 +75,7 @@ For each stallion, provide:
 - Service fee
 - Status
 - For customer-owned horses proposed for public display, provide the owner's request and information needed for clinic review and approval
+- Customer-submitted horse detail changes must be reviewed by an administrator; customers cannot directly edit horse records
 
 ## Mare Information
 
@@ -71,11 +90,13 @@ Provide the same fields listed for stallions, plus:
 
 - Confirm the customer sign-in and registration flow required before booking
 - Consultation working hours and the 15-minute appointment schedule
-- How unavailable consultation slots should be displayed (hidden or marked unavailable)
+- How unavailable appointment slots should be displayed (hidden or marked unavailable)
 - Flexible date and duration rules for boarding and teasing
 - Any service-specific booking flow, including horse attendance and transport requirements
 - Mare booking-conflict rules; this remains unresolved and must be confirmed before enforcing conflicts
-- Full-payment and installment terms, schedules, and eligibility after accounting review
+- No general daily service-capacity limit is required; confirm any specific service restrictions
+- Full-payment and installment requirements; the external provider determines installment eligibility
+- Booking confirmation workflow and responsible staff
 
 ## Transport, Delivery, and Field Visits
 
@@ -89,34 +110,34 @@ Provide the same fields listed for stallions, plus:
 
 - Working hours
 - Available appointments
-- Daily capacity or availability rules for services other than consultations and boarding/teasing
 - Booking confirmation responsibility and response time
 - Approval or modification of the proposed tracking stages
 - Responsible staff for updating each stage
 - Which results are visible to customers
 - Which customer-visible updates and results may be shared
 - WhatsApp account/provider details; WhatsApp is the primary customer channel
-- Any approved fallback notification channels
+- Whether in-website notifications should accompany WhatsApp updates
 
 ## Payment and Invoices
 
 - Required payment methods
-- Full-payment and installment rules and schedules
+- Full-payment rules; installment provider and any eligibility or transaction restrictions
 - Preferred payment gateway
 - Invoice requirements, verified with the clinic's chartered accountant
 - Preferred bank account or payment provider
+- The project team integrates the external installment provider but does not manage or collect installments
 
 ## Marketing and Educational Content
 
 - General clinic videos for FLA Clinic News
 - Event and auction announcements (informational only; no online auction or sales management)
-- Educational articles, if they are included in the initial release; articles may be deferred or omitted
-- Frequently asked questions
 - News and initiatives
 - Seasonal offers
+- Educational articles, FAQs, and general educational content are postponed
 
 ## Horse Video Files and Storage
 
+- The Media Library is an independent website section; horse videos may also appear on horse profiles
 - Horse-related video files for attachment to horse profiles
 - Approximately 1-2 video files per horse for the estimated 25-30 horse catalogue
 - Video file format, expected size, and quality requirements to estimate storage
@@ -140,11 +161,22 @@ Provide the same fields listed for stallions, plus:
 
 ## Administration and Historical Records
 
-- Confirm names and permissions for the three administrative levels
+- The project team defines three administrative permission levels
 - Identify the person who will administer the website initially
 - No historical booking data will be migrated; new booking records start at platform launch
 
 ## Bilingual Content
 
-- Whether the client supplies content in both languages or in only one
-- Agreement on who handles translation and review
+- The project team translates clinic-provided content into English
+- The clinic reviews and approves English translations
+
+## Content That Can Be Added Later
+
+After the Admin Dashboard is available, the clinic can gradually add or update:
+
+- Full clinic history, vision, team, qualifications, accreditations, achievements, and testimonials
+- The full horse inventory, pedigrees, achievements, offspring, and production records
+- Detailed service descriptions, preparation instructions, photos, and videos
+- Packages, detailed pricing, offers, and service-specific policies before those services go live
+- Clinic news, initiatives, announcements, and media
+- Transportation coverage and pricing before transportation bookings are enabled
