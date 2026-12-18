@@ -1,0 +1,422 @@
+# Software Requirements Specification (SRS)
+
+## Clinic FLA Veterinary Clinic Platform
+
+**Version:** 1.1 — Reviewed and Updated by Ghada
+
+**Date:** 18 December 2026
+
+**Status:** Under review; not yet fully accepted
+
+**Language:** English
+
+**Source:** Scope of Work and Technical Plan report (FLA Clinic report)
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+This document defines the functional and non-functional requirements of the Clinic FLA platform, a complete bilingual (Arabic and English) digital platform for Clinic FLA Veterinary Clinic.
+
+It is the primary reference for the project scope and the basis of the contract between both parties. Any item not included here is out of scope unless the parties agree to it in writing.
+
+### 1.2 About the Client
+
+Clinic FLA is a veterinary clinic specialized in horses and breeding services, including natural breeding, artificial insemination, and embryo transfer. It operates in the Kingdom of Saudi Arabia.
+
+### 1.3 Project Goals
+
+| ID | Goal |
+| --- | --- |
+| G-1 | Present the clinic's services professionally in both Arabic and English. |
+| G-2 | Present stallions and mares with their pedigrees and achievements. |
+| G-3 | Allow customers to book services online and pay for them. |
+| G-4 | Allow customers to follow service status step by step. |
+| G-5 | Allow clinic staff to manage content, prices, and bookings from a dashboard. |
+
+### 1.4 Scope
+
+**Included**
+
+- UX/UI design and an interactive prototype
+- Custom full-stack frontend and backend development
+- Public services website
+- Horses section, including stallions, mares, pedigrees, and horse comparison
+- Media gallery
+- Booking system
+- Packages and pricing
+- Customer account
+- Service tracking
+- Payment system
+- Admin dashboard
+- Testing and quality assurance
+- Deployment, maintenance, and support
+
+**Out of scope:**
+
+- Native mobile applications
+- Medical content preparation or clinical advice
+- Final medical information and prices
+- Payment gateway activation and third-party fees
+- Hardware, vehicle operations, or physical clinic services
+- Features not listed in this document
+
+### 1.5 Definitions and Abbreviations
+
+| Term | Meaning |
+| --- | --- |
+| SRS | Software Requirements Specification |
+| UX/UI | User experience / user interface |
+| RTL / LTR | Right-to-left / left-to-right text direction |
+| Prototype | Interactive design prototype |
+| Pedigree | Family tree (sire, dam, and grandparents) |
+| Admin | System administrator or clinic staff |
+| Customer | Horse owner or breeder |
+| API | Application programming interface |
+| Full-Stack | Frontend and backend developed together |
+| Responsive | Design that adapts to all screen sizes |
+| ET | Embryo Transfer |
+| AI | Artificial Insemination |
+
+### 1.6 References
+
+1. Scope of Work and Technical Plan report for the Clinic FLA platform (submitted proposal).
+2. [Platform Design](../diagrams/Platform%20Design.md)
+
+### 1.7 Document Conventions
+
+Every requirement has a unique ID:
+
+- **FR-xx**: Functional requirement
+- **NFR-xx**: Non-functional requirement
+- **UI-xx**: Interface requirement
+- **TC-xx**: Technical requirement
+- **QA-xx**: Testing requirement
+- **AC-xx**: Acceptance criterion
+
+These IDs are used in testing, acceptance, and the traceability matrix.
+
+## 2. Overall Description
+
+### 2.1 Product Perspective
+
+The platform is a standalone web application built entirely with custom software. The confirmed application stack is Next.js for the frontend and NestJS for the backend APIs. PostgreSQL is used for persistent application data. It consists of:
+
+1. A public website for visitors and customers
+2. A customer account
+3. An admin dashboard
+4. A backend server with a database and APIs
+5. An external online payment gateway
+
+### 2.2 User Classes
+
+| Class | Description | Permissions |
+| --- | --- | --- |
+| Visitor | Unregistered user | Browse the site, horses, services, and horse comparisons. |
+| Customer | Registered local or international breeder | Book, pay, track services, manage horses, and manage the account. |
+| Clinic staff | Member of the management team | Manage bookings and update service status according to assigned role. |
+| System admin | Top-level administrator | Manage all dashboard areas, users, and roles. |
+
+### 2.3 Operating Environment
+
+- Modern desktop, tablet, and mobile browsers, including Chrome, Safari, Firefox, and Edge.
+- A web server with a database and an HTTPS certificate.
+
+### 2.4 Constraints
+
+1. Implementation must use a custom full-stack architecture.
+2. The frontend must use Next.js.
+3. The backend APIs must use NestJS.
+4. PostgreSQL must be used for persistent application data.
+5. Arabic (RTL) and English (LTR) must be supported on every page.
+6. The client must approve the design before programming starts.
+7. The implementation depends on content and data supplied by the client.
+8. Hostinger is the intended hosting provider, but the final server topology and deployment method remain to be confirmed.
+
+### 2.5 Assumptions and Dependencies
+
+- The client provides the content, logo, visual identity, and data on time.
+- The client selects the online payment gateway and payment methods before implementation.
+- The client is responsible for obtaining horse owners' consent to publish their horses' photos and names.
+- Required content and configuration inputs are listed in the separate [Client Information Checklist](../Client%20Information%20Checklist.md).
+
+Any delay in content or approvals may affect the agreed schedule.
+
+## 3. Functional Requirements
+
+### 3.1 UX/UI Design
+
+| ID | Requirement |
+| --- | --- |
+| UI-01 | Create a complete interface design that matches the clinic's identity and services. |
+| UI-02 | Provide an easy and clear user experience for visitors. |
+| UI-03 | Provide responsive design for desktop, tablet, and mobile. |
+| UI-04 | Support Arabic (RTL) and English (LTR) with easy language switching. |
+| UI-05 | Design all pages and user flows before programming begins. |
+| UI-06 | Present an interactive prototype to the client for review and approval before implementation. |
+| UI-07 | Include realistic editable sample data and booking buttons in the prototype without medical information or final prices. |
+
+**Acceptance:** The client must provide written approval of the interactive prototype before development starts.
+
+### 3.2 Main Website Pages
+
+The platform must include at least:
+
+- Home
+- Services, with a detail page for each service
+- Stallions
+- Mares
+- Horse profile
+- Horse comparison
+- Media gallery
+- Articles and news
+- About us
+- Booking
+- Customer account
+- Contact us
+- FAQ
+- Privacy policy
+- Terms and conditions
+
+### 3.3 Services Section
+
+**FR-S01:** The site must list the following services. Each service must have a detail page containing a description, photos, videos, packages, prices, and a booking button.
+
+| # | Service |
+| --- | --- |
+| 1 | Natural Breeding |
+| 2 | Artificial Insemination |
+| 3 | Semen services: Fresh / Chilled / Frozen |
+| 4 | Semen collection and analysis |
+| 5 | Embryo Transfer |
+| 6 | Pregnancy checks and follow-up |
+| 7 | Veterinary and reproductive examinations |
+| 8 | Horse transport and delivery |
+| 9 | Vaccination and field visits in areas covered by the clinic |
+| 10 | Boarding and accommodation |
+| 11 | Show preparation for beauty contests, with details and packages decided by the clinic |
+| 12 | Sales and auctions |
+
+**FR-S02:** Sales and auctions are seasonal and non-permanent services. The section must appear automatically while an auction or sale offer is active and hide automatically otherwise. It must not remain visible as an empty page. The dashboard may also enable or hide it manually.
+
+**FR-S03:** Staff must be able to add new services and edit or pause existing services from the dashboard without programming.
+
+### 3.4 Horses Section: Stallions and Mares
+
+**FR-H01:** Each horse must have a profile page containing:
+
+- Name in Arabic and English
+- Photos and videos, if available
+- Type, breed, age, color, height, and specifications
+- A visual, organized pedigree tree showing the sire, dam, and grandparents
+- Sire's offspring, achievements, and championships, if available
+- Available services and linked prices
+- A book-service button
+
+**FR-H02:** A visitor must be able to select two or three horses of the same type and compare them side by side. Stallions must be compared with stallions and mares with mares. The comparison table must show photo, breed, age, color, height, pedigree summary, achievements, available services, status, and stallion service fee where applicable. Every horse card and profile page must include a compare button.
+
+**FR-H03:** Each horse can have achievements containing year, placing or title, organizing body, and a podium photo. This section must be hidden automatically when no achievements exist.
+
+**FR-H04:** The stallion profile must show the stallion's offspring with name, photo, and achievements. This section must be hidden automatically when no data exists.
+
+**FR-H05:** Each stallion must have a card containing a photo, color, service fee, and status. The card must open the stallion's interactive profile page.
+
+**FR-H06:** The platform must provide a stallion service-fee table whose values are editable from the dashboard.
+
+**FR-H07:** Mare profiles must include the fields listed in FR-H01 and FR-H05, plus:
+
+- Production record or previous foals, if the clinic wishes to show it
+- Whether the mare is in the embryo transfer program
+- Whether she is a donor or recipient
+- Status: available for sale, available for service, or display only
+
+### 3.5 Media Gallery
+
+| ID | Requirement |
+| --- | --- |
+| FR-M01 | Show photos and videos of horses, stallions, mares, the clinic, and educational content. |
+| FR-M02 | Show videos on horse profile pages. |
+| FR-M03 | Allow dashboard users to upload, delete, reorder, and link media to horses or services. |
+| FR-M04 | Support uploaded video files and external video links, subject to agreement. |
+
+### 3.6 Booking System
+
+**FR-B01:** The customer must proceed through the following steps in order:
+
+1. Choose the service.
+2. Choose the stallion or mare, when needed.
+3. Choose the package.
+4. Set the horse's location for transport or delivery, when needed.
+5. Choose an available appointment.
+6. Review the booking details and cost.
+7. Proceed to payment.
+
+| ID | Requirement |
+| --- | --- |
+| FR-B02 | Design clear success and error states for booking submission, validation failures, and payment issues. |
+| FR-B03 | Receive and save booking requests, then make them available to clinic staff for follow-up and management. |
+| FR-B04 | Validate booking data before it is saved or processed. |
+| FR-B05 | Display each step according to the selected service. For example, location should appear only for transport or delivery. |
+| FR-B06 | Respect clinic working hours, available appointments, and each service's daily capacity. |
+| FR-B07 | Apply the clinic's booking confirmation requirements and response time. |
+
+### 3.7 Packages and Prices
+
+**FR-P01:** The dashboard must allow the clinic to manage all prices and packages at any time.
+
+**FR-P02:** Price management must cover packages, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+
+**FR-P03:** Each service must display its cancellation, modification, and refund policy as supplied by the clinic.
+
+### 3.8 Customer Account
+
+| ID | Section | Description |
+| --- | --- | --- |
+| FR-C01 | Personal data | View and edit customer information. |
+| FR-C02 | My Horses | Add and manage the customer's horses. |
+| FR-C03 | My Bookings | List bookings and view the details of each booking. |
+| FR-C04 | Service tracking | Display the service timeline described in Section 3.9. |
+| FR-C05 | Upcoming appointments | View scheduled appointments. |
+| FR-C06 | Payments and invoices | View payment history and download invoices. |
+| FR-C07 | Notifications | Notify customers of booking, service, and payment status changes. |
+| FR-C08 | Sign up and login | Support registration, login, and password recovery. |
+
+### 3.9 Service Tracking
+
+**FR-T01:** The customer must be able to follow the entire service lifecycle through a clear timeline. Each stage must show its status, date, and notes.
+
+The proposed stages are:
+
+1. Booking created
+2. Booking confirmed
+3. Payment received
+4. Transport appointment set
+5. Horse received
+6. Horse on the way to the clinic
+7. Horse arrived at the clinic
+8. Veterinary examination completed
+9. Insemination performed
+10. Follow-up appointment
+11. Pregnancy check result
+12. Service completed or re-insemination recommended
+
+**FR-T02:** Clinic staff must update stages and notes from the dashboard. Updates must appear immediately to the customer and generate a notification.
+
+**FR-T03:** The proposed stages may be approved or modified for each service type. Stages that do not apply, such as transport stages, must be hidden.
+
+**FR-T04:** The clinic decides which results are visible to customers. The platform must not contain prepared medical content created by the implementing company.
+
+### 3.10 Payments
+
+| ID | Requirement |
+| --- | --- |
+| FR-PY01 | Support online payment through a payment gateway selected by the client. |
+| FR-PY02 | Support the payment methods selected by the clinic, subject to gateway support, including cards, mada, bank transfer, and cash on delivery. |
+| FR-PY03 | Support deposits or advance payments, including a configurable percentage. |
+| FR-PY04 | Issue an invoice for each payment and retain it in the customer's record. |
+| FR-PY05 | Show payment status to customers and administrators: pending, paid, failed, or refunded. |
+| FR-PY06 | Record payments in a form consistent with the clinic's accountant requirements, verified with the appointed accounting specialist. |
+| FR-PY07 | Never store card data. Card data must be handled by the payment gateway. |
+
+### 3.11 Admin Dashboard
+
+**FR-A01:** The dashboard must provide professional tables, cards, statistics, and add/edit forms for the modules below.
+
+| ID | Module | Functions |
+| --- | --- | --- |
+| FR-A02 | Customer management | View, search, edit, and suspend accounts. |
+| FR-A03 | Services, packages, and prices | Add, edit, hide, and price services and packages. |
+| FR-A04 | Stallions and mares | Manage data, photos, pedigrees, achievements, offspring, and status. |
+| FR-A05 | Booking management | Receive, confirm, reject, reschedule, and cancel bookings. |
+| FR-A06 | Service status management | Update timeline stages and add notes. |
+| FR-A07 | Payments and invoices | Track payments and invoices. |
+| FR-A08 | Content, articles, and news | Publish and edit educational content, initiatives, and news. |
+| FR-A09 | Media library | Upload, link, reorder, and manage photos and videos. |
+| FR-A10 | Appointments and regions | Configure working hours, daily capacity, and field-service regions. |
+| FR-A11 | Notifications | Send booking and status-change notifications. |
+| FR-A12 | Users and permissions | Manage admin roles and role permissions. |
+| FR-A13 | Statistics | Report bookings, revenue, and most-requested services. |
+| FR-A14 | Auctions and sales offers | Create offers, set duration and participation details, and enable or hide offers from the dashboard. |
+
+## 4. Technical Development
+
+### 4.1 Frontend Development
+
+| ID | Requirement |
+| --- | --- |
+| TC-F01 | Implement the approved design with Next.js as a working, responsive site. |
+| TC-F02 | Implement menus, buttons, dialogs, forms, and required animations. |
+| TC-F03 | Build organized, reusable components so pages and features can be added later without rebuilding the interface. |
+| TC-F04 | Provide clear navigation to services and the booking system. |
+| TC-F05 | Optimize page and image loading performance. |
+| TC-F06 | Test compatibility with major browsers. |
+
+### 4.2 Backend Development
+
+| ID | Component | Description |
+| --- | --- | --- |
+| TC-B01 | Database | Use PostgreSQL to organize customer, booking, service, horse, pedigree, and payment data. |
+| TC-B02 | Booking management | Implement booking management in NestJS, receive requests, save them, and make them available to staff for follow-up and management. |
+| TC-B03 | APIs | Implement backend APIs with NestJS and securely connect the Next.js frontend to the server for correct data exchange. |
+| TC-B04 | Data validation | Validate data before it is saved or processed. |
+| TC-B05 | Permissions and authentication | Support login and permissions for each user category. |
+| TC-B06 | Security | Apply basic measures to protect data and APIs and prevent unauthorized access. |
+| TC-B07 | Scalable architecture | Allow services, booking types, reports, and permissions to be added later. |
+
+## 5. Non-Functional Requirements
+
+| ID | Category | Requirement |
+| --- | --- | --- |
+| NFR-01 | Language | Fully support Arabic (RTL) and English (LTR), with easy switching and a remembered language preference. |
+| NFR-02 | Compatibility | Work correctly on desktop, tablet, mobile, and major browsers. |
+| NFR-03 | Performance | Optimize page and image loading through compression and deferred media loading. |
+| NFR-04 | Security | Use HTTPS, protected sessions and passwords, encrypted password storage, common attack protections, and access controls. |
+| NFR-05 | Scalability | Use component and API architectures that allow services, booking types, reports, and permissions to be added. |
+| NFR-06 | Usability | Provide a clear, easy interface for visitors, customers, and administrators. |
+| NFR-07 | Maintainability | Use organized, modifiable code and apply periodic security updates. |
+| NFR-08 | Reliability | Save booking and payment data correctly and prevent data loss. |
+| NFR-09 | Privacy | Publish a privacy policy and terms, and do not publish horse photos or names without owner consent. |
+| NFR-10 | Editability | Allow the dashboard to edit prices, content, and services without developer involvement. |
+
+## 6. Testing and Quality Assurance
+
+| ID | Type | Scope |
+| --- | --- | --- |
+| QA-01 | Functional testing | Booking, payment, account, tracking, dashboard, and comparison. |
+| QA-02 | Interface testing | RTL and LTR directions, screen sizes, and interactions. |
+| QA-03 | Compatibility testing | Major browsers and devices. |
+| QA-04 | Performance testing | Page and image loading speed. |
+| QA-05 | Security testing | Authentication, permissions, data protection, and API protection. |
+| QA-06 | Booking and payment testing | Test all success and error states. |
+| QA-07 | Bug fixing | Fix defects found before delivery. |
+
+## 7. Acceptance and Delivery Criteria
+
+| ID | Stage | Acceptance Criterion |
+| --- | --- | --- |
+| AC-01 | Design | The client has provided written approval of the interactive prototype (UI-06). |
+| AC-02 | Interface | All required pages work in Arabic and English on mobile and desktop. |
+| AC-03 | Booking and payment | A customer can complete a booking from service selection through payment and confirmation. |
+| AC-04 | Tracking | An administrator updates a stage and the update appears to the customer with a notification. |
+| AC-05 | Administration | An edited price, package, service, or horse appears on the website after dashboard submission. |
+| AC-06 | Launch | The site is published successfully on the configured domain and hosting with HTTPS enabled. |
+
+## 8. Requirements Traceability Matrix
+
+| Client Report Section | SRS Section | IDs |
+| --- | --- | --- |
+| Project understanding and clinic identity | 1 and 2 | G-1 to G-5 |
+| UX/UI design | 3.1 | UI-01 to UI-07 |
+| Services | 3.3 | FR-S01 to FR-S03 |
+| Horses and comparison | 3.4 | FR-H01 to FR-H07 |
+| Media gallery | 3.5 | FR-M01 to FR-M04 |
+| Booking system | 3.6 | FR-B01 to FR-B07 |
+| Packages and prices | 3.7 | FR-P01 to FR-P03 |
+| Customer account | 3.8 | FR-C01 to FR-C08 |
+| Service tracking | 3.9 | FR-T01 to FR-T04 |
+| Payments | 3.10 | FR-PY01 to FR-PY07 |
+| Admin dashboard | 3.11 | FR-A01 to FR-A14 |
+| Technical development | 4 | TC-F01 to TC-B07 |
+| Testing | 6 | QA-01 to QA-07 |
