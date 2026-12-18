@@ -25,7 +25,6 @@ Use these files when requirements are unclear:
 - [Open Questions](docs/Open%20Questions.md): unresolved clinic, operations, finance, and deployment decisions
 - [One-Month Delivery Plan](docs/plan/FLA%20Clinic%20-%20One-Month%20Delivery%20Plan.md): delivery schedule and open decisions
 - [Meeting minutes](docs/MOMs/FLA_Clinic_Meeting_Minutes_15-12-2026.md): decisions and unresolved clinic workflows
-- [Harness Engineering Guide](docs/Harness%20Engineering%20Guide.md): developer workflow, testing, CI, and diagnostics guidance
 
 Requirements in the SRS take precedence. The design document supplements the SRS and does not replace it.
 
