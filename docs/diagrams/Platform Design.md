@@ -1,6 +1,6 @@
 # Clinic FLA Platform Design
 
-**Version:** 1.1 initial version, Later modified by toka and Alaa
+**Version:** 1.2 — Updated by Ghada following the 15 December 2026 clinic meeting
 
 **Date:** 18 December 2026
 
@@ -38,7 +38,7 @@ flowchart TB
 
     DB[(PostgreSQL database)]
     PAY[Online payment gateway]
-    NOTIFY[Email and notification services]
+    NOTIFY[WhatsApp notifications<br/>Primary channel]
 
     V --> PUB
     C --> PUB
@@ -87,8 +87,9 @@ flowchart TB
 4. **Data and external systems**
    - Database
    - Payment gateway
-   - Email provider
-   - External notification providers
+   - Email provider, if later approved
+   - WhatsApp notification provider as the primary customer channel
+   - Other notification providers, if later approved
 
 All user classes access application functions through the frontend. The frontend communicates with the backend over secured APIs. The backend is the only application layer that connects directly to the database and external payment or notification services.
 
@@ -101,45 +102,51 @@ flowchart LR
     T[Clinic team]
     A[System administrator]
 
-    V --> C
-    C --> T
-    T --> A
-
-    V --- V1[Browse services<br/>View horses and pedigrees<br/>Compare horses<br/>Read articles and view media]
-    C --- C1[Book and pay<br/>Track services<br/>Manage horses and bookings<br/>View invoices and alerts]
-    T --- T1[Manage bookings and status<br/>Manage services and prices<br/>Manage horses and content<br/>Manage customers]
-    A --- A1[Manage users and roles<br/>Manage all dashboard areas]
+    V --> V1[Browse services<br/>View horses and pedigrees<br/>Compare horses<br/>Read FLA Clinic News]
+    C --> C1[Sign in to book and pay<br/>Track horses at the clinic<br/>Manage registered horses and bookings]
+    T --> T1[Manage bookings and status<br/>Manage services and prices<br/>Manage horses and content<br/>Manage customers]
+    A --> A1[Manage users and roles<br/>Manage all dashboard areas]
 ```
 
 The permission model is additive:
 
 - Customer permissions include visitor permissions.
 - Clinic team permissions include operational booking, customer, horse, service, and content management.
-- System administrator permissions include system-wide role and permission management.
+- The admin dashboard must support three administrative levels. Exact role names and permissions remain to be confirmed by the clinic; one person currently administers the website.
+- Customers must sign in before booking. They can register their horses for services; those records are not automatically public.
+- Public stallion and mare catalogue records are clinic-owned. A customer's request to publish their own horse requires clinic review and approval.
 
 ## 3. Booking Flow
 
 ```mermaid
 flowchart TD
     START[Start booking]
+    LOGIN[Sign in or register]
     SERVICE[Choose service]
+    MODE{Selected service}
+    CONSULT[Choose an available<br/>15-minute consultation slot]
+    BOARDING[Request flexible date<br/>and duration for boarding/teasing]
     HORSE[Choose horse<br/>if required]
     PACKAGE[Choose package]
     LOCATION[Set horse location<br/>transport or delivery only]
-    SLOT[Choose available appointment]
     REVIEW[Review details and cost]
-    PAYMENT[Process payment]
+    PAYMENT[Choose full or installment<br/>payment and pay]
     CHECK{Payment successful?}
     CONFIRM[Create confirmed booking]
     TRACK[Start service tracking]
     ERROR[Show payment error<br/>and retry options]
 
-    START --> SERVICE
-    SERVICE --> HORSE
+    START --> LOGIN
+    LOGIN --> SERVICE
+    SERVICE --> MODE
+    MODE -->|Consultation| CONSULT
+    MODE -->|Boarding or teasing| BOARDING
+    MODE -->|Other service| HORSE
+    CONSULT --> HORSE
+    BOARDING --> HORSE
     HORSE --> PACKAGE
     PACKAGE --> LOCATION
-    LOCATION --> SLOT
-    SLOT --> REVIEW
+    LOCATION --> REVIEW
     REVIEW --> PAYMENT
     PAYMENT --> CHECK
     CHECK -->|Yes| CONFIRM
@@ -148,7 +155,9 @@ flowchart TD
     ERROR --> PAYMENT
 ```
 
-The horse and location stages are optional and depend on the selected service. A confirmed booking is created only after successful payment, unless the clinic has approved a different payment or confirmation workflow.
+Booking steps are service-specific. Customers must be signed in. Consultations use clinic-configured working hours and 15-minute slots; unavailable slots cannot be booked. Boarding and teasing use a flexible requested date and duration rather than fixed appointment slots. Full and installment payments are supported subject to clinic and accounting approval.
+
+Overlapping bookings for the same stallion are allowed. The clinic has not yet clarified how conflicts involving mares should be handled; do not infer a mare-conflict rule.
 
 ## 4. Service Tracking
 
@@ -173,11 +182,13 @@ stateDiagram-v2
 
 Clinic staff update applicable stages from the dashboard. Optional stages, such as transport stages, are hidden when they do not apply to a service.
 
+Updates are text-only. Staff may select a predefined status or enter a text update. Customer notifications use WhatsApp as the primary channel. Image attachments are not supported for these updates.
+
 ## 5. Entity Relationship Model
 
 ```mermaid
 erDiagram
-    CUSTOMER ||--o{ HORSE : owns
+    CUSTOMER o|--o{ HORSE : registers
     CUSTOMER ||--o{ BOOKING : creates
     CUSTOMER ||--o{ PAYMENT : makes
 
@@ -190,6 +201,8 @@ erDiagram
     BOOKING ||--o{ TRACKING_STEP : has
 
     HORSE ||--o{ ACHIEVEMENT : has
+    HORSE ||--o{ MEDIA_ASSET : has
+    SERVICE ||--o{ MEDIA_ASSET : uses
     HORSE }o--o{ HORSE : sire_or_dam
 
     CUSTOMER {
@@ -197,7 +210,7 @@ erDiagram
         string phone
         string email
         string language
-        string password
+        string auth_identity_id
     }
 
     HORSE {
@@ -209,6 +222,9 @@ erDiagram
         string sire
         string dam
         string status
+        string ownership_scope
+        string listing_approval_status
+        number pedigree_generations
     }
 
     SERVICE {
@@ -226,10 +242,12 @@ erDiagram
 
     BOOKING {
         string status
-        datetime appointment
+        datetime requested_start
+        datetime requested_end
         string location
         number cost
         string package
+        string booking_mode
     }
 
     PAYMENT {
@@ -246,6 +264,12 @@ erDiagram
         string notes
     }
 
+    MEDIA_ASSET {
+        string file_reference
+        string media_type
+        string context
+    }
+
     ACHIEVEMENT {
         number year
         string placing
@@ -256,7 +280,9 @@ erDiagram
 
 ### Key Relationships
 
-- A customer may own multiple horses.
+- A customer may register multiple horses for services; clinic-owned catalogue horses do not require a customer owner.
+- Customer-owned horses requested for public display require clinic approval.
+- Pedigree information is limited to five generations.
 - A customer may create multiple bookings.
 - A booking links to one service, one applicable horse, and one package.
 - A booking may have multiple payments and tracking steps.
@@ -269,19 +295,19 @@ erDiagram
 ```mermaid
 flowchart TB
     USERS[Browser users]
-    subgraph Hosting["Hostinger hosting - topology to be confirmed"]
+    subgraph Hosting["Hostinger intended provider - deployment topology to be confirmed"]
         WEB[Next.js public site<br/>Customer and staff interfaces]
-    end
-    subgraph API["Application hosting"]
         SERVER[NestJS APIs]
+        DB[(PostgreSQL)]
     end
-    DB[(PostgreSQL)]
     PAY[Payment gateway]
-    MAIL[Email provider]
+    WA[WhatsApp notification provider]
 
     USERS -->|HTTPS| WEB
     WEB -->|Secured APIs| SERVER
     SERVER --> DB
     SERVER --> PAY
-    SERVER --> MAIL
+    SERVER --> WA
 ```
+
+The final Hostinger plan, service placement, storage approach for uploaded horse videos, and deployment method remain undecided. The clinic expects approximately 25-30 horses with 1-2 uploaded video files per horse; confirm file sizes and storage requirements before deployment.

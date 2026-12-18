@@ -2,7 +2,7 @@
 
 ## Clinic FLA Veterinary Clinic Platform
 
-**Version:** 1.1 — Reviewed and Updated by Ghada
+**Version:** 1.2 — Reviewed and Updated by Ghada
 
 **Date:** 18 December 2026
 
@@ -11,6 +11,8 @@
 **Language:** English
 
 **Source:** Scope of Work and Technical Plan report (FLA Clinic report)
+
+**Update note:** Requirements updated following the clinic meeting held on 15 December 2026.
 
 ---
 
@@ -84,6 +86,7 @@ Clinic FLA is a veterinary clinic specialized in horses and breeding services, i
 
 1. Scope of Work and Technical Plan report for the Clinic FLA platform (submitted proposal).
 2. [Platform Design](../diagrams/Platform%20Design.md)
+3. [Clinic meeting minutes, 15 December 2026](../MOMs/FLA_Clinic_Meeting_Minutes_15-12-2026.md)
 
 ### 1.7 Document Conventions
 
@@ -115,7 +118,7 @@ The platform is a standalone web application built entirely with custom software
 | Class | Description | Permissions |
 | --- | --- | --- |
 | Visitor | Unregistered user | Browse the site, horses, services, and horse comparisons. |
-| Customer | Registered local or international breeder | Book, pay, track services, manage horses, and manage the account. |
+| Customer | Registered local or international breeder | Book services, pay, track horses at the clinic, register and manage horses, and manage the account. |
 | Clinic staff | Member of the management team | Manage bookings and update service status according to assigned role. |
 | System admin | Top-level administrator | Manage all dashboard areas, users, and roles. |
 
@@ -134,13 +137,16 @@ The platform is a standalone web application built entirely with custom software
 6. The client must approve the design before programming starts.
 7. The implementation depends on content and data supplied by the client.
 8. Hostinger is the intended hosting provider, but the final server topology and deployment method remain to be confirmed.
+9. Customers must be signed in to book a service or make a reservation.
+10. The platform will not import historical booking records; booking records begin when the platform launches.
 
 ### 2.5 Assumptions and Dependencies
 
 - The client provides the content, logo, visual identity, and data on time.
 - The client selects the online payment gateway and payment methods before implementation.
 - The client is responsible for obtaining horse owners' consent to publish their horses' photos and names.
-- Required content and configuration inputs are listed in the separate [Client Information Checklist](../Client%20Information%20Checklist.md).
+- Required content and configuration inputs are listed in the separate [Client Information Checklist](Client%20Information%20Checklist.md).
+- The expected seasonal volume is approximately 400 horses/customers from November through June. This is a planning estimate, not a guaranteed volume or performance service level, and demand may grow after launch.
 
 Any delay in content or approvals may affect the agreed schedule.
 
@@ -171,7 +177,8 @@ The platform must include at least:
 - Horse profile
 - Horse comparison
 - Media gallery
-- Articles and news
+- FLA Clinic News, including event and auction announcements
+- Articles, which may be deferred or omitted from the initial release
 - About us
 - Booking
 - Customer account
@@ -195,11 +202,10 @@ The platform must include at least:
 | 7 | Veterinary and reproductive examinations |
 | 8 | Horse transport and delivery |
 | 9 | Vaccination and field visits in areas covered by the clinic |
-| 10 | Boarding and accommodation |
+| 10 | Boarding and teasing |
 | 11 | Show preparation for beauty contests, with details and packages decided by the clinic |
-| 12 | Sales and auctions |
 
-**FR-S02:** Sales and auctions are seasonal and non-permanent services. The section must appear automatically while an auction or sale offer is active and hide automatically otherwise. It must not remain visible as an empty page. The dashboard may also enable or hide it manually.
+**FR-S02:** The website may display informational announcements about events and auctions in FLA Clinic News. The platform must not implement an online auction system or manage auction or sale operations and transactions.
 
 **FR-S03:** Staff must be able to add new services and edit or pause existing services from the dashboard without programming.
 
@@ -210,7 +216,7 @@ The platform must include at least:
 - Name in Arabic and English
 - Photos and videos, if available
 - Type, breed, age, color, height, and specifications
-- A visual, organized pedigree tree showing the sire, dam, and grandparents
+- A visual, organized pedigree tree showing up to five generations
 - Sire's offspring, achievements, and championships, if available
 - Available services and linked prices
 - A book-service button
@@ -232,24 +238,27 @@ The platform must include at least:
 - Whether she is a donor or recipient
 - Status: available for sale, available for service, or display only
 
+**FR-H08:** Stallions and mares presented in the clinic catalogue are clinic-owned. A customer may request that their own horse be displayed. The clinic must review and approve the request before the horse is published. Customer registration of a horse for service does not automatically publish that horse in the public catalogue.
+
 ### 3.5 Media Gallery
 
 | ID | Requirement |
 | --- | --- |
-| FR-M01 | Show photos and videos of horses, stallions, mares, the clinic, and educational content. |
-| FR-M02 | Show videos on horse profile pages. |
-| FR-M03 | Allow dashboard users to upload, delete, reorder, and link media to horses or services. |
-| FR-M04 | Support uploaded video files and external video links, subject to agreement. |
+| FR-M01 | Show photos of horses and clinic media. Show general clinic videos in FLA Clinic News. |
+| FR-M02 | Attach videos about an individual horse, including achievements and events, to that horse's profile. |
+| FR-M03 | Allow dashboard users to upload, delete, reorder, and link media to horses, services, or FLA Clinic News. |
+| FR-M04 | Horse videos must be uploaded as files. Do not use YouTube embeds, external video links, or on-site video players. The approved presentation method for these files remains to be confirmed. |
+| FR-M05 | Plan storage for an initial estimate of 25-30 horses with 1-2 video files per horse. Confirm video sizes, formats, and storage limits before deployment. |
 
 ### 3.6 Booking System
 
-**FR-B01:** The customer must proceed through the following steps in order:
+**FR-B01:** A customer must be signed in to book or make a reservation. Each service must use its own booking flow, showing only the fields and steps that apply:
 
 1. Choose the service.
 2. Choose the stallion or mare, when needed.
 3. Choose the package.
 4. Set the horse's location for transport or delivery, when needed.
-5. Choose an available appointment.
+5. Choose an available appointment or request a flexible date and duration, as applicable to the service.
 6. Review the booking details and cost.
 7. Proceed to payment.
 
@@ -259,8 +268,11 @@ The platform must include at least:
 | FR-B03 | Receive and save booking requests, then make them available to clinic staff for follow-up and management. |
 | FR-B04 | Validate booking data before it is saved or processed. |
 | FR-B05 | Display each step according to the selected service. For example, location should appear only for transport or delivery. |
-| FR-B06 | Respect clinic working hours, available appointments, and each service's daily capacity. |
-| FR-B07 | Apply the clinic's booking confirmation requirements and response time. |
+| FR-B06 | For consultations, use clinic-configured working hours and 15-minute appointment slots. A slot that is unavailable must not be bookable; it may be hidden or shown as unavailable. |
+| FR-B07 | For boarding and teasing, allow the customer to request a flexible date and duration. Do not reject these bookings because of a fixed appointment-slot conflict; the clinic expects to receive horses at any time. |
+| FR-B08 | Allow multiple mares to be booked with the same stallion for overlapping times. A stallion booking alone must not create an availability conflict. |
+| FR-B09 | Do not assume or enforce a mare booking-conflict rule until the clinic clarifies it. Record the rule as an open decision. |
+| FR-B10 | Apply the clinic's booking confirmation requirements and response time. Service-specific steps and any additional capacity rules must be based on clinic-approved workflows. |
 
 ### 3.7 Packages and Prices
 
@@ -275,7 +287,7 @@ The platform must include at least:
 | ID | Section | Description |
 | --- | --- | --- |
 | FR-C01 | Personal data | View and edit customer information. |
-| FR-C02 | My Horses | Add and manage the customer's horses. |
+| FR-C02 | My Horses | Register and manage the customer's horses and their details for services. |
 | FR-C03 | My Bookings | List bookings and view the details of each booking. |
 | FR-C04 | Service tracking | Display the service timeline described in Section 3.9. |
 | FR-C05 | Upcoming appointments | View scheduled appointments. |
@@ -302,11 +314,13 @@ The proposed stages are:
 11. Pregnancy check result
 12. Service completed or re-insemination recommended
 
-**FR-T02:** Clinic staff must update stages and notes from the dashboard. Updates must appear immediately to the customer and generate a notification.
+**FR-T02:** Clinic staff must update stages from the dashboard by selecting a predefined status or entering a text update. Customer-visible updates must be text-only and generate a notification through WhatsApp as the primary channel.
 
 **FR-T03:** The proposed stages may be approved or modified for each service type. Stages that do not apply, such as transport stages, must be hidden.
 
 **FR-T04:** The clinic decides which results are visible to customers. The platform must not contain prepared medical content created by the implementing company.
+
+**FR-T05:** Do not attach images to service-status updates or customer notifications.
 
 ### 3.10 Payments
 
@@ -314,10 +328,10 @@ The proposed stages are:
 | --- | --- |
 | FR-PY01 | Support online payment through a payment gateway selected by the client. |
 | FR-PY02 | Support the payment methods selected by the clinic, subject to gateway support, including cards, mada, bank transfer, and cash on delivery. |
-| FR-PY03 | Support deposits or advance payments, including a configurable percentage. |
-| FR-PY04 | Issue an invoice for each payment and retain it in the customer's record. |
-| FR-PY05 | Show payment status to customers and administrators: pending, paid, failed, or refunded. |
-| FR-PY06 | Record payments in a form consistent with the clinic's accountant requirements, verified with the appointed accounting specialist. |
+| FR-PY03 | Support both full payment and installment payments. Installment schedules, eligibility, and terms must follow clinic and accounting approval. |
+| FR-PY04 | Integrate the selected digital invoicing system or provider after the accounting team confirms its requirements and process. Retain invoice records in the customer's account. |
+| FR-PY05 | Show payment status to customers and administrators: pending, partially paid, paid, failed, or refunded. |
+| FR-PY06 | Record payments and invoices according to requirements and processes confirmed by the clinic's accounting team. |
 | FR-PY07 | Never store card data. Card data must be handled by the payment gateway. |
 
 ### 3.11 Admin Dashboard
@@ -328,17 +342,17 @@ The proposed stages are:
 | --- | --- | --- |
 | FR-A02 | Customer management | View, search, edit, and suspend accounts. |
 | FR-A03 | Services, packages, and prices | Add, edit, hide, and price services and packages. |
-| FR-A04 | Stallions and mares | Manage data, photos, pedigrees, achievements, offspring, and status. |
+| FR-A04 | Stallions and mares | Manage data, photos, pedigrees, achievements, offspring, and status; review and approve customer requests to publish horses. |
 | FR-A05 | Booking management | Receive, confirm, reject, reschedule, and cancel bookings. |
 | FR-A06 | Service status management | Update timeline stages and add notes. |
 | FR-A07 | Payments and invoices | Track payments and invoices. |
-| FR-A08 | Content, articles, and news | Publish and edit educational content, initiatives, and news. |
+| FR-A08 | FLA Clinic News and content | Publish and edit clinic news, general clinic videos, and event/auction announcements. Article publishing is optional for the initial release. |
 | FR-A09 | Media library | Upload, link, reorder, and manage photos and videos. |
 | FR-A10 | Appointments and regions | Configure working hours, daily capacity, and field-service regions. |
-| FR-A11 | Notifications | Send booking and status-change notifications. |
-| FR-A12 | Users and permissions | Manage admin roles and role permissions. |
+| FR-A11 | Notifications | Send customer notifications through WhatsApp as the primary channel; other channels require confirmation. |
+| FR-A12 | Users and permissions | Support three levels of administration. One person currently administers the website. The clinic must confirm role names and permissions. |
 | FR-A13 | Statistics | Report bookings, revenue, and most-requested services. |
-| FR-A14 | Auctions and sales offers | Create offers, set duration and participation details, and enable or hide offers from the dashboard. |
+| FR-A14 | Event and auction announcements | Publish informational announcements. Do not implement an online auction system or manage auction or sale operations and transactions. |
 
 ## 4. Technical Development
 
@@ -384,12 +398,12 @@ The proposed stages are:
 
 | ID | Type | Scope |
 | --- | --- | --- |
-| QA-01 | Functional testing | Booking, payment, account, tracking, dashboard, and comparison. |
+| QA-01 | Functional testing | Signed-in, service-specific booking; consultation slots; flexible boarding and teasing requests; horse records and listing approval; tracking; dashboard; and comparison. |
 | QA-02 | Interface testing | RTL and LTR directions, screen sizes, and interactions. |
 | QA-03 | Compatibility testing | Major browsers and devices. |
 | QA-04 | Performance testing | Page and image loading speed. |
 | QA-05 | Security testing | Authentication, permissions, data protection, and API protection. |
-| QA-06 | Booking and payment testing | Test all success and error states. |
+| QA-06 | Booking and payment testing | Test unavailable slots, allowed overlapping stallion bookings, full and installment payments, payment failures and retries, and all success and error states. |
 | QA-07 | Bug fixing | Fix defects found before delivery. |
 
 ## 7. Acceptance and Delivery Criteria
@@ -398,9 +412,9 @@ The proposed stages are:
 | --- | --- | --- |
 | AC-01 | Design | The client has provided written approval of the interactive prototype (UI-06). |
 | AC-02 | Interface | All required pages work in Arabic and English on mobile and desktop. |
-| AC-03 | Booking and payment | A customer can complete a booking from service selection through payment and confirmation. |
-| AC-04 | Tracking | An administrator updates a stage and the update appears to the customer with a notification. |
-| AC-05 | Administration | An edited price, package, service, or horse appears on the website after dashboard submission. |
+| AC-03 | Booking and payment | A signed-in customer can complete an approved service-specific booking flow, make the selected full or installment payment, and receive confirmation. |
+| AC-04 | Tracking | Clinic staff can select a predefined status or enter a text update, and the customer receives the approved update through WhatsApp. |
+| AC-05 | Administration | An edited price, package, or service appears on the website after dashboard submission; a customer horse appears publicly only after clinic approval. |
 | AC-06 | Launch | The site is published successfully on the configured domain and hosting with HTTPS enabled. |
 
 ## 8. Requirements Traceability Matrix
@@ -410,12 +424,12 @@ The proposed stages are:
 | Project understanding and clinic identity | 1 and 2 | G-1 to G-5 |
 | UX/UI design | 3.1 | UI-01 to UI-07 |
 | Services | 3.3 | FR-S01 to FR-S03 |
-| Horses and comparison | 3.4 | FR-H01 to FR-H07 |
-| Media gallery | 3.5 | FR-M01 to FR-M04 |
-| Booking system | 3.6 | FR-B01 to FR-B07 |
+| Horses and comparison | 3.4 | FR-H01 to FR-H08 |
+| Media gallery | 3.5 | FR-M01 to FR-M05 |
+| Booking system | 3.6 | FR-B01 to FR-B10 |
 | Packages and prices | 3.7 | FR-P01 to FR-P03 |
 | Customer account | 3.8 | FR-C01 to FR-C08 |
-| Service tracking | 3.9 | FR-T01 to FR-T04 |
+| Service tracking | 3.9 | FR-T01 to FR-T05 |
 | Payments | 3.10 | FR-PY01 to FR-PY07 |
 | Admin dashboard | 3.11 | FR-A01 to FR-A14 |
 | Technical development | 4 | TC-F01 to TC-B07 |
