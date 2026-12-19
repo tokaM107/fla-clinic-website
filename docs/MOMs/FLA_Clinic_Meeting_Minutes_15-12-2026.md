@@ -20,8 +20,15 @@
 
 -   The horses displayed under the Stallions and Mares sections are
     owned by the clinic.
--   Customers may request to have their own horses displayed on the
     website, subject to the clinic's review and approval.
+-   Customers may add and update their private horse records directly for
+    service use.
+-   A private customer-owned horse requires a separate publication
+    request before it can appear in the public website.
+-   Once a customer-owned horse is approved for public display, the
+    customer must submit a separate update request for public horse
+    details. The update requires clinic review and approval before the
+    public record changes.
 -   The clinic will provide all horse information. Mr. Ahmed Ismail will
     assist in providing pedigree information.
 -   Pedigrees should cover a maximum of five generations.

@@ -252,7 +252,7 @@ The clinic must confirm the complete list, individual service names and categori
 - Whether she is a donor or recipient
 - Status: available for sale, available for service, or display only
 
-**FR-H08:** Stallions and mares presented in the clinic catalogue are clinic-owned. A customer may request that their own horse be displayed. The clinic must review and approve the request before the horse is published. Customer registration of a horse for service does not automatically publish that horse in the public catalogue.
+**FR-H08:** Stallions and mares presented in the clinic catalogue are clinic-owned. A customer may register and manage their own horse privately for services. Adding a customer-owned horse to the public catalogue requires a separate publication request that the clinic must review and approve. Public-listing approval does not permit direct public-record editing; the customer must submit a separate update request for every proposed change to the publicly displayed horse data. Customer registration of a horse for service does not automatically publish that horse in the public catalogue.
 
 ### 3.5 Media Library
 
@@ -307,14 +307,14 @@ The proposed booking-method group and method for each standalone service are lis
 | ID | Section | Description |
 | --- | --- | --- |
 | FR-C01 | Personal data | View and edit customer information. |
-| FR-C02 | My Horses | Register, view, and select the customer's horses for services. Customers cannot directly edit registered horse details. |
+| FR-C02 | My Horses | Register, view, update, and select the customer's privately owned horses for services. Direct updates are allowed for private service records. |
 | FR-C03 | My Bookings | List bookings and view the details of each booking. |
 | FR-C04 | Service tracking | Display the service timeline described in Section 3.9. |
 | FR-C05 | Upcoming appointments | View scheduled appointments. |
 | FR-C06 | Payments and invoices | View payment history and download invoices. |
 | FR-C07 | Notifications | Notify customers of booking, service, and payment status changes. |
 | FR-C08 | Sign up and login | Support registration, login, and password recovery. |
-| FR-C09 | Horse update requests | Allow customers to submit requests to update registered horse details. An administrator must review and approve a request before the horse record is changed. |
+| FR-C09 | Horse update requests | Allow customers to submit requests to publish an owned horse and to update an approved public horse listing. Private horse data may be updated directly for service use. An administrator must review and approve public-listing requests and all public-horse update requests before any public record is changed. |
 
 ### 3.9 Service Tracking
 
