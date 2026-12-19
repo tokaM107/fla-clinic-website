@@ -123,8 +123,10 @@ The permission model is additive:
 - Clinic team permissions include operational booking, customer, horse, service, and content management.
 - The admin dashboard must support three administrative levels. The project team defines the exact roles and permissions; one person currently administers the website.
 - Customers must sign in before booking. They can register their horses for services; those records are not automatically public.
-- Customers cannot directly edit registered horse details; they submit update requests for administrative review.
-- Public stallion and mare catalogue records are clinic-owned. A customer's request to publish their own horse requires clinic review and approval.
+- Customers may directly add and update their private horse records for service use.
+- Public stallion and mare catalogue records are clinic-owned or separately approved customer-owned public listings.
+- A customer-owned horse requires a publication request and clinic review before it is added to the public catalogue.
+- After public approval, customers cannot directly edit the public listing. Every proposed public-detail change requires a separate review-and-approval update request.
 
 ## 3. Booking Flow
 
@@ -306,8 +308,9 @@ erDiagram
 
 ### Key Relationships
 
-- A customer may register multiple horses for services; clinic-owned catalogue horses do not require a customer owner.
-- Customer-owned horses requested for public display require clinic approval.
+- A customer may register and directly update multiple private horses for services; clinic-owned catalogue horses do not require a customer owner.
+- Customer-owned horses requested for public display require clinic approval as a separate publication action.
+- Publicly approved customer-owned horse records require a separate approved update request for any subsequent public-detail changes.
 - Pedigree information is limited to five generations.
 - A customer may create multiple bookings.
 - A booking links to one service, one applicable horse, and one package.

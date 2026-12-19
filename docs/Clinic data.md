@@ -37,3 +37,4 @@ No English version was provided.
 | Detail | Information |
 | --- | --- |
 | Phone | 0555988918 |
+| Instagram | https://www.instagram.com/flaclinic/ |

@@ -75,7 +75,9 @@ For each stallion, the Admin Dashboard should support:
 - Service fee
 - Status
 - For customer-owned horses proposed for public display, provide the owner's request and information needed for clinic review and approval
-- Customer-submitted horse detail changes must be reviewed by an administrator; customers cannot directly edit horse records
+- Customers may add and update their privately owned horse records directly for service use.
+- Adding a private customer-owned horse to the public website requires a separate clinic-review publication request.
+- After a customer-owned horse is approved for public display, customers may not edit the public listing directly; each proposed public-detail change requires a separate administrator-approved update request.
 
 ## Mare Information
 
