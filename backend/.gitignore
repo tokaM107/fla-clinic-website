@@ -1,0 +1,24 @@
+# Local credentials and PostgreSQL exports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dump
+*.backup
+*.sql.gz
+/backups/
+/database/backups/
+
+# Build, test and development output
+*.tsbuildinfo
+*.log
+coverage/
+.cache/
+.DS_Store
+
+# Nest CLI generated local assistant files
+/.agents/
+/.claude/
+/AGENTS.md
+/CLAUDE.md
