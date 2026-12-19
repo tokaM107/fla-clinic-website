@@ -1,5 +1,8 @@
 # Clinic FLA booking system
 
+For request fields and fictional payload examples, see the [booking API draft](../api/Booking%20API%20Draft.md).
+For proposed role and booking checks, see the [booking permission and test draft](../testing/Booking%20Permission%20and%20Test%20Draft.md).
+
 Review draft for the first backend task in the [delivery plan](../plan/FLA%20Clinic%20-%20One-Month%20Delivery%20Plan.md). See [SRS §§3.3–3.10](../SRS/SRS.md) and the [platform overview](Platform%20Design.md). Open this file in a Mermaid-enabled Markdown preview.
 
 ## 1. Draw the system boundary

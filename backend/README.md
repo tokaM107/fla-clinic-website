@@ -15,6 +15,16 @@ On Windows, copy .env.example to .env only if .env does not exist. Keep existing
 
 Open http://localhost:3000/api/services (or your configured PORT). An empty array is normal. To add two fictional, published, non-bookable examples locally, run `npm run db:seed`. Repeating it skips matching English names. Real customer data and secrets stay out of Git.
 
+## Provisional account and booking API
+
+- `POST /api/auth/register` creates a customer account with `email`, `displayName`, `password`, and optional `phone`.
+- `POST /api/auth/sign-in` accepts `email` and `password`; successful registration/sign-in returns an HttpOnly `fla_session` cookie. `GET /api/auth/me` reads the session, and `POST /api/auth/sign-out` revokes it.
+- Passwords are stored as scrypt hashes. Sessions are opaque random tokens stored as SHA-256 hashes in PostgreSQL and expire after 12 hours. The cookie is `Secure` when `NODE_ENV=production`; serve production only over HTTPS.
+- `GET /api/horses` returns published display fields. `GET /api/account/horses` and `GET /api/account/bookings` require a customer session and are scoped to that customer. `GET /api/staff/bookings` requires the `staff` or `system_admin` role; fine-grained administrative roles remain to be defined.
+- `POST /api/bookings` requires a customer session. The provisional request fields and fictional examples are in [Booking API Draft](../docs/api/Booking%20API%20Draft.md). New requests start with booking status `requested`; payment status and booked total remain unset until arrangements and costs are confirmed.
+
+These routes are under review. Email verification and password recovery need an approved notification workflow; staff account enrollment and the exact administrative permission levels still need a project decision. The proposed service-to-booking mapping and service-specific fields need clinic approval before the endpoint is treated as a production contract.
+
 ## Pull team updates
 
 Stop the dev server first. From backend on the shared branch, run
@@ -25,7 +35,7 @@ npm run db:sync
 npm run start:dev
 ```
 
-db:sync installs locked dependencies with npm ci and runs db:setup. Setup creates the database when absent and applies pending SQL files. For an existing core.sql installation, it compares public schema definitions with a temporary reference using pg_dump before recording the initial migration. If they differ, back up the database and reconcile the differences before retrying.
+db:sync installs locked dependencies with `npm ci --include=optional` and runs db:setup. Optional platform binaries are needed by the configured test and lint tools. Setup creates the database when absent and applies pending SQL files. For an existing core.sql installation, it compares public schema definitions with a temporary reference using pg_dump before recording the initial migration. If they differ, back up the database and reconcile the differences before retrying.
 
 Every npm run start:dev runs migration:up first. Restart after pulling. A running watch process does not run npm prestart hooks on file changes. Git transfers migration files only. Local edits made directly in PostgreSQL stay local.
 

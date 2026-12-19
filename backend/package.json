@@ -26,7 +26,7 @@
     "db:setup": "node --env-file-if-exists=.env database/manage.mjs setup",
     "db:seed": "npm run migration:up && node --env-file-if-exists=.env database/manage.mjs seed",
     "prestart:dev": "npm run migration:up",
-    "db:sync": "npm ci && npm run db:setup",
+    "db:sync": "npm ci --include=optional && npm run db:setup",
     "test:db": "node --env-file-if-exists=.env database/test-migrations.mjs"
   },
   "dependencies": {

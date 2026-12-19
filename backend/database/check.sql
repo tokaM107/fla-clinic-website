@@ -11,6 +11,15 @@ INSERT INTO bookings(customer_id,service_id,package_id,booking_method,booked_tot
 SELECT 1,service_id,id,'breeding',price FROM packages;
 INSERT INTO bookings(customer_id,service_id,booking_method) VALUES (1,1,'breeding');
 INSERT INTO booking_horses VALUES (1,1,'mare'),(1,2,'stallion'),(2,2,'stallion');
+DO $$
+BEGIN
+    -- The same stallion may be linked to multiple bookings. This schema fixture
+    -- has no breeding-time interval, so it tests reuse, not temporal overlap.
+    IF (SELECT count(*) FROM booking_horses
+        WHERE horse_id = 2 AND booking_id IN (1,2)) <> 2 THEN
+        RAISE EXCEPTION 'Stallion reuse across bookings must remain allowed';
+    END IF;
+END $$;
 UPDATE packages SET price = 200;
 INSERT INTO appointment_slots(starts_at,ends_at) VALUES (now(),now()+interval '15 minutes');
 INSERT INTO bookings(customer_id,service_id,booking_method,slot_id) VALUES (1,2,'appointment',1);
