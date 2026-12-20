@@ -45,7 +45,7 @@ flowchart LR
 erDiagram
     USERS ||--o{ USER_ROLES : holds
     USERS o|--o{ HORSES : owns
-    USERS o|--o{ HORSES : approves
+    USERS o|--o{ HORSES : publishes
     USERS ||--o{ BOOKINGS : requests
     SERVICES ||--o{ PACKAGES : offers
     SERVICES ||--o{ BOOKINGS : receives
@@ -56,6 +56,8 @@ erDiagram
     BOOKINGS ||--o{ TRACKING_UPDATES : receives
     USERS ||--o{ TRACKING_UPDATES : writes
 ```
+
+The owner and publisher are independent. A clinic horse has no customer owner. For a customer horse, `owner_id` identifies the owner. After owner consent, authorized staff approve and publish in one action that sets `published_by`, `published_at` and `published` without changing ownership.
 
 For example, booking 1 has two links, one to mare 1 and one to stallion 2. Booking 2 can also reference stallion 2. Neither horse nor calendar day has a uniqueness constraint. Mare conflicts remain undecided.
 
