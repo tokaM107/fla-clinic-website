@@ -32,6 +32,7 @@ The supplied mission statement, slogan, phone number, and service-area notes are
 - Clinic story, vision, mission, and values
 - Available licenses, accreditations, and certificates
 - Medical and administrative team names, photos, qualifications, and specialties
+- Partners, stables, or cooperating organizations and permission to publish their names or logos
 - Verified and publishable achievements and figures
 - Customer testimonials and success stories, if available
 
@@ -176,7 +177,7 @@ Provide the same fields listed for stallions, plus:
 
 After the Admin Dashboard is available, the clinic can gradually add or update:
 
-- Full clinic history, vision, team, qualifications, accreditations, achievements, and testimonials
+- Clinic story, vision, team, qualifications, accreditations, partners, achievements, and testimonials
 - The full horse inventory, pedigrees, achievements, offspring, and production records
 - Detailed service descriptions, preparation instructions, photos, and videos
 - Packages, detailed pricing, offers, and service-specific policies before those services go live
