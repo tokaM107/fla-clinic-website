@@ -145,7 +145,7 @@ The platform is a standalone web application built entirely with custom software
 ### 2.5 Assumptions and Dependencies
 
 - The client provides the content, logo, visual identity, and data on time.
-- The client selects the online payment gateway and payment methods before implementation.
+- The clinic selects the online payment gateway, payment methods, installment provider, and invoicing process before implementation. The project team only integrates the approved external payment and invoicing providers and does not define or operate the clinic's accounting process.
 - The client is responsible for obtaining horse owners' consent to publish their horses' photos and names.
 - The project team translates clinic-provided content into English, and the clinic reviews and approves the translations.
 - Required content and configuration inputs are listed in the separate [Client Information Checklist](Client%20Information%20Checklist.md).
@@ -175,13 +175,15 @@ The platform must include at least:
 
 - Home
 - Services, with a detail page for each service
+- Packages and pricing
+- How It Works, explaining the general service and booking stages
 - Stallions
 - Mares
 - Horse profile
 - Horse comparison
 - Media Library, as a section independent from FLA Clinic News
 - FLA Clinic News, including event and auction announcements
-- About us
+- About us, containing the clinic story, mission, vision, team, licenses, partners, testimonials, and achievements supplied and approved by the clinic
 - Booking
 - Customer account
 - Contact us
@@ -189,6 +191,37 @@ The platform must include at least:
 - Terms and conditions
 
 Educational articles, FAQs, and general educational content are postponed and are not required for the initial release.
+
+#### Packages and Pricing Page
+
+The Packages and Pricing page is a public catalogue page for presenting the clinic's available service packages and prices. It must:
+
+- Display active packages with their Arabic and English names, descriptions, included services, features, price, currency, and applicable conditions.
+- Allow visitors to browse packages by service or service category.
+- Link each package to its related service detail page and, when the package is bookable, to the applicable booking flow.
+- Display only packages and prices published by clinic staff.
+- Support package visibility changes from the admin dashboard without deleting historical package or booking information.
+- Preserve the package and price selected for an existing booking even if the clinic later changes the public package or price.
+- Clearly identify packages that require clinic confirmation before the final cost or schedule is established.
+- Support Arabic RTL and English LTR presentation and responsive layouts on desktop, tablet, and mobile.
+
+The page must not imply that a package is bookable when its related service has not been approved as bookable. Package prices, inclusions, offers, discounts, and booking-button visibility are managed through the Packages and Prices requirements in Section 3.7.
+
+#### How It Works Page
+
+The How It Works page is a public informational page explaining the general customer journey from selecting a service to completion. It must:
+
+- Explain the main stages: choose a service, select the relevant horse or horses, select a package when applicable, provide location or service details when required, select an appointment or requested date, review the request and cost, complete payment when applicable, and follow the service status.
+- Explain that customers must create an account and sign in before making a booking or reservation.
+- Explain that booking steps and required information vary by service.
+- Explain that consultations use clinic-configured 15-minute appointment slots and that boarding and teasing use flexible requested dates and durations.
+- Explain that transportation, vaccination, field visits, and show preparation may require clinic review before arrangements, scheduling, and final costs are confirmed.
+- Explain that customers can track text-based service updates through their account and receive WhatsApp notifications as the primary channel.
+- Explain that transport and other optional stages appear only when relevant to the selected service.
+- Link visitors to the Services, Packages and Pricing, Booking, and Contact Us pages.
+- Support Arabic RTL and English LTR presentation and responsive layouts on desktop, tablet, and mobile.
+
+This page is informational and must not replace the service-specific booking flows. It must not present unapproved service mappings, fixed availability rules, or payment-provider details as final requirements.
 
 ### 3.3 Services Section
 
