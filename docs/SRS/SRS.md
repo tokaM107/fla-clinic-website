@@ -49,6 +49,7 @@ Clinic FLA is a veterinary clinic specialized in horses and breeding services, i
 - Media gallery
 - Booking system
 - Packages and pricing
+- Package details
 - Customer account
 - Service tracking
 - Payment system
@@ -341,6 +342,14 @@ The proposed booking-method group and method for each standalone service are lis
 
 **FR-P06:** Each service and package must display its cancellation, modification, and refund policy as supplied by the clinic.
 
+**FR-P07:** When a visitor selects a package, the platform must open a package details view or page showing the package name, primary service, included services, features, conditions, price and currency, applicable fees, related service information, and cancellation, modification, and refund policy.
+
+**FR-P08:** The package details view must provide a **Book This Package** action only when the primary service is confirmed as bookable. If the package requires clinic review before the final cost or schedule is confirmed, the action must be presented as a request action, such as **Request This Package**.
+
+**FR-P09:** Selecting the package booking or request action must require customer sign-in, then collect the horse or horses and service-specific information required by the primary service. The customer must be able to provide the applicable appointment, requested date or duration, location, and other required details before reviewing the package, included services, and final cost.
+
+**FR-P10:** After review, the customer must either proceed to the approved payment flow or submit the package request for clinic confirmation, according to the primary service's booking rules. The platform must show clear success, error, payment-failure, and clinic-review states.
+
 ### 3.8 Customer Account
 
 | ID | Section | Description |
@@ -487,7 +496,7 @@ The proposed stages are:
 | Horses and comparison | 3.4 | FR-H01 to FR-H08 |
 | Media gallery | 3.5 | FR-M01 to FR-M05 |
 | Booking system | 3.6 | FR-B01 to FR-B12 |
-| Packages and prices | 3.7 | FR-P01 to FR-P06 |
+| Packages and prices | 3.7 | FR-P01 to FR-P10 |
 | Customer account | 3.8 | FR-C01 to FR-C09 |
 | Service tracking | 3.9 | FR-T01 to FR-T05 |
 | Payments | 3.10 | FR-PY01 to FR-PY07 |

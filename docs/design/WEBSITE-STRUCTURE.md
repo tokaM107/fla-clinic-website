@@ -73,6 +73,7 @@ flowchart TD
     Mares --> MareDetail["Mare Details"]
     Public --> Compare["Horse Comparison"]
     Public --> Packages["Packages and Pricing"]
+    Packages --> PackageDetail["Package Details"]
     Public --> HowItWorks["How It Works"]
     Public --> Media["Media Library"]
     Public --> News["FLA Clinic News"]
@@ -121,6 +122,7 @@ flowchart TD
 | Mare Details | `/mares/{slug}` | Mares | Confirmed | Visitor, customer |
 | Horse Comparison | `/horses/compare` | Stallions or Mares | Confirmed | Visitor, customer |
 | Packages and Pricing | `/packages` | Root or Services | Confirmed | Visitor, customer |
+| Package Details | `/packages/{slug}` | Packages and Pricing | Confirmed | Visitor, customer |
 | How It Works | `/how-it-works` | Root or Services | Confirmed | Visitor, customer |
 | Media Library | `/media` | Root | Confirmed | Visitor, customer |
 | FLA Clinic News | `/news` | Root | Confirmed | Visitor, customer |
@@ -363,7 +365,36 @@ The About Us page requires approved clinic story, mission, vision, team, license
 
 **Actions:** Browse by service or category, open the related service, and start the applicable booking flow.
 
-**Conditions:** Show only packages published by clinic staff. Do not show a booking action for a service that is not confirmed as bookable. Preserve booked prices when catalogue prices later change. Exact prices, currency, conditions, and policies are clinic-provided.
+**Package click behavior:** Selecting a package opens its details view or page. The details must show the package name, primary service, included services, features, conditions, price and currency, applicable fees, related service information, and cancellation/modification/refund policy. The page provides a **Book This Package** action when the primary service is confirmed as bookable. If clinic review is required before the final cost or schedule is confirmed, the action is shown as **Request This Package**.
+
+**Booking/request flow:** The customer signs in or registers, selects the required horse or horses, enters the primary service's required information, provides the applicable appointment/date/duration/location, reviews the package and final cost, and then pays through the approved flow or submits the request for clinic confirmation. Clear success, validation-error, payment-failure, and clinic-review states are required.
+
+**Conditions:** Show only packages published by clinic staff. Do not show an active booking action for a service that is not confirmed as bookable. Preserve booked prices when catalogue prices later change. Exact prices, currency, conditions, and policies are clinic-provided.
+
+### Package Details
+
+**Purpose:** Provide complete information about one published package and guide the visitor into the correct booking or clinic-review request flow.
+
+**Proposed route:** `/packages/{slug}`. Route names remain language-neutral; Arabic and English content are displayed according to the selected locale.
+
+**Page sections:**
+
+1. Package name in Arabic and English.
+2. Short and detailed package description.
+3. Primary service and link to its service details page.
+4. Included services, procedures, or deliverables.
+5. Package features and conditions.
+6. Price, currency, and applicable additional fees.
+7. Transport or location-related costs when applicable.
+8. Cancellation, modification, and refund policy.
+9. Required horse, customer, appointment, date, duration, or location information.
+10. Booking or clinic-review request action.
+
+**Actions:** The visitor can return to Packages and Pricing, open the primary service, and select **Book This Package** or **Request This Package**. The customer must sign in or register before submitting either action.
+
+**Booking behavior:** After sign-in, the platform collects the required horse or horses and primary-service information, then collects the applicable appointment, requested date or duration, location, and other service-specific fields. The customer reviews the package, included services, and final cost before proceeding to approved payment or submitting the request for clinic confirmation.
+
+**Conditions:** Show only published packages. Use **Book This Package** only when the primary service is confirmed as bookable. Use **Request This Package** when the clinic must confirm arrangements, schedule, or final cost. Show clear validation, success, payment-failure, and clinic-review states. Preserve the selected package, included services, and booked price in the resulting booking.
 
 ### How It Works
 
