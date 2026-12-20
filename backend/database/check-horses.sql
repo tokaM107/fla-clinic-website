@@ -1,0 +1,41 @@
+-- Disposable database after two seed runs. Roll back the simulated publication.
+BEGIN;
+DO $$
+DECLARE
+  customer bigint;
+  publisher bigint;
+  horse bigint;
+BEGIN
+  IF (SELECT count(*) FROM horses) <> 5
+     OR (SELECT count(*) FROM horses WHERE horse_type = 'stallion') <> 3
+     OR (SELECT count(*) FROM horses WHERE horse_type = 'mare') <> 2
+     OR EXISTS (SELECT FROM horses WHERE ownership <> 'clinic' OR published
+          OR published_by IS NOT NULL OR published_at IS NOT NULL OR owner_consent_at IS NOT NULL
+          OR name_ar IS NULL OR name_en IS NULL) THEN
+    RAISE EXCEPTION 'Expected five private bilingual demo horses';
+  END IF;
+  INSERT INTO users(auth_identity_id, display_name) VALUES ('demo-owner','Owner') RETURNING id INTO customer;
+  INSERT INTO users(auth_identity_id, display_name) VALUES ('demo-staff','Publisher') RETURNING id INTO publisher;
+  INSERT INTO user_roles VALUES (customer,'customer'), (publisher,'staff');
+  INSERT INTO horses(ownership,owner_id,name_ar,horse_type) VALUES ('customer',customer,'اختبار','mare')
+    RETURNING id INTO horse;
+  BEGIN
+    UPDATE horses SET published = true, published_by = publisher, published_at = now() WHERE id = horse;
+    RAISE EXCEPTION 'Missing consent allowed';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  BEGIN
+    UPDATE horses SET published = true, owner_consent_at = now() WHERE ownership = 'clinic';
+    RAISE EXCEPTION 'Missing publisher allowed';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  UPDATE horses SET owner_consent_at = now() WHERE id = horse;
+  BEGIN
+    UPDATE horses SET published = true, published_by = publisher WHERE id = horse;
+    RAISE EXCEPTION 'Missing timestamp allowed';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  UPDATE horses SET published = true, published_by = publisher, published_at = now() WHERE id = horse;
+  IF NOT EXISTS (SELECT FROM horses WHERE id = horse AND owner_id = customer
+                 AND published_by = publisher AND published) THEN
+    RAISE EXCEPTION 'Owner and publisher must remain independent';
+  END IF;
+END $$;
+ROLLBACK;
