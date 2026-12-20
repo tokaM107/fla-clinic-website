@@ -305,7 +305,7 @@ The Media Library is an independent website section. Horse-related videos may ap
 
 1. Choose the service.
 2. Choose the relevant horse or horses (mare, stallion, or both), when needed for the service.
-3. Choose the package.
+3. Choose a package, when applicable. A package may include one or more services.
 4. Set the horse's location for transport or delivery, when needed.
 5. Choose an available appointment or request a flexible date and duration, as applicable to the service.
 6. Review the booking details and cost.
@@ -331,9 +331,15 @@ The proposed booking-method group and method for each standalone service are lis
 
 **FR-P01:** The dashboard must allow the clinic to manage all prices and packages at any time.
 
-**FR-P02:** Price management must cover packages, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+**FR-P02:** A package may group one or more standalone services. Each package must have a primary service that determines the initial booking entry point and booking workflow. The package must also identify all included services, inclusions, features, conditions, price, currency, and applicable fees.
 
-**FR-P03:** Each service must display its cancellation, modification, and refund policy as supplied by the clinic.
+**FR-P03:** Price management must cover packages, package-to-service relationships, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+
+**FR-P04:** When a customer selects a package, the booking must retain the selected package, primary service, included services, and final booked price. The system must preserve these values if the package, included services, or public price changes later.
+
+**FR-P05:** A package may be displayed on the Packages and Pricing page and on each related service page. A package must not display a booking action unless its primary service is confirmed as bookable.
+
+**FR-P06:** Each service and package must display its cancellation, modification, and refund policy as supplied by the clinic.
 
 ### 3.8 Customer Account
 
@@ -481,7 +487,7 @@ The proposed stages are:
 | Horses and comparison | 3.4 | FR-H01 to FR-H08 |
 | Media gallery | 3.5 | FR-M01 to FR-M05 |
 | Booking system | 3.6 | FR-B01 to FR-B12 |
-| Packages and prices | 3.7 | FR-P01 to FR-P03 |
+| Packages and prices | 3.7 | FR-P01 to FR-P06 |
 | Customer account | 3.8 | FR-C01 to FR-C09 |
 | Service tracking | 3.9 | FR-T01 to FR-T05 |
 | Payments | 3.10 | FR-PY01 to FR-PY07 |
