@@ -108,72 +108,72 @@ flowchart TD
 
 ### Public website pages
 
-| Page | Proposed route | Parent | Requirement status | Intended user |
-| --- | --- | --- | --- | --- |
-| Home | `/` | Root | Confirmed | Visitor, customer |
-| About Us | `/about` | Root | Confirmed | Visitor |
-| Services | `/services` | Root | Confirmed | Visitor, customer |
-| Service Details | `/services/{slug}` | Services | Confirmed | Visitor, customer |
-| Stallions | `/stallions` | Root | Confirmed | Visitor, customer |
-| Stallion Details | `/stallions/{slug}` | Stallions | Confirmed | Visitor, customer |
-| Mares | `/mares` | Root | Confirmed | Visitor, customer |
-| Mare Details | `/mares/{slug}` | Mares | Confirmed | Visitor, customer |
-| Horse Comparison | `/horses/compare` | Stallions or Mares | Confirmed | Visitor, customer |
-| Packages and Pricing | `/packages` | Root or Services | Confirmed | Visitor, customer |
-| Media Library | `/media` | Root | Confirmed | Visitor, customer |
-| FLA Clinic News | `/news` | Root | Confirmed | Visitor, customer |
-| Contact Us | `/contact` | Root | Confirmed | Visitor, customer |
-| Privacy Policy | `/privacy-policy` | Root or Footer | Confirmed | Public |
-| Terms and Conditions | `/terms` | Root or Footer | Confirmed | Public |
-| FAQ | `/faq` | Root or Support | Proposed, postponed | Public |
-| Educational Articles | `/articles` | News | Proposed, postponed | Public |
+| Page | Proposed route | Parent | Requirement status | Intended user | Stitch design |
+| --- | --- | --- | --- | --- | --- |
+| Home | `/` | Root | Confirmed | Visitor, customer | DONE |
+| About Us | `/about` | Root | Confirmed | Visitor | DONE |
+| Services | `/services` | Root | Confirmed | Visitor, customer | NOT YET |
+| Service Details | `/services/{slug}` | Services | Confirmed | Visitor, customer | DONE |
+| Stallions | `/stallions` | Root | Confirmed | Visitor, customer | DONE |
+| Stallion Details | `/stallions/{slug}` | Stallions | Confirmed | Visitor, customer | DONE |
+| Mares | `/mares` | Root | Confirmed | Visitor, customer | DONE |
+| Mare Details | `/mares/{slug}` | Mares | Confirmed | Visitor, customer | DONE |
+| Horse Comparison | `/horses/compare` | Stallions or Mares | Confirmed | Visitor, customer | DONE |
+| Packages and Pricing | `/packages` | Root or Services | Confirmed | Visitor, customer | DONE |
+| Media Library | `/media` | Root | Confirmed | Visitor, customer | DONE |
+| FLA Clinic News | `/news` | Root | Confirmed | Visitor, customer | DONE |
+| Contact Us | `/contact` | Root | Confirmed | Visitor, customer | DONE |
+| Privacy Policy | `/privacy-policy` | Root or Footer | Confirmed | Public | DONE |
+| Terms and Conditions | `/terms` | Root or Footer | Confirmed | Public | DONE |
+| FAQ | `/faq` | Root or Support | Proposed, postponed | Public | NO |
+| Educational Articles | `/articles` | News | Proposed, postponed | Public | NO |
 
 Route names are language-neutral. `/en` and `/ar` locale behaviour is a presentation decision and may be implemented through the selected localization approach.
 
 ### Customer portal pages
 
-| Page | Proposed route | Parent | Requirement status | Access |
-| --- | --- | --- | --- | --- |
-| Login | `/login` | Auth | Confirmed | Guest |
-| Registration | `/register` | Auth | Confirmed | Guest |
-| Password Recovery | `/password-recovery` | Auth | Confirmed | Guest |
-| Customer Dashboard | `/account` | Root | Confirmed | Customer |
-| Personal Information | `/account/profile` | Dashboard | Confirmed | Customer |
-| My Horses | `/account/horses` | Dashboard | Confirmed | Customer |
-| Horse Details | `/account/horses/{id}` | My Horses | Confirmed | Customer |
-| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed | Customer |
-| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed | Customer |
-| My Bookings | `/account/bookings` | Dashboard | Confirmed | Customer |
-| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed | Customer |
-| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed | Customer |
-| Upcoming Appointments | `/account/appointments` | Dashboard | Confirmed | Customer |
-| Payments and Invoices | `/account/payments` | Dashboard | Confirmed | Customer |
-| Notifications | `/account/notifications` | Dashboard | Confirmed | If enabled; otherwise proposed |
+| Page | Proposed route | Parent | Requirement status | Access | Stitch design |
+| --- | --- | --- | --- | --- | --- |
+| Login | `/login` | Auth | Confirmed | Guest | DONE |
+| Registration | `/register` | Auth | Confirmed | Guest | DONE |
+| Password Recovery | `/password-recovery` | Auth | Confirmed | Guest | DONE |
+| Customer Dashboard | `/account` | Root | Confirmed | Customer | NOT YET | 
+| Personal Information | `/account/profile` | Dashboard | Confirmed | Customer | NOT YET |
+| My Horses | `/account/horses` | Dashboard | Confirmed | Customer | NOT YET |
+| Horse Details | `/account/horses/{id}` | My Horses | Confirmed | Customer | NOT YET |
+| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed | Customer | NOT YET |
+| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed | Customer | NOT YET |
+| My Bookings | `/account/bookings` | Dashboard | Confirmed | Customer | NOT YET |
+| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed | Customer | NOT YET |
+| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed | Customer | NOT YET |
+| Upcoming Appointments | `/account/appointments` | Dashboard | Confirmed | Customer | NOT YET |
+| Payments and Invoices | `/account/payments` | Dashboard | Confirmed | Customer | NOT YET |
+| Notifications | `/account/notifications` | Dashboard | Confirmed | If enabled; otherwise proposed | NOT YET |
 
 Horse and booking detail routes must enforce customer ownership. Staff-only clinical notes and private owner information must never be public or visible outside authorized access.
 
 ### Admin dashboard pages
 
-| Page | Proposed route | Requirement status | Intended user |
-| --- | --- | --- | --- |
-| Overview | `/admin` | Confirmed | Administrator and assigned staff |
-| Horses and Pedigrees | `/admin/horses` | Confirmed | Authorized horse managers |
-| Horse Detail and Pedigree Editor | `/admin/horses/{id}` | Confirmed | Authorized horse managers |
-| Horse Requests | `/admin/horses/requests` | Confirmed | Administrator or assigned reviewer |
-| Services | `/admin/services` | Confirmed | Service managers and administrators |
-| Packages and Pricing | `/admin/prices` | Confirmed | Authorized price managers |
-| Appointments and Regions | `/admin/scheduling` | Confirmed | Authorized operations staff |
-| Bookings | `/admin/bookings` | Confirmed | Assigned operations staff |
-| Booking Detail | `/admin/bookings/{id}` | Confirmed | Assigned operations staff |
-| Customers | `/admin/customers` | Confirmed | Authorized staff |
-| Service Tracking | `/admin/tracking` | Confirmed | Assigned service staff |
-| Payments and Invoices | `/admin/payments` | Confirmed | Authorized finance staff |
-| Media Library | `/admin/media` | Confirmed | Authorized content staff |
-| FLA Clinic News | `/admin/news` | Confirmed | Authorized content staff |
-| Website Content | `/admin/content` | Confirmed | Authorized content staff |
-| Notifications | `/admin/notifications` | Confirmed | Authorized operations/content staff |
-| Users and Permissions | `/admin/users` | Confirmed | System administrator |
-| Settings | `/admin/settings` | Confirmed | System administrator |
+| Page | Proposed route | Requirement status | Intended user | Stitch design |
+| --- | --- | --- | --- | --- |
+| Overview | `/admin` | Confirmed | Administrator and assigned staff | NOT YET |
+| Horses and Pedigrees | `/admin/horses` | Confirmed | Authorized horse managers | NOT YET |
+| Horse Detail and Pedigree Editor | `/admin/horses/{id}` | Confirmed | Authorized horse managers | NOT YET |
+| Horse Requests | `/admin/horses/requests` | Confirmed | Administrator or assigned reviewer | NOT YET |
+| Services | `/admin/services` | Confirmed | Service managers and administrators | NOT YET |
+| Packages and Pricing | `/admin/prices` | Confirmed | Authorized price managers | NOT YET |
+| Appointments and Regions | `/admin/scheduling` | Confirmed | Authorized operations staff | NOT YET |
+| Bookings | `/admin/bookings` | Confirmed | Assigned operations staff | NOT YET |
+| Booking Detail | `/admin/bookings/{id}` | Confirmed | Assigned operations staff | NOT YET |
+| Customers | `/admin/customers` | Confirmed | Authorized staff | NOT YET |
+| Service Tracking | `/admin/tracking` | Confirmed | Assigned service staff | NOT YET |
+| Payments and Invoices | `/admin/payments` | Confirmed | Authorized finance staff | NOT YET |
+| Media Library | `/admin/media` | Confirmed | Authorized content staff | NOT YET |
+| FLA Clinic News | `/admin/news` | Confirmed | Authorized content staff | NOT YET |
+| Website Content | `/admin/content` | Confirmed | Authorized content staff | NOT YET |
+| Notifications | `/admin/notifications` | Confirmed | Authorized operations/content staff | NOT YET |
+| Users and Permissions | `/admin/users` | Confirmed | System administrator | NOT YET |
+| Settings | `/admin/settings` | Confirmed | System administrator | NOT YET |
 
 ## 3. Detailed Public Page Specifications
 
