@@ -1,6 +1,6 @@
 # FLA Clinic Delivery Plan
 
-**Period:** 14 December 2026 to 11 January 2027
+**Period:** 19 December 2026 to 13 January 2027
 
 Start with a clickable prototype, a database model, and a test booking API. Use fictional horses and bookings until the clinic confirms how its staff work.
 
@@ -20,15 +20,15 @@ The delivery target is a bilingual website where breeders can book, pay, and tra
 
 | Date | Demonstration |
 | --- | --- |
-| 20 December | Walk through service-specific booking options and a sample horse profile on staging. |
-| 27 December | Trace one test booking from horse selection through payment to reception. |
-| 3 January | Show a complete visit in the staff and customer dashboards. |
-| 10-11 January | Launch on 10 January if approved. Review live bookings and hand over on 11 January. |
+| 23 December | Walk through service-specific booking options and a sample horse profile on staging. |
+| 30 December | Trace one test booking from horse selection through payment to reception. |
+| 6 January | Show a complete visit in the staff and customer dashboards. |
+| 12-13 January | Launch on 12 January if approved. Review live bookings and hand over on 13 January. |
 
 ### Working Calendar
 
 - 20 workdays across four five-day blocks
-- Fridays, Saturdays, and 7 January are kept free
+- Thursdays and Fridays are kept free
 - Clinic review dates are requests
 - Live launch depends on clinic responses and provider access
 
@@ -46,15 +46,15 @@ At each demonstration, move backend fixes to whoever has capacity.
 
 ## 1. Prototype and Foundations
 
-**Period:** 14-20 December 2026
+**Period:** 19-23 December 2026
 
 | Day | Ghada | Toka | Alaa |
 | --- | --- | --- | --- |
-| 1 - Monday, 14 December | **Fully completed:** Set up the frontend, configured Next.js locale routes for Arabic and English, and finalized the responsive Home page for mobile and desktop in both locales. | Draw the system diagram. Model users, horses, services, and bookings in PostgreSQL. | Draft the booking API with fictional requests. List unknown rules next to each field. |
-| 2 - Tuesday, 15 December | **Completed:** Complete UI design for the main website pages, including Services. Refine the signed-in customer flow and prototypes for appointment, breeding, flexible-duration, and request-based service booking for half a day. Define the catalogue API response. | Create migrations and sample records for three stallions and two mares. Keep owner and publisher information separate. | Draft permission and booking tests. Verify overlapping bookings for one stallion are allowed; leave mare-conflict behavior unresolved. |
-| 3 - Wednesday, 16 December | Demonstrate the variants if the clinic is available. Implement catalogue reads for services and packages in NestJS. Complete UI design for the customer portal pages. | Review the data model and API examples with Alaa. Build the Next.js staff dashboard shell. | Build request validation and provisional booking states. Do not add general capacity limits; leave unconfirmed service-specific restrictions inactive. |
-| 4 - Thursday, 17 December | Build bilingual navigation and form controls. Configure the Next.js staging build and preview environment. Complete UI design for the admin portal pages. | Set up staging, automated builds, and database backups. Connect the staff horse list to sample data. | Build sign-in and access checks. Test public, customer, and staff reads with restricted records. |
-| 5 - Sunday, 20 December | Deploy the web preview. Demonstrate Home, About, and a sample profile in both languages. | Deploy the staging API and database. Restore a backup into a test database and record pending clinic decisions. | Demonstrate a booking request and confirmation using test data. Mark rules that still require answers. |
+| 1 - Saturday, 19 December | **Fully completed:** Set up the frontend, configured Next.js locale routes for Arabic and English, and finalized the responsive Home page for mobile and desktop in both locales. | Draw the system diagram. Model users, horses, services, and bookings in PostgreSQL. | Draft the booking API with fictional requests. List unknown rules next to each field. |
+| 2 - Sunday, 20 December | **Completed:** Complete UI design for the main website pages, including Services. Refine the signed-in customer flow and prototypes for appointment, breeding, flexible-duration, and request-based service booking for half a day. Define the catalogue API response. | Create migrations and sample records for three stallions and two mares. Keep owner and publisher information separate. | Draft permission and booking tests. Verify overlapping bookings for one stallion are allowed; leave mare-conflict behavior unresolved. |
+| 3 - Monday, 21 December | Demonstrate the variants if the clinic is available. Implement catalogue reads for services and packages in NestJS. Complete UI design for the customer portal pages. | Review the data model and API examples with Alaa. Build the Next.js staff dashboard shell. | Build request validation and provisional booking states. Do not add general capacity limits; leave unconfirmed service-specific restrictions inactive. |
+| 4 - Tuesday, 22 December | Build bilingual navigation and form controls. Configure the Next.js staging build and preview environment. Complete UI design for the admin portal pages. | Set up staging, automated builds, and database backups. Connect the staff horse list to sample data. | Build sign-in and access checks. Test public, customer, and staff reads with restricted records. |
+| 5 - Wednesday, 23 December | Deploy the web preview. Demonstrate Home, About, and a sample profile in both languages. | Deploy the staging API and database. Restore a backup into a test database and record pending clinic decisions. | Demonstrate a booking request and confirmation using test data. Mark rules that still require answers. |
 
 ### Review
 
@@ -64,15 +64,15 @@ If replies are pending, retain both prototype paths and continue catalogue and i
 
 ## 2. Catalogue and Booking
 
-**Period:** 21-27 December 2026
+**Period:** 26-30 December 2026
 
 | Day | Ghada | Toka | Alaa |
 | --- | --- | --- | --- |
-| 6 - Monday, 21 December | Build stallion and mare search, profile, and pedigree views. Add awards and offspring. | Build staff horse and pedigree editors. Validate parent links, mare fields, and ownership. | Enforce access rules on horse and catalogue queries. Test public, private, and unpublished records. |
-| 7 - Tuesday, 22 December | Build the horse comparison view. Connect service pages to the catalogue API and test both locales. | Implement package cards and booking links from Ghada's design. Build the quote API with horse and transport fees. | Validate two or three horses of the same type. Save the accepted quote against the booking. |
-| 8 - Wednesday, 23 December | Connect the proposed booking-method flows to sample responses. Show unavailable appointment slots, service-specific horse details, and requests pending staff review. | Build the staff booking queue and approval screen. Apply confirmed appointment, breeding, flexible-duration, and request-based booking rules. | Test 15-minute appointment-slot collisions, unavailable slots, relevant mare/stallion selection, flexible boarding/teasing requests, clinic review of service requests, and allowed stallion overlap. Leave mare-conflict behavior unresolved. |
-| 9 - Thursday, 24 December | Build checkout summary, payment status, and retry screens using test amounts. | Add payment and invoice references to the schema. Show them in the staff booking detail. | Connect a test gateway or simulator. Verify callbacks and deduplicate payment and invoice requests. |
-| 10 - Sunday, 27 December | Release the updated web demo to staging. Test mobile booking and back-navigation in both languages. | Deploy booking API and schema updates. Verify that a later price edit leaves the booked amount unchanged. | Test delayed payment, rejection, retries, and competing requests. Reconcile the test transaction. |
+| 6 - Saturday, 26 December | Build stallion and mare search, profile, and pedigree views. Add awards and offspring. | Build staff horse and pedigree editors. Validate parent links, mare fields, and ownership. | Enforce access rules on horse and catalogue queries. Test public, private, and unpublished records. |
+| 7 - Sunday, 27 December | Build the horse comparison view. Connect service pages to the catalogue API and test both locales. | Implement package cards and booking links from Ghada's design. Build the quote API with horse and transport fees. | Validate two or three horses of the same type. Save the accepted quote against the booking. |
+| 8 - Monday, 28 December | Connect the proposed booking-method flows to sample responses. Show unavailable appointment slots, service-specific horse details, and requests pending staff review. | Build the staff booking queue and approval screen. Apply confirmed appointment, breeding, flexible-duration, and request-based booking rules. | Test 15-minute appointment-slot collisions, unavailable slots, relevant mare/stallion selection, flexible boarding/teasing requests, clinic review of service requests, and allowed stallion overlap. Leave mare-conflict behavior unresolved. |
+| 9 - Tuesday, 29 December | Build checkout summary, payment status, and retry screens using test amounts. | Add payment and invoice references to the schema. Show them in the staff booking detail. | Connect a test gateway or simulator. Verify callbacks and deduplicate payment and invoice requests. |
+| 10 - Wednesday, 30 December | Release the updated web demo to staging. Test mobile booking and back-navigation in both languages. | Deploy booking API and schema updates. Verify that a later price edit leaves the booked amount unchanged. | Test delayed payment, rejection, retries, and competing requests. Reconcile the test transaction. |
 
 ### Review
 
@@ -82,15 +82,15 @@ Label the gateway as simulated until provider sandbox credentials are available.
 
 ## 3. Dashboards and Clinic Operations
 
-**Period:** 28 December 2026 to 3 January 2027
+**Period:** 2-6 January 2027
 
 | Day | Ghada | Toka | Alaa |
 | --- | --- | --- | --- |
-| 11 - Monday, 28 December | Build My Horses and My Bookings. Reuse the booking detail for upcoming visits and payment history. | Build staff customer and horse views. Add approved ownership and visibility rules to database queries. | Implement customer-scoped account, booking, and invoice APIs. Test with two separate accounts. |
-| 12 - Tuesday, 29 December | Build the customer timeline and optional in-website notifications. | Build staff stage and saved-status controls. Keep staff-only notes separate in storage. | Implement custom text updates and WhatsApp notifications as the primary channel. Test retries and role-specific note visibility. |
-| 13 - Wednesday, 30 December | Build Contact, the map, and the WhatsApp link. Implement the contact endpoint and input validation. | Build staff price, service, and permission forms. Add dashboard counts for bookings and follow-ups. | Connect the invoice provider or a test adapter. Implement invoice retrieval, reconciliation, and retry. |
-| 14 - Thursday, 31 December | Finish the independent Media Library, FLA Clinic News, and information pages using shared templates. Educational articles and FAQs are postponed. | Reuse staff forms for media and news. Add informational event and auction announcements; do not build online auction or sale transaction workflows. | Implement media associations and approved announcement visibility. Test WhatsApp notifications in staging; test email only if approved as a secondary channel. |
-| 15 - Sunday, 3 January | Deploy the web release candidate to staging. Observe a bilingual booking and record frontend fixes. | Deploy backend updates and walk reception through the staff dashboard. Record outstanding decisions. | Trace a booking through transport, care, follow-up, and invoicing. Verify WhatsApp notices and audit history. |
+| 11 - Saturday, 2 January | Build My Horses and My Bookings. Reuse the booking detail for upcoming visits and payment history. | Build staff customer and horse views. Add approved ownership and visibility rules to database queries. | Implement customer-scoped account, booking, and invoice APIs. Test with two separate accounts. |
+| 12 - Sunday, 3 January | Build the customer timeline and optional in-website notifications. | Build staff stage and saved-status controls. Keep staff-only notes separate in storage. | Implement custom text updates and WhatsApp notifications as the primary channel. Test retries and role-specific note visibility. |
+| 13 - Monday, 4 January | Build Contact, the map, and the WhatsApp link. Implement the contact endpoint and input validation. | Build staff price, service, and permission forms. Add dashboard counts for bookings and follow-ups. | Connect the invoice provider or a test adapter. Implement invoice retrieval, reconciliation, and retry. |
+| 14 - Tuesday, 5 January | Finish the independent Media Library, FLA Clinic News, and information pages using shared templates. Educational articles and FAQs are postponed. | Reuse staff forms for media and news. Add informational event and auction announcements; do not build online auction or sale transaction workflows. | Implement media associations and approved announcement visibility. Test WhatsApp notifications in staging; test email only if approved as a secondary channel. |
+| 15 - Wednesday, 6 January | Deploy the web release candidate to staging. Observe a bilingual booking and record frontend fixes. | Deploy backend updates and walk reception through the staff dashboard. Record outstanding decisions. | Trace a booking through transport, care, follow-up, and invoicing. Verify WhatsApp notices and audit history. |
 
 ### Review
 
@@ -100,15 +100,15 @@ Apply written answers to configuration, screens, and tests. Keep unapproved cont
 
 ## 4. Acceptance and Release
 
-**Period:** 4-11 January 2027
+**Period:** 9-13 January 2027
 
 | Day | Ghada | Toka | Alaa |
 | --- | --- | --- | --- |
-| 16 - Monday, 4 January | Polish approved pages and translations. Check mobile layout, keyboard navigation, and errors. | Import approved horse/catalogue records if supplied. Otherwise verify import templates or clinic data entry with sample data. Do not import historical bookings. | Apply signed-off booking, access, and billing rules. Test them against clinic examples. |
-| 17 - Tuesday, 5 January | Check Arabic and English across browsers and devices. Confirm that the production web build uses the correct API. | Test staff permissions, record counts, announcement visibility, and recovery. Configure the production domain and alerts. | Run finance and operations tests for failures, duplicate payments, invoices, and private notes. |
-| 18 - Wednesday, 6 January | Rehearse the web release and rollback. Obtain customer-journey sign-off and hand over publishing instructions. | Lead the release review and rollback rehearsal. Confirm backups, live accounts, and clinic approval. | Retest API defects. Ask finance to confirm methods, invoice fields, and the live payment test. |
-| 19 - Sunday, 10 January | Deploy the approved Next.js release. Check live forms, account views, and locale switching. | Deploy the API and database migration. Check backups, rollback readiness, and the staff booking queue. | Trace the first clinic-authorized payment with finance. Match booking, gateway, and invoice references. |
-| 20 - Monday, 11 January | Retest launch fixes. Hand over design files and the content-editing guide. | Verify backups and first bookings. Transfer access, renewal dates, and deployment instructions. | Check queues, failed events, and invoice delivery. Hand over backend runbooks and open issues. |
+| 16 - Saturday, 9 January | Polish approved pages and translations. Check mobile layout, keyboard navigation, and errors. | Import approved horse/catalogue records if supplied. Otherwise verify import templates or clinic data entry with sample data. Do not import historical bookings. | Apply signed-off booking, access, and billing rules. Test them against clinic examples. |
+| 17 - Sunday, 10 January | Check Arabic and English across browsers and devices. Confirm that the production web build uses the correct API. | Test staff permissions, record counts, announcement visibility, and recovery. Configure the production domain and alerts. | Run finance and operations tests for failures, duplicate payments, invoices, and private notes. |
+| 18 - Monday, 11 January | Rehearse the web release and rollback. Obtain customer-journey sign-off and hand over publishing instructions. | Lead the release review and rollback rehearsal. Confirm backups, live accounts, and clinic approval. | Retest API defects. Ask finance to confirm methods, invoice fields, and the live payment test. |
+| 19 - Tuesday, 12 January | Deploy the approved Next.js release. Check live forms, account views, and locale switching. | Deploy the API and database migration. Check backups, rollback readiness, and the staff booking queue. | Trace the first clinic-authorized payment with finance. Match booking, gateway, and invoice references. |
+| 20 - Wednesday, 13 January | Retest launch fixes. Hand over design files and the content-editing guide. | Verify backups and first bookings. Transfer access, renewal dates, and deployment instructions. | Check queues, failed events, and invoice delivery. Hand over backend runbooks and open issues. |
 
 ### Release Review
 
@@ -120,7 +120,7 @@ If a blocker remains, demonstrate staging, record its owner, and agree a new cut
 
 See the [Open Questions register](../Open%20Questions.md) for the current consolidated decision list. This plan section retains the work-specific context and follow-up actions.
 
-Use these questions to collect clinic decisions and track project-team-owned definitions. Request an initial walkthrough by 16 December. The team can demonstrate options using fictional records.
+Use these questions to collect clinic decisions and track project-team-owned definitions. Request an initial walkthrough by 21 December. The team can demonstrate options using fictional records.
 
 | Ask the clinic | Work the team can do now |
 | --- | --- |
@@ -137,7 +137,7 @@ Toka records the clinic approver, date, and affected screens or APIs. The assign
 
 See the [Open Questions register](../Open%20Questions.md) for the current consolidated decision list. This plan section retains the work-specific context and follow-up actions.
 
-Request finance, content, and media decisions by 23 December. These dates are review targets. Each item remains open until the clinic replies.
+Request finance, content, and media decisions by 28 December. These dates are review targets. Each item remains open until the clinic replies.
 
 | Ask the clinic | Work the team can do now |
 | --- | --- |
@@ -157,7 +157,7 @@ Unresolved release-critical decisions move the launch date.
 
 ## What to Test
 
-Use these checks during the clinic walkthrough on 3 January and again before launch.
+Use these checks during the clinic walkthrough on 6 January and again before launch.
 
 | Area | What should work |
 | --- | --- |
@@ -189,11 +189,11 @@ The clinic names a decision-maker and accountant. A separate SEO specialist owns
 
 | Due | Inputs and decisions |
 | --- | --- |
-| 14 December request | Brand files, target audience, bilingual service names, three stallions, and two mares. Supply pedigree, images, rights, and example fees. |
-| 16 December review | Approve the prototype, service stages, field coverage, and transport rates. Confirm service-specific availability rules, cancellation and refund rules, payment methods, and invoicing requirements with the accountant. |
-| 20 December request | Provide provider test accounts and clinic-supplied source content, such as package inclusions, service prerequisites, team, contact details, hours, news, event and auction announcements, and show-preparation details. The project team translates content into English for clinic review; full horse inventory and remaining content can be added later. |
-| 3 January target | Approve final prices, service descriptions, project-team translations, medical wording, policies, media, and publishing permissions. Confirm partners, testimonials, and claims approved for publication. |
-| 4-5 January | Supply live merchant and accounting access. Complete staff and finance tests, then approve or reschedule launch. |
+| 19 December request | Brand files, target audience, bilingual service names, three stallions, and two mares. Supply pedigree, images, rights, and example fees. |
+| 21 December review | Approve the prototype, service stages, field coverage, and transport rates. Confirm service-specific availability rules, cancellation and refund rules, payment methods, and invoicing requirements with the accountant. |
+| 23 December request | Provide provider test accounts and clinic-supplied source content, such as package inclusions, service prerequisites, team, contact details, hours, news, event and auction announcements, and show-preparation details. The project team translates content into English for clinic review; full horse inventory and remaining content can be added later. |
+| 6 January target | Approve final prices, service descriptions, project-team translations, medical wording, policies, media, and publishing permissions. Confirm partners, testimonials, and claims approved for publication. |
+| 9-10 January | Supply live merchant and accounting access. Complete staff and finance tests, then approve or reschedule launch. |
 
 ## SEO Specialist Schedule
 
