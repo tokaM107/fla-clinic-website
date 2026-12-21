@@ -49,6 +49,7 @@ Clinic FLA is a veterinary clinic specialized in horses and breeding services, i
 - Media gallery
 - Booking system
 - Packages and pricing
+- Package details
 - Customer account
 - Service tracking
 - Payment system
@@ -145,7 +146,7 @@ The platform is a standalone web application built entirely with custom software
 ### 2.5 Assumptions and Dependencies
 
 - The client provides the content, logo, visual identity, and data on time.
-- The client selects the online payment gateway and payment methods before implementation.
+- The clinic selects the online payment gateway, payment methods, installment provider, and invoicing process before implementation. The project team only integrates the approved external payment and invoicing providers and does not define or operate the clinic's accounting process.
 - The client is responsible for obtaining horse owners' consent to publish their horses' photos and names.
 - The project team translates clinic-provided content into English, and the clinic reviews and approves the translations.
 - Required content and configuration inputs are listed in the separate [Client Information Checklist](Client%20Information%20Checklist.md).
@@ -175,13 +176,15 @@ The platform must include at least:
 
 - Home
 - Services, with a detail page for each service
+- Packages and pricing
+- How It Works, explaining the general service and booking stages
 - Stallions
 - Mares
 - Horse profile
 - Horse comparison
 - Media Library, as a section independent from FLA Clinic News
 - FLA Clinic News, including event and auction announcements
-- About us
+- About us, containing the clinic story, mission, vision, team, licenses, partners, testimonials, and achievements supplied and approved by the clinic
 - Booking
 - Customer account
 - Contact us
@@ -189,6 +192,37 @@ The platform must include at least:
 - Terms and conditions
 
 Educational articles, FAQs, and general educational content are postponed and are not required for the initial release.
+
+#### Packages and Pricing Page
+
+The Packages and Pricing page is a public catalogue page for presenting the clinic's available service packages and prices. It must:
+
+- Display active packages with their Arabic and English names, descriptions, included services, features, price, currency, and applicable conditions.
+- Allow visitors to browse packages by service or service category.
+- Link each package to its related service detail page and, when the package is bookable, to the applicable booking flow.
+- Display only packages and prices published by clinic staff.
+- Support package visibility changes from the admin dashboard without deleting historical package or booking information.
+- Preserve the package and price selected for an existing booking even if the clinic later changes the public package or price.
+- Clearly identify packages that require clinic confirmation before the final cost or schedule is established.
+- Support Arabic RTL and English LTR presentation and responsive layouts on desktop, tablet, and mobile.
+
+The page must not imply that a package is bookable when its related service has not been approved as bookable. Package prices, inclusions, offers, discounts, and booking-button visibility are managed through the Packages and Prices requirements in Section 3.7.
+
+#### How It Works Page
+
+The How It Works page is a public informational page explaining the general customer journey from selecting a service to completion. It must:
+
+- Explain the main stages: choose a service, select the relevant horse or horses, select a package when applicable, provide location or service details when required, select an appointment or requested date, review the request and cost, complete payment when applicable, and follow the service status.
+- Explain that customers must create an account and sign in before making a booking or reservation.
+- Explain that booking steps and required information vary by service.
+- Explain that consultations use clinic-configured 15-minute appointment slots and that boarding and teasing use flexible requested dates and durations.
+- Explain that transportation, vaccination, field visits, and show preparation may require clinic review before arrangements, scheduling, and final costs are confirmed.
+- Explain that customers can track text-based service updates through their account and receive WhatsApp notifications as the primary channel.
+- Explain that transport and other optional stages appear only when relevant to the selected service.
+- Link visitors to the Services, Packages and Pricing, Booking, and Contact Us pages.
+- Support Arabic RTL and English LTR presentation and responsive layouts on desktop, tablet, and mobile.
+
+This page is informational and must not replace the service-specific booking flows. It must not present unapproved service mappings, fixed availability rules, or payment-provider details as final requirements.
 
 ### 3.3 Services Section
 
@@ -272,7 +306,7 @@ The Media Library is an independent website section. Horse-related videos may ap
 
 1. Choose the service.
 2. Choose the relevant horse or horses (mare, stallion, or both), when needed for the service.
-3. Choose the package.
+3. Choose a package, when applicable. A package may include one or more services.
 4. Set the horse's location for transport or delivery, when needed.
 5. Choose an available appointment or request a flexible date and duration, as applicable to the service.
 6. Review the booking details and cost.
@@ -298,9 +332,23 @@ The proposed booking-method group and method for each standalone service are lis
 
 **FR-P01:** The dashboard must allow the clinic to manage all prices and packages at any time.
 
-**FR-P02:** Price management must cover packages, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+**FR-P02:** A package may group one or more standalone services. Each package must have a primary service that determines the initial booking entry point and booking workflow. The package must also identify all included services, inclusions, features, conditions, price, currency, and applicable fees.
 
-**FR-P03:** Each service must display its cancellation, modification, and refund policy as supplied by the clinic.
+**FR-P03:** Price management must cover packages, package-to-service relationships, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+
+**FR-P04:** When a customer selects a package, the booking must retain the selected package, primary service, included services, and final booked price. The system must preserve these values if the package, included services, or public price changes later.
+
+**FR-P05:** A package may be displayed on the Packages and Pricing page and on each related service page. A package must not display a booking action unless its primary service is confirmed as bookable.
+
+**FR-P06:** Each service and package must display its cancellation, modification, and refund policy as supplied by the clinic.
+
+**FR-P07:** When a visitor selects a package, the platform must open a package details view or page showing the package name, primary service, included services, features, conditions, price and currency, applicable fees, related service information, and cancellation, modification, and refund policy.
+
+**FR-P08:** The package details view must provide a **Book This Package** action only when the primary service is confirmed as bookable. If the package requires clinic review before the final cost or schedule is confirmed, the action must be presented as a request action, such as **Request This Package**.
+
+**FR-P09:** Selecting the package booking or request action must require customer sign-in, then collect the horse or horses and service-specific information required by the primary service. The customer must be able to provide the applicable appointment, requested date or duration, location, and other required details before reviewing the package, included services, and final cost.
+
+**FR-P10:** After review, the customer must either proceed to the approved payment flow or submit the package request for clinic confirmation, according to the primary service's booking rules. The platform must show clear success, error, payment-failure, and clinic-review states.
 
 ### 3.8 Customer Account
 
@@ -448,7 +496,7 @@ The proposed stages are:
 | Horses and comparison | 3.4 | FR-H01 to FR-H08 |
 | Media gallery | 3.5 | FR-M01 to FR-M05 |
 | Booking system | 3.6 | FR-B01 to FR-B12 |
-| Packages and prices | 3.7 | FR-P01 to FR-P03 |
+| Packages and prices | 3.7 | FR-P01 to FR-P10 |
 | Customer account | 3.8 | FR-C01 to FR-C09 |
 | Service tracking | 3.9 | FR-T01 to FR-T05 |
 | Payments | 3.10 | FR-PY01 to FR-PY07 |
