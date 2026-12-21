@@ -412,13 +412,13 @@ The About Us page requires approved clinic story, mission, vision, team, license
 
 **Purpose:** Provide a public independent collection of approved clinic and horse media.
 
-**Sections:** Media introduction; category/filter list; photo collection; uploaded horse video file list; links to associated horse profiles.
+**Sections:** Media introduction; category/filter list; photo collection; uploaded video file list; optional links to associated horse profiles.
 
-**Data:** Media category, publication status, associated horse, and file metadata.
+**Data:** Media category, publication status, optional associated horse, bilingual metadata, and file metadata. Media may be independent clinic/general media or linked to a specific horse. The optional horse association applies to both photos and videos.
 
 **Actions:** Filter, open media detail, download or access a video file only through the clinic-approved presentation method.
 
-**Rules:** No YouTube embeds, external video links, or on-site video players. General clinic videos belong in News only unless both rules explicitly apply.
+**Rules:** No YouTube embeds, external video links, or on-site video players. A horse photo or video may appear in both the Media Library and the associated horse profile; use one approved media record and do not duplicate the file. Independent media with no horse association remains in the Media Library and is not shown on a horse profile. General clinic videos belong in News unless they are also approved for the Media Library.
 
 ### FLA Clinic News
 
