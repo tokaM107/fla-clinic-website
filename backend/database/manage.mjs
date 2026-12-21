@@ -94,7 +94,12 @@ if (action === 'setup') await ensureDatabase();
 await target.connect();
 try {
   if (action === 'seed') {
-    await target.query(await readFile('database/seeds/services.sql', 'utf8'));
+    const seeds = await Promise.all(
+      ['services', 'horses'].map((name) =>
+        readFile(`database/seeds/${name}.sql`, 'utf8'),
+      ),
+    );
+    await target.query(seeds.join('\n'));
   } else {
     const {
       rows: [state],

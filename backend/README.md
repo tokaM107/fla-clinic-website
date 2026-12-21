@@ -13,7 +13,29 @@ npm run start:dev
 
 On Windows, copy .env.example to .env only if .env does not exist. Keep existing credentials private. Edit PGHOST, PGPORT, PGUSER, PGPASSWORD and PGDATABASE as needed before syncing. Defaults use localhost, port 5432, the OS username and fla_clinic. These scripts are for local development. Deployment remains undecided.
 
-Open http://localhost:3000/api/services (or your configured PORT). An empty array is normal. To add two fictional, published, non-bookable examples locally, run `npm run db:seed`. Repeating it skips matching English names. Real customer data and secrets stay out of Git.
+Open http://localhost:3000/api/services (or your configured PORT). An empty array is normal before seeding.
+
+## Local sample data
+
+Run `npm run db:seed` from `backend` to apply pending migrations and add fictional records.
+
+- Two published services are visible through the services API with booking disabled. The seed skips matching English names.
+- Three stallions and two mares belong to the clinic and start unpublished. Their consent and publication fields are empty. The seed skips clinic horses with the same English name and birth date. Changing either value can cause the next run to recreate the original example.
+
+Run the command twice and check the results in PostgreSQL. On a fresh database the counts should stay at three stallions and two mares.
+
+```sql
+SELECT horse_type, count(*)
+FROM horses
+WHERE ownership = 'clinic' AND NOT published
+GROUP BY horse_type;
+```
+
+## Horse publication
+
+`owner_id` identifies the customer who owns a horse and stays null for clinic horses. The proposed admin action approves and publishes in one step. After verifying permissions and owner consent, the application should set `published_by` to the acting user's ID, record `published_at` and set `published` to true in one update. Ownership stays unchanged.
+
+The database requires `owner_consent_at` and both publication fields for visible horses. Hiding a listing can preserve its last publisher and timestamp. The migration stops if legacy approvals or published listings need review. Verify those records before migrating. Rollback also stops if it would erase publication history.
 
 ## Pull team updates
 
