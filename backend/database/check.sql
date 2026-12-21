@@ -10,6 +10,7 @@ INSERT INTO packages(service_id,name_ar,name_en,price) VALUES (1,'باقة','Pac
 INSERT INTO bookings(customer_id,service_id,package_id,booking_method,booked_total)
 SELECT 1,service_id,id,'breeding',price FROM packages;
 INSERT INTO bookings(customer_id,service_id,booking_method) VALUES (1,1,'breeding');
+
 INSERT INTO booking_horses VALUES (1,1,'mare'),(1,2,'stallion'),(2,2,'stallion');
 DO $$
 BEGIN

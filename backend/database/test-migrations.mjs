@@ -15,6 +15,30 @@ const run = (action) =>
     env: { ...process.env, PGDATABASE: database },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
+const assertBookingStatusConstraint = async (db) => {
+  await db.query('BEGIN');
+  try {
+    const user = await db.query(
+      "INSERT INTO users(auth_identity_id, display_name) VALUES ('status-test','Status test') RETURNING id",
+    );
+    await db.query(
+      "INSERT INTO user_roles(user_id, role_code) VALUES ($1, 'customer')",
+      [user.rows[0].id],
+    );
+    const service = await db.query(
+      "INSERT INTO services(name_ar, name_en) VALUES ('اختبار', 'Status test') RETURNING id",
+    );
+    await assert.rejects(
+      db.query(
+        "INSERT INTO bookings(customer_id, service_id, booking_method, status) VALUES ($1, $2, 'request', 'invalid')",
+        [user.rows[0].id, service.rows[0].id],
+      ),
+      (error) => error.code === '23514',
+    );
+  } finally {
+    await db.query('ROLLBACK');
+  }
+};
 await admin.connect();
 try {
   await admin.query('CREATE DATABASE ' + database);
@@ -34,6 +58,7 @@ try {
     await db.query('DROP TABLE unexpected');
     run('setup');
     run('up');
+    await assertBookingStatusConstraint(db);
     run('seed');
     const files = (await readdir('database/migrations')).filter((name) =>
       name.endsWith('.sql'),
@@ -57,6 +82,7 @@ try {
     await db.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
     run('setup');
     run('up');
+    await assertBookingStatusConstraint(db);
     assert.equal(
       (await db.query('SELECT * FROM pgmigrations')).rowCount,
       files.length,
