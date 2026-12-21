@@ -15,7 +15,7 @@ Use this register for decisions that still need an answer. Record the decision a
 | OQ-04 | For each service, which horse or horses must be provided, attend the clinic, or be transported, and what location or field-service details are required? | Customers provide horse information when a service needs it. Exact requirements vary by service and remain to be confirmed. | Clinic operations |
 | OQ-05 | Who updates each service-tracking stage, which exact statuses/stages apply to each service, and which updates or results may customers see? | Staff may select a predefined status or enter text. Updates are text-only, with no images. WhatsApp is the primary customer channel. | Clinic operations |
 | OQ-06 | What permissions belong to each of the three administrative levels, and who will be assigned as the initial website administrator? | The project team defines the three levels. One person currently administers the website. | Project team |
-| OQ-07 | What fields and review steps are required for customer horse-detail update requests and public listing requests? | Customers cannot directly edit registered horse details. Administrators review update requests; customer-owned horses require approval before public display. Clinic-owned horses form the public catalogue. | Project team and clinic management |
+| OQ-07 | What fields and review steps are required for customer-owned horse public-listing requests and public horse-detail update requests? | Customers may add and update their private horse records directly for service use. Adding a horse to the public catalogue requires clinic approval. Once published, future public-detail changes require a separate administrator-approved update request. Clinic-owned horses form the public catalogue. | Project team and clinic management |
 
 ## Payments and Notifications
 
@@ -51,7 +51,9 @@ Use this register for decisions that still need an answer. Record the decision a
 
 - Customers must sign in to book and may register horses in their personal accounts.
 - Public stallion and mare catalogue records are clinic-owned. Customer-owned horses require clinic approval before public display.
-- Customers cannot directly edit horse records; they submit update requests for administrative review.
+- Customers may add and directly update private horse records used for services.
+- Customer-owned horses require a separate publication request and clinic approval before public display.
+- After publication, customers must submit a separate update request for every proposed public horse-detail change; administrators must approve it before the public record changes.
 - Pedigrees may show a maximum of five generations.
 - A stallion may be booked for multiple mares at overlapping times; this is not a conflict.
 - Consultations use clinic-defined working hours and 15-minute slots. Applying this to other proposed appointment-based services remains subject to clinic approval. Boarding and teasing use flexible dates and durations; the clinic can receive horses at any time.
