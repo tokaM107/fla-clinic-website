@@ -136,18 +136,18 @@ Route names are language-neutral. `/en` and `/ar` locale behaviour is a presenta
 | Login | `/login` | Auth | Confirmed | Guest | DONE |
 | Registration | `/register` | Auth | Confirmed | Guest | DONE |
 | Password Recovery | `/password-recovery` | Auth | Confirmed | Guest | DONE |
-| Customer Dashboard | `/account` | Root | Confirmed | Customer | NOT YET | 
-| Personal Information | `/account/profile` | Dashboard | Confirmed | Customer | NOT YET |
-| My Horses | `/account/horses` | Dashboard | Confirmed | Customer | NOT YET |
-| Horse Details | `/account/horses/{id}` | My Horses | Confirmed; drawer/sheet preferred | Customer | NOT YET |
-| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed; modal/drawer flow | Customer | NOT YET |
-| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed; modal/drawer flow | Customer | NOT YET |
-| My Bookings | `/account/bookings` | Dashboard | Confirmed | Customer | NOT YET |
-| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed; drawer/sheet with tabs preferred | Customer | NOT YET |
-| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed; tab in booking details | Customer | NOT YET |
-| Upcoming Appointments | `/account/appointments` | Dashboard | Consolidated into My Bookings filter/dashboard section | Customer | NOT YET |
-| Payments and Invoices | `/account/payments` | Dashboard | Consolidated into booking-details tab | Customer | NOT YET |
-| Notifications | `/account/notifications` | Dashboard | Confirmed; dropdown/panel preferred, full page only if history requires it | Customer | NOT YET |
+| Customer Dashboard | `/account` | Root | Confirmed | Customer | DONE |
+| Personal Information | `/account/profile` | Dashboard | Confirmed | Customer | DONE |
+| My Horses | `/account/horses` | Dashboard | Confirmed | Customer | DONE |
+| Horse Details | `/account/horses/{id}` | My Horses | Confirmed; drawer/sheet preferred | Customer | DONE |
+| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed; modal/drawer flow | Customer | DONE |
+| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed; modal/drawer flow | Customer | DONE |
+| My Bookings | `/account/bookings` | Dashboard | Confirmed | Customer | DONE |
+| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed; drawer/sheet with tabs preferred | Customer | DONE |
+| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed; tab in booking details | Customer | DONE |
+| Upcoming Appointments | `/account/appointments` | Dashboard | Consolidated into My Bookings filter/dashboard section | Customer | DONE |
+| Payments and Invoices | `/account/payments` | Dashboard | Consolidated into booking-details tab | Customer | DONE |
+| Notifications | `/account/notifications` | Dashboard | Confirmed; dropdown/panel preferred, full page only if history requires it | Customer | DONE |
 
 Horse and booking detail routes must enforce customer ownership. Staff-only clinical notes and private owner information must never be public or visible outside authorized access.
 
@@ -175,6 +175,23 @@ The customer portal should minimize full-page navigation. Its primary areas are 
 | Notifications | `/admin/notifications` | Confirmed | Authorized operations/content staff | NOT YET |
 | Users and Permissions | `/admin/users` | Confirmed | System administrator | NOT YET |
 | Settings | `/admin/settings` | Confirmed | System administrator | NOT YET |
+
+### Recommended admin portal grouping
+
+The admin portal should use grouped navigation rather than presenting every page as one flat menu. Grouping reflects staff tasks and reduces cognitive load without changing routes, permissions, or deep links.
+
+| Navigation group | Pages | Primary purpose |
+| --- | --- | --- |
+| **Overview** | Overview | Operational summary, alerts, pending work, and shortcuts into queues |
+| **Operations** | Bookings, Booking Detail, Appointments and Regions, Customers, Service Tracking, Payments and Invoices | Receive and process customer work from booking through payment and service follow-up |
+| **Catalogue** | Horses and Pedigrees, Horse Detail and Pedigree Editor, Horse Requests, Services, Packages and Pricing | Maintain horses, services, packages, prices, and approval requests |
+| **Content** | Media Library, FLA Clinic News, Website Content | Publish and maintain public website content |
+| **Communications** | Notifications | Send approved operational messages and review delivery status |
+| **Administration** | Users and Permissions, Settings | Manage access, integrations, clinic configuration, and system settings |
+
+**Navigation behavior:** Keep Overview as the landing page. Show only groups and pages allowed by the signed-in user's role. Allow staff to pin or access frequently used pages from the dashboard. Keep Booking Detail, Horse Detail, and other record pages as deep-linkable routes opened from their parent list or dashboard queue. Do not hide urgent queue counts inside collapsed groups; show badges for pending bookings, horse requests, failed payments, and notification failures.
+
+**Experience rule:** Grouping is for navigation only. Search, filters, bulk actions, and record-level workflows remain inside the relevant list/detail pages. Operations staff should be able to move from a booking to its customer, horse, payment, tracking, and notification records without returning to the main menu.
 
 ## 3. Detailed Public Page Specifications
 
