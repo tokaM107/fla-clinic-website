@@ -83,13 +83,12 @@ flowchart TD
     Customer --> Dashboard["Customer Dashboard"]
     Dashboard --> Profile["Personal Information"]
     Dashboard --> Horses["My Horses"]
-    Horses --> HorseDetail["Horse Details"]
+    Horses --> HorseDetail["Horse Details - drawer/sheet"]
     Dashboard --> Bookings["My Bookings"]
-    Bookings --> BookingDetail["Booking Details"]
-    Dashboard --> Tracking["Service Tracking"]
-    Dashboard --> Appointments["Upcoming Appointments"]
-    Dashboard --> Payments["Payments and Invoices"]
-    Dashboard --> Notifications["Notifications"]
+    Bookings --> BookingDetail["Booking Details - drawer/sheet"]
+    BookingDetail --> Tracking["Service Tracking - tab"]
+    BookingDetail --> Payments["Payments and Invoices - tab"]
+    Dashboard --> Notifications["Notifications - dropdown/panel"]
 
     Root --> Admin["Admin Dashboard"]
     Admin --> Overview["Overview"]
@@ -140,17 +139,19 @@ Route names are language-neutral. `/en` and `/ar` locale behaviour is a presenta
 | Customer Dashboard | `/account` | Root | Confirmed | Customer | NOT YET | 
 | Personal Information | `/account/profile` | Dashboard | Confirmed | Customer | NOT YET |
 | My Horses | `/account/horses` | Dashboard | Confirmed | Customer | NOT YET |
-| Horse Details | `/account/horses/{id}` | My Horses | Confirmed | Customer | NOT YET |
-| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed | Customer | NOT YET |
-| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed | Customer | NOT YET |
+| Horse Details | `/account/horses/{id}` | My Horses | Confirmed; drawer/sheet preferred | Customer | NOT YET |
+| Public Update Request | `/account/horses/{id}/public-update-request` | Horse Details | Confirmed; modal/drawer flow | Customer | NOT YET |
+| Public Listing Request | `/account/horses/{id}/public-listing-request` | Horse Details | Confirmed; modal/drawer flow | Customer | NOT YET |
 | My Bookings | `/account/bookings` | Dashboard | Confirmed | Customer | NOT YET |
-| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed | Customer | NOT YET |
-| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed | Customer | NOT YET |
-| Upcoming Appointments | `/account/appointments` | Dashboard | Confirmed | Customer | NOT YET |
-| Payments and Invoices | `/account/payments` | Dashboard | Confirmed | Customer | NOT YET |
-| Notifications | `/account/notifications` | Dashboard | Confirmed | If enabled; otherwise proposed | NOT YET |
+| Booking Details | `/account/bookings/{id}` | My Bookings | Confirmed; drawer/sheet with tabs preferred | Customer | NOT YET |
+| Service Tracking | `/account/bookings/{id}/tracking` | Booking Details | Confirmed; tab in booking details | Customer | NOT YET |
+| Upcoming Appointments | `/account/appointments` | Dashboard | Consolidated into My Bookings filter/dashboard section | Customer | NOT YET |
+| Payments and Invoices | `/account/payments` | Dashboard | Consolidated into booking-details tab | Customer | NOT YET |
+| Notifications | `/account/notifications` | Dashboard | Confirmed; dropdown/panel preferred, full page only if history requires it | Customer | NOT YET |
 
 Horse and booking detail routes must enforce customer ownership. Staff-only clinical notes and private owner information must never be public or visible outside authorized access.
+
+The customer portal should minimize full-page navigation. Its primary areas are Dashboard, My Horses, My Bookings, and Profile. Horse details, booking details, public-listing/update requests, tracking, payments, invoices, and notifications should use drawers, dialogs, tabs, expandable rows, or mobile full-screen sheets where practical. Important records must retain deep-linkable routes and browser history even when presented in an overlay.
 
 ### Admin dashboard pages
 
@@ -437,6 +438,8 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 
 **Rules:** Show only records belonging to the signed-in customer.
 
+**Portal pattern:** This is one of the four primary customer areas. Upcoming appointments, payment alerts, active tracking, and notifications should be dashboard sections or expandable panels rather than separate primary pages.
+
 ### Personal Information
 
 **Purpose:** View and maintain customer data.
@@ -450,6 +453,8 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 ### My Horses
 
 **Purpose:** Register, view, and directly update private customer-owned horses used for services.
+
+**Portal pattern:** Keep the horse list as the main page. Open horse details in a drawer on desktop or a full-screen sheet on mobile; use modal/drawer forms for registration and listing/update requests.
 
 **Sections:** Horse list; registration entry point; horse status; publication status; update/request links.
 
@@ -473,6 +478,8 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 
 **Purpose:** List active and historical bookings.
 
+**Portal pattern:** Use filters for upcoming, pending, active, completed, cancelled, and rejected bookings. Open booking details in a drawer or mobile full-screen sheet instead of requiring separate primary navigation.
+
 **Sections:** Booking summary; current/upcoming bookings; completed/cancelled/rejected bookings; booking status and payment status.
 
 **Actions:** Filter, open booking, cancel or reschedule only if the clinic allows it, pay/retry if applicable.
@@ -482,6 +489,8 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 ### Booking Details
 
 **Purpose:** Show the complete selected booking and associated work.
+
+**Portal pattern:** Organize the drawer/sheet with tabs for Summary, Tracking, Payment & Invoice, and Communication. Preserve a deep-linkable route for refresh, sharing, and browser history.
 
 **Sections:** Booking reference and created date; service; package and preserved price; selected horses/stallion/mare; appointment/flexible dates or field location; customer and clinic confirmations; booking status; payment summary; tracking summary; staff-visible/ customer-visible notes; invoice link.
 
@@ -507,6 +516,8 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 
 **Actions:** Open booking, follow clinic cancellation/rescheduling process.
 
+**Portal pattern:** Do not make this a separate primary portal page. Show upcoming appointments on the dashboard and provide an Upcoming filter inside My Bookings.
+
 ### Payments and Invoices
 
 **Purpose:** Display financial records and access invoices.
@@ -517,15 +528,19 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 
 **Rules:** Card data must not appear or be stored. Installment plans and collections are external-provider functions. Invoice fields and provider are TBD.
 
+**Portal pattern:** Present payment and invoice information in the booking-details Payment & Invoice tab. A consolidated payment history can remain available through a dashboard shortcut if the record volume later justifies it.
+
 ### Notifications
 
-**Purpose:** Provide in-account status updates when enabled.
+**Purpose:** Provide confirmed in-account system notifications for relevant customer activity.
 
 **Sections:** Booking, payment, service, horse request, and customer account notifications.
 
 **Actions:** Open related record, mark read, review communication.
 
-**Conditions:** Notification coverage and whether in-account notifications accompany WhatsApp are TBD. WhatsApp remains the primary confirmed channel.
+**Conditions:** WhatsApp remains the primary customer notification channel, with confirmed in-account system notifications available in the customer portal. The final notification event list and whether every WhatsApp event is duplicated in-account remain TBD.
+
+**Portal pattern:** Use a notification bell with a dropdown or panel. Keep a full notification page as a later fallback only if the notification history becomes too large for the panel.
 
 ## 5. Core Booking Workflows
 
@@ -550,7 +565,7 @@ All entry points must require sign-in before submission.
 6. **Provide customer details:** prefill signed-in customer information and collect missing service-specific details.
 7. **Review:** show service, horse, schedule/location, package, preserved price, additional costs, policies, and required consent.
 8. **Submit or pay:** appointment or normal flows may proceed to approved payment; request-based flows may create a pending request for clinic confirmation and payment only after arrangements and costs are confirmed.
-9. **Confirmation:** show a clear success state and booking reference; notify by WhatsApp and optionally in account.
+9. **Confirmation:** show a clear success state and booking reference; notify by WhatsApp and through applicable in-account system notifications.
 
 ### Workflow groups
 
@@ -644,7 +659,7 @@ Booking status must remain separate from payment status and service-tracking sta
 
 **Manage:** Service-specific stages, saved text statuses, customer-visible text notes, date/time, and tracking visibility.
 
-**Actions:** Select saved status or enter custom text, advance or revise applicable stages, and trigger WhatsApp and optional in-account notification.
+**Actions:** Select saved status or enter custom text, advance or revise applicable stages, and trigger WhatsApp and applicable in-account system notifications.
 
 **Rules:** Text-only updates; no customer-visible images or private clinical notes. Exact stages and owners remain TBD.
 
@@ -678,7 +693,7 @@ Booking status must remain separate from payment status and service-tracking sta
 
 ### Notifications
 
-**Manage:** Notification events, recipients, WhatsApp account/templates, optional in-account notifications, retry state, and delivery record.
+**Manage:** Notification events, recipients, WhatsApp account/templates, in-account system notifications, retry state, and delivery record.
 
 **Actions:** Send approved operational notifications and review delivery status.
 
@@ -794,7 +809,7 @@ flowchart LR
     A[Open Dashboard or Booking] --> B[Open Service Tracking]
     B --> C[View applicable text timeline]
     C --> D[Receive WhatsApp update]
-    D --> E{In-account notifications enabled?}
+    D --> E{In-account system notification applies?}
     E -->|Yes| F[Open related notification]
     E -->|No| G[Continue from booking]
 ```
@@ -878,7 +893,7 @@ Items for FAQ and educational articles must remain absent or deferred until expl
 | My Bookings/Booking Detail | Booking workflow and status |
 | Service Tracking | Text-only lifecycle |
 | Payments/Invoices | Payment and invoice records |
-| Notifications | WhatsApp and optional in-account notifications |
+| Notifications | WhatsApp and confirmed in-account system notifications |
 | Admin dashboard | Operations and content management |
 
 ## 11. Open Questions
@@ -919,7 +934,7 @@ Items for FAQ and educational articles must remain absent or deferred until expl
 | Installment provider and eligibility rules | External provider integration only | Checkout, payment history | Clinic/technical team |
 | Digital invoice provider and required fields | Required for compliant invoice records | Payments and invoices | Accounting team |
 | WhatsApp account/provider and templates | Required for primary notifications | Notifications, tracking, bookings | Clinic/technical team |
-| In-account notification event list | Defines optional customer notification scope | Notifications | Clinic/technical team |
+| In-account notification event list | Defines customer notification scope | Notifications | Clinic/technical team |
 | Horse-video formats, sizes, storage, and approved file access method | Deployment and media design | Horse profiles, Media | Clinic/technical team |
 | Hosting topology, deployment, storage, backups, and capacity | Production operations | Entire platform | Technical team |
 | Horse update/publication review fields and approver | Defines customer request workflow | My Horses, Admin requests | Clinic/project team |
