@@ -383,7 +383,7 @@ The proposed stages are:
 11. Pregnancy check result
 12. Service completed or re-insemination recommended
 
-**FR-T02:** Clinic staff must update stages from the dashboard by selecting a previously saved status or entering a custom text update. Customer-visible updates must be text-only and generate a notification through WhatsApp as the primary channel. The customer account may also display in-website notifications.
+**FR-T02:** Clinic staff must update stages from the dashboard by selecting a previously saved status or entering a custom text update. Customer-visible updates must be text-only and generate a notification through WhatsApp as the primary channel. The customer account must also display applicable in-website system notifications.
 
 **FR-T03:** The proposed stages may be approved or modified for each service type. Stages that do not apply, such as transport stages, must be hidden.
 
@@ -418,7 +418,7 @@ The proposed stages are:
 | FR-A08 | FLA Clinic News | Publish and edit news, announcements, and initiatives, including event and auction announcements. Educational articles and FAQs are postponed. |
 | FR-A09 | Media Library | Independently upload, categorize, reorder, and manage photos and videos; associate horse videos with horse profiles. |
 | FR-A10 | Appointments and regions | Configure appointment-based service working hours and 15-minute slots, and manage field-service regions. Do not configure a general daily service-capacity cap. |
-| FR-A11 | Notifications | Send WhatsApp notifications as the primary channel and support in-website notifications. Other channels require approval. |
+| FR-A11 | Notifications | Send WhatsApp notifications as the primary channel and support confirmed in-website system notifications. Other channels require approval. |
 | FR-A12 | Users and permissions | Support three administrative permission levels. The project team defines the exact roles and permissions. One person currently administers the website. |
 | FR-A13 | Statistics | Report bookings, revenue, and most-requested services. |
 | FR-A14 | Event and auction announcements | Publish informational announcements. Do not implement an online auction system or manage auction or sale operations and transactions. |
@@ -482,7 +482,7 @@ The proposed stages are:
 | AC-01 | Design | The client has provided written approval of the interactive prototype (UI-06). |
 | AC-02 | Interface | All required pages work in Arabic and English on mobile and desktop. |
 | AC-03 | Booking and payment | A signed-in customer can complete an approved service-specific booking flow, make the selected full or installment payment, and receive confirmation. |
-| AC-04 | Tracking | Clinic staff can select a saved status or enter a text update, and the customer receives it through WhatsApp; in-website notifications may also be shown. |
+| AC-04 | Tracking | Clinic staff can select a saved status or enter a text update, and the customer receives it through WhatsApp and applicable in-website system notifications. |
 | AC-05 | Administration | An edited price, package, or service appears on the website after dashboard submission; a customer horse appears publicly only after clinic approval. |
 | AC-06 | Launch | The site is published successfully on the configured domain and hosting with HTTPS enabled. |
 
