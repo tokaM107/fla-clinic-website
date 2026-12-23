@@ -41,10 +41,10 @@
 ## 3. Booking System and Services
 
 -   Each service will have its own booking process.
--   **Boarding and teasing:** Customers can select a flexible date and
-    duration. No booking conflict is expected, as the clinic can receive
+-   **Boarding and teasing (الإقامة والتشبية):** Customers can select a
+    flexible start date and duration. No booking conflict is expected, as the clinic can receive
     horses at any time.
--   **Consultations:** The clinic will define the working hours.
+-   **Consultations (الاستشارات والفحوصات):** The clinic will define the working hours.
     Bookings will be divided into 15-minute slots. Unavailable slots
     must not be bookable and may either be hidden or displayed as
     unavailable.

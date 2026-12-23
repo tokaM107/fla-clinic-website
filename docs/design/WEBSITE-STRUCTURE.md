@@ -32,7 +32,7 @@ FLA Clinic's website must explain the clinic, present its breeding and veterinar
 
 - Veterinary and reproductive consultations and examinations.
 - Natural breeding and artificial insemination.
-- Fresh, chilled, and frozen semen services.
+- Semen services with fresh, chilled, and frozen options.
 - Semen collection and analysis.
 - Embryo transfer, if confirmed as a standalone bookable service.
 - Boarding/accommodation and teasing, if independently confirmed.
@@ -201,7 +201,7 @@ Horse and booking detail routes must enforce customer ownership. Staff-only clin
    - Destination: About Us.
    - Conditions: publish approved claims and translations only.
 3. **Our Specialized Services**
-   - Service links for Natural Breeding; Artificial Insemination; Fresh, Chilled & Frozen Semen; Semen Collection & Analysis; Embryo Transfer; Pregnancy & Reproductive Examinations; Field Services & Vaccinations; Horse Transportation; Boarding & Show Preparation.
+   - Service links for Natural Breeding; Artificial Insemination; Semen Services (with Fresh, Chilled & Frozen options); Semen Collection & Analysis; Embryo Transfer; Pregnancy & Reproductive Examinations; Field Services & Vaccinations; Horse Transportation; Boarding & Show Preparation.
    - Each item leads to its relevant service detail or category.
    - **Packages Preview:** selected published packages with names, inclusions, and prices where supplied; link to Packages and Pricing.
    - Data: confirmed and published service catalogue and package records.
@@ -604,7 +604,7 @@ All entry points must require sign-in before submission.
 | Proposed group | Applicable services | Main scheduling and confirmation behavior | Status |
 | --- | --- | --- | --- |
 | Appointment-based | Veterinary Examination, Reproductive Examination, Pregnancy Examination, Pregnancy Follow-up | Working hours and 15-minute slots; unavailable slots not bookable | Proposed mapping; clinic approval required |
-| Breeding/reproduction | Natural Breeding, AI, fresh/chilled/frozen semen, collection, analysis, embryo transfer | Select relevant horse(s); clinic confirmation may be required | Proposed mapping; clinic approval required |
+| Breeding/reproduction | Natural Breeding, AI, Semen Services (fresh/chilled/frozen options), collection, analysis, embryo transfer | Select the semen option within Semen Services when applicable, then select relevant horse(s); clinic confirmation may be required | Proposed mapping; clinic approval required |
 | Flexible-duration | Boarding/accommodation, teasing | Request start date and duration; no fixed appointment conflict | Boarding confirmed; teasing arrangement TBD |
 | Request-based | Transportation, vaccination, field visit, show preparation | Submit horse/location/details; clinic confirms arrangements, schedule, and cost | Proposed mapping; clinic approval required |
 

@@ -230,28 +230,26 @@ This page is informational and must not replace the service-specific booking flo
 
 The booking-method group is a workflow attribute only. It does not change the proposed website category structure or merge services. Booking methods and service-to-group mappings remain subject to clinic review and approval.
 
-| Proposed website category | Standalone service | Proposed booking-method group | Proposed booking details |
-| --- | --- | --- | --- |
-| Consultations and examinations | Veterinary Examination | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Reproductive Examination | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Pregnancy Examination | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Pregnancy Follow-up | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Breeding and reproduction | Natural Breeding | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Artificial Insemination | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Fresh Semen | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Chilled Semen | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Frozen Semen | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Semen Collection | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Semen Analysis | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Embryo Transfer | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Boarding and care | Boarding/Accommodation | Flexible-duration | Select the horse and request a start date and duration; fixed appointment slots do not apply. |
-| Boarding and care | Teasing | Flexible-duration | Select the horse and request a start date and duration; whether this is booked independently or with boarding remains to be confirmed. |
-| Field and support services | Transportation | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Vaccination | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Field Visit | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Show Preparation | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
+| Proposed website category | Standalone service | Arabic service name | Proposed booking-method group | Proposed booking details |
+| --- | --- | --- | --- | --- |
+| Consultations and examinations | Veterinary Examination | الفحص البيطري | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
+| Consultations and examinations | Reproductive Examination | فحص التناسل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
+| Consultations and examinations | Pregnancy Examination | فحص الحمل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
+| Consultations and examinations | Pregnancy Follow-up | متابعة الحمل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
+| Breeding and reproduction | Natural Breeding | التلقيح الطبيعي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Breeding and reproduction | Artificial Insemination | التلقيح الصناعي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Breeding and reproduction | Semen Services | خدمات السائل المنوي (طازج / مبرد / مجمد) | Breeding and reproduction | Select the semen type within the service: fresh, chilled, or frozen. Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Breeding and reproduction | Semen Collection | جمع السائل المنوي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Breeding and reproduction | Semen Analysis | تحليل السائل المنوي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Breeding and reproduction | Embryo Transfer | نقل الأجنة | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
+| Boarding and care | Boarding/Accommodation | الإقامة / الإيواء | Flexible-duration | Select the horse and request a start date and duration; fixed appointment slots do not apply. |
+| Boarding and care | Teasing | التشبية | Flexible-duration | Select the horse and request a start date and duration; whether this is booked independently or with boarding remains to be confirmed. |
+| Field and support services | Transportation | النقل | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
+| Field and support services | Vaccination | التطعيم | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
+| Field and support services | Field Visit | الزيارة الميدانية | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
+| Field and support services | Show Preparation | تجهيز الخيل للعروض | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
 
-The clinic must confirm the complete list, individual service names and categories, which services are bookable, and whether embryo transfer is offered as a standalone service or teasing is offered as a service.
+The clinic must confirm the complete list, individual service names and categories, which services are bookable, the available semen options, and whether embryo transfer is offered as a standalone service or teasing is offered as a service. Fresh, chilled, and frozen semen are options within the Semen Services booking flow unless the clinic later approves separate booking services.
 
 **FR-S02:** FLA Clinic News may display informational announcements about events, auctions, and sales. The platform must not implement an online auction system or manage auction or sale operations and transactions.
 

@@ -57,18 +57,18 @@ The site will be implemented using a **Custom Full-Stack Development** approach:
 
 The following services are displayed, each with a detailed page including the description, photos, videos, packages, prices, and a booking button:
 
-- Natural Breeding.
-- Artificial Insemination.
-- Semen services: Fresh / Chilled / Frozen.
-- Semen collection and analysis.
-- Embryo Transfer.
-- Pregnancy examination and follow-up.
-- Veterinary and reproductive examinations.
-- Horse transportation and delivery (Transportation).
-- Vaccination service and field visits in the areas the clinic covers (as determined by the clinic).
-- Boarding or accommodation services.
-- **Show Preparation:** Preparing horses to participate in beauty competitions, with its details, stages, and packages as determined by the clinic.
-- **Auctions & Sales:** A seasonal, non-permanent service, held only when needed. The section is designed to appear on the site when an auction or sale offer exists, and to be hidden automatically the rest of the time, without leaving an empty page.
+- Natural Breeding (التلقيح الطبيعي).
+- Artificial Insemination (التلقيح الصناعي).
+- Semen Services (خدمات السائل المنوي), with Fresh / Chilled / Frozen options (طازج / مبرد / مجمد) selected within the service booking flow.
+- Semen collection and analysis (جمع وتحليل السائل المنوي).
+- Embryo Transfer (نقل الأجنة).
+- Pregnancy examination and follow-up (فحص ومتابعة الحمل).
+- Veterinary and reproductive examinations (الفحوصات البيطرية وفحوصات التناسل).
+- Horse transportation and delivery (Transportation) (نقل وتوصيل الخيول).
+- Vaccination service and field visits (خدمة التطعيم والزيارات الميدانية) in the areas the clinic covers, as determined by the clinic.
+- Boarding or accommodation services (خدمات الإقامة أو الإيواء).
+- **Show Preparation (تجهيز الخيل للعروض):** Preparing horses to participate in beauty competitions, with its details, stages, and packages as determined by the clinic.
+- **Auctions & Sales (المزادات وعروض البيع):** A seasonal, non-permanent informational section, shown only when an auction or sale offer exists and hidden automatically at other times without leaving an empty page. It does not include online bidding, auction management, or sales transactions.
 
 ### 4.4 Horses Section: Stallions and Mares
 
@@ -295,7 +295,7 @@ For each stallion we need:
 | Pedigree | Sire, dam, and grandparents; at least three generations preferred |
 | Achievements and championships | With the year, championship name, rank or title, and organizing body |
 | Stallion's produce | Names of offspring, their photos, and their achievements |
-| Type of service available | Natural, fresh liquid, chilled, frozen |
+| Type of service available | Natural, or Semen Services with fresh, chilled, and frozen options |
 | Stallion service fee | With clarification if it varies by type or season |
 | Booking conditions | And examinations required from the mare |
 | Owner or stable | If the stallion is owned by another party |
