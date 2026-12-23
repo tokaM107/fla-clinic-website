@@ -1,5 +1,8 @@
 # Clinic FLA booking system
 
+For request fields and fictional payload examples, see the [booking API draft](../api/Booking%20API%20Draft.md).
+For proposed role and booking checks, see the [booking permission and test draft](../testing/Booking%20Permission%20and%20Test%20Draft.md).
+
 Review draft for the first backend task in the [delivery plan](../plan/FLA%20Clinic%20-%20One-Month%20Delivery%20Plan.md). See [SRS §§3.3–3.10](../SRS/SRS.md) and the [platform overview](Platform%20Design.md). Open this file in a Mermaid-enabled Markdown preview.
 
 ## 1. Draw the system boundary
@@ -45,7 +48,7 @@ flowchart LR
 erDiagram
     USERS ||--o{ USER_ROLES : holds
     USERS o|--o{ HORSES : owns
-    USERS o|--o{ HORSES : approves
+    USERS o|--o{ HORSES : publishes
     USERS ||--o{ BOOKINGS : requests
     SERVICES ||--o{ PACKAGES : offers
     SERVICES ||--o{ BOOKINGS : receives
@@ -56,6 +59,8 @@ erDiagram
     BOOKINGS ||--o{ TRACKING_UPDATES : receives
     USERS ||--o{ TRACKING_UPDATES : writes
 ```
+
+The owner and publisher are independent. A clinic horse has no customer owner. For a customer horse, `owner_id` identifies the owner. After owner consent, authorized staff approve and publish in one action that sets `published_by`, `published_at` and `published` without changing ownership.
 
 For example, booking 1 has two links, one to mare 1 and one to stallion 2. Booking 2 can also reference stallion 2. Neither horse nor calendar day has a uniqueness constraint. Mare conflicts remain undecided.
 

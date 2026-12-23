@@ -41,7 +41,7 @@ flowchart TB
     INSTALL[External installment provider]
     NOTIFY[Customer notification handling]
     WA[WhatsApp provider<br/>Primary channel]
-    INAPP[In-website notifications<br/>Optional]
+    INAPP[In-website system notifications]
 
     V --> PUB
     C --> PUB
@@ -201,7 +201,7 @@ stateDiagram-v2
 
 Clinic staff update applicable stages from the dashboard. Optional stages, such as transport stages, are hidden when they do not apply to a service.
 
-Updates are text-only. Staff may select a saved status or enter a custom text update. Customer notifications use WhatsApp as the primary channel; in-website notifications may also be shown. Image attachments are not supported for these updates.
+Updates are text-only. Staff may select a saved status or enter a custom text update. Customer notifications use WhatsApp as the primary channel and applicable in-website system notifications are also shown in the customer account. Image attachments are not supported for these updates.
 
 ## 5. Entity Relationship Model
 

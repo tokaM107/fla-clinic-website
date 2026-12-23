@@ -288,12 +288,12 @@ The clinic must confirm the complete list, individual service names and categori
 
 ### 3.5 Media Library
 
-The Media Library is an independent website section. Horse-related videos may appear both in the Media Library and on the relevant horse profile. General clinic videos may appear in FLA Clinic News.
+The Media Library is an independent website section. Media items may be independent clinic/general photos or videos, or may be associated with a specific horse. Horse-related photos and videos may appear both in the Media Library and on the relevant horse profile. General clinic videos may appear in FLA Clinic News.
 
 | ID | Requirement |
 | --- | --- |
 | FR-M01 | Provide a Media Library section for clinic and horse photos and videos. |
-| FR-M02 | Allow horse-related videos, including achievements and events, to appear in the Media Library and on the relevant horse profile. |
+| FR-M02 | Allow approved horse-related photos and videos, including achievements and events, to appear in both the Media Library and the relevant horse profile. The same media item may be referenced in both places; it must not require duplicate file records. |
 | FR-M03 | Allow dashboard users to upload, delete, reorder, and categorize media independently of FLA Clinic News. |
 | FR-M04 | Horse videos must be uploaded as files. Do not use YouTube embeds, external video links, or on-site video players. The approved presentation method for these files remains to be confirmed. |
 | FR-M05 | Plan storage for an initial estimate of 25-30 horses with 1-2 video files per horse. Confirm video sizes, formats, and storage limits before deployment. |
@@ -381,7 +381,7 @@ The proposed stages are:
 11. Pregnancy check result
 12. Service completed or re-insemination recommended
 
-**FR-T02:** Clinic staff must update stages from the dashboard by selecting a previously saved status or entering a custom text update. Customer-visible updates must be text-only and generate a notification through WhatsApp as the primary channel. The customer account may also display in-website notifications.
+**FR-T02:** Clinic staff must update stages from the dashboard by selecting a previously saved status or entering a custom text update. Customer-visible updates must be text-only and generate a notification through WhatsApp as the primary channel. The customer account must also display applicable in-website system notifications.
 
 **FR-T03:** The proposed stages may be approved or modified for each service type. Stages that do not apply, such as transport stages, must be hidden.
 
@@ -416,7 +416,7 @@ The proposed stages are:
 | FR-A08 | FLA Clinic News | Publish and edit news, announcements, and initiatives, including event and auction announcements. Educational articles and FAQs are postponed. |
 | FR-A09 | Media Library | Independently upload, categorize, reorder, and manage photos and videos; associate horse videos with horse profiles. |
 | FR-A10 | Appointments and regions | Configure appointment-based service working hours and 15-minute slots, and manage field-service regions. Do not configure a general daily service-capacity cap. |
-| FR-A11 | Notifications | Send WhatsApp notifications as the primary channel and support in-website notifications. Other channels require approval. |
+| FR-A11 | Notifications | Send WhatsApp notifications as the primary channel and support confirmed in-website system notifications. Other channels require approval. |
 | FR-A12 | Users and permissions | Support three administrative permission levels. The project team defines the exact roles and permissions. One person currently administers the website. |
 | FR-A13 | Statistics | Report bookings, revenue, and most-requested services. |
 | FR-A14 | Event and auction announcements | Publish informational announcements. Do not implement an online auction system or manage auction or sale operations and transactions. |
@@ -480,7 +480,7 @@ The proposed stages are:
 | AC-01 | Design | The client has provided written approval of the interactive prototype (UI-06). |
 | AC-02 | Interface | All required pages work in Arabic and English on mobile and desktop. |
 | AC-03 | Booking and payment | A signed-in customer can complete an approved service-specific booking flow, make the selected full or installment payment, and receive confirmation. |
-| AC-04 | Tracking | Clinic staff can select a saved status or enter a text update, and the customer receives it through WhatsApp; in-website notifications may also be shown. |
+| AC-04 | Tracking | Clinic staff can select a saved status or enter a text update, and the customer receives it through WhatsApp and applicable in-website system notifications. |
 | AC-05 | Administration | An edited price, package, or service appears on the website after dashboard submission; a customer horse appears publicly only after clinic approval. |
 | AC-06 | Launch | The site is published successfully on the configured domain and hosting with HTTPS enabled. |
 

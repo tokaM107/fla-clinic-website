@@ -24,7 +24,7 @@ Use this register for decisions that still need an answer. Record the decision a
 | OQ-08 | Which payment gateway and payment methods will be used, and what currency, fees, settlement, refund, and tax rules apply? | The clinic will select the gateway. Full and installment payments must be supported. | Clinic management and finance |
 | OQ-09 | Which external installment provider will the clinic select, and what integration details, transaction statuses, and test access will it provide? | The provider determines eligibility and handles installment collection. The project team integrates it but does not manage or collect installments. | Clinic management and technical team |
 | OQ-10 | Which digital invoicing system/provider should be integrated, and what invoice fields, issuance rules, and accounting or ZATCA workflow are required? | The accounting team will define the digital invoicing requirements and process before technical integration. | Accounting team |
-| OQ-11 | Which WhatsApp account/provider and message templates should be used, and which notification events should also appear in the customer account? | WhatsApp is the primary channel. In-website notifications may also be provided; provider/account details and exact event coverage remain unconfirmed. | Clinic management and technical team |
+| OQ-11 | Which WhatsApp account/provider and message templates should be used, and which notification events should appear in the customer account? | WhatsApp is the primary channel. In-website system notifications are confirmed; provider/account details and exact event coverage remain unconfirmed. | Clinic management and technical team |
 
 ## Content and Media
 
@@ -62,7 +62,7 @@ Use this register for decisions that still need an answer. Record the decision a
 - Installments are handled through an external provider; the provider determines eligibility and handles collection. The project team integrates the provider but does not manage or collect installments.
 - Horse status updates are text-only. Staff may select predefined statuses or enter text.
 - WhatsApp is the primary customer notification and communication channel.
-- In-website notifications may supplement WhatsApp; whether to enable them and which events they cover remain open.
+- In-website system notifications supplement WhatsApp. The exact events they cover remain open.
 - The project team defines three administrative permission levels.
 - The project team translates supplied content into English; the clinic reviews and approves the translations.
 - Horse videos are uploaded as files and attached to horse profiles. No YouTube embeds, external video links, or on-site video players.
