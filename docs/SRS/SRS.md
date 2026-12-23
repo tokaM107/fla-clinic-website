@@ -290,12 +290,12 @@ The clinic must confirm the complete list, individual service names and categori
 
 ### 3.5 Media Library
 
-The Media Library is an independent website section. Horse-related videos may appear both in the Media Library and on the relevant horse profile. General clinic videos may appear in FLA Clinic News.
+The Media Library is an independent website section. Media items may be independent clinic/general photos or videos, or may be associated with a specific horse. Horse-related photos and videos may appear both in the Media Library and on the relevant horse profile. General clinic videos may appear in FLA Clinic News.
 
 | ID | Requirement |
 | --- | --- |
 | FR-M01 | Provide a Media Library section for clinic and horse photos and videos. |
-| FR-M02 | Allow horse-related videos, including achievements and events, to appear in the Media Library and on the relevant horse profile. |
+| FR-M02 | Allow approved horse-related photos and videos, including achievements and events, to appear in both the Media Library and the relevant horse profile. The same media item may be referenced in both places; it must not require duplicate file records. |
 | FR-M03 | Allow dashboard users to upload, delete, reorder, and categorize media independently of FLA Clinic News. |
 | FR-M04 | Horse videos must be uploaded as files. Do not use YouTube embeds, external video links, or on-site video players. The approved presentation method for these files remains to be confirmed. |
 | FR-M05 | Plan storage for an initial estimate of 25-30 horses with 1-2 video files per horse. Confirm video sizes, formats, and storage limits before deployment. |
