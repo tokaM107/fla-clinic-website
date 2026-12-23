@@ -35,6 +35,8 @@ try {
     run('setup');
     run('up');
     run('seed');
+    run('seed');
+    await db.query(await readFile('database/check-horses.sql', 'utf8'));
     const files = (await readdir('database/migrations')).filter((name) =>
       name.endsWith('.sql'),
     );

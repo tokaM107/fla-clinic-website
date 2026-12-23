@@ -73,6 +73,8 @@ flowchart TD
     Mares --> MareDetail["Mare Details"]
     Public --> Compare["Horse Comparison"]
     Public --> Packages["Packages and Pricing"]
+    Packages --> PackageDetail["Package Details"]
+    Public --> HowItWorks["How It Works"]
     Public --> Media["Media Library"]
     Public --> News["FLA Clinic News"]
     Public --> Contact["Contact Us"]
@@ -263,19 +265,19 @@ The admin portal should use grouped navigation rather than presenting every page
 
 **Homepage exclusions:** Keep Featured Stallions and Featured Mares separate. Do not add standalone sections for Pedigree & Arabian Horse Heritage, Achievements & Progeny, or Why FLA Clinic; relevant horse details belong on horse profiles, and clinic information belongs in About FLA Clinic or existing homepage sections. Do not add a generic “How It Works” section beyond the booking journey specified above. Field Services and Horse Transportation remain within Specialized Services rather than separate homepage sections.
 
-The exact clinic story, team, certificates, slogan translations, service offering status, and contact details remain subject to confirmation.
+The About Us page requires approved clinic story, mission, vision, team, licenses, partners, testimonials, achievements, and contact content. Sections may be hidden until their content is supplied and approved. Service offering status and remaining contact details remain subject to confirmation.
 
 ### About Us
 
-**Purpose:** Present the clinic's identity and approved public credentials.
+**Purpose:** Present the clinic identity, story, mission, vision, people, credentials, partners, and approved achievements.
 
-**Sections:** Clinic introduction; mission and vision; history; areas of expertise; team; licenses and certificates; achievements; approved testimonials; contact summary.
+**Sections:** Clinic story and introduction; mission; vision; medical and administrative team; licenses and accreditations; partners and cooperating organizations; achievements; approved testimonials; contact summary.
 
-**Data:** Clinic profile, team, accreditation, achievement, and testimonial records.
+**Data:** Approved clinic profile, mission and vision, team records, license and accreditation records, partner records, achievement records, testimonials, logo/brand content, and contact information.
 
 **Actions:** Open contact and services.
 
-**Conditions:** Hide unconfirmed or unapproved achievements, credentials, and testimonials. Team and certificate content is TBD.
+**Conditions:** Display only content supplied and approved by the clinic. Hide any section for which no approved content exists. Publish partner names/logos, team photos, testimonials, achievements, licenses, and certificates only after the required permissions and approvals are confirmed.
 
 ### Services
 
@@ -373,11 +375,54 @@ The exact clinic story, team, certificates, slogan translations, service offerin
 
 **Purpose:** Present published service packages and related prices.
 
-**Sections:** Package introduction; package cards or comparison; package inclusions; prices; offers and discounts; booking or service links; cancellation/modification/refund policy.
+**Sections:** Package introduction; package cards or comparison; package inclusions; prices and currency; applicable conditions; offers and discounts when approved; booking or service links; cancellation/modification/refund policy when supplied.
 
 **Data:** Service package, inclusions, price, offer, and associated booking-button records.
 
-**Conditions:** Hide missing or unpublished prices. Preserve booked prices when catalogue prices later change. Exact prices and currency are TBD.
+**Actions:** Browse by service or category, open the related service, and start the applicable booking flow.
+
+**Package click behavior:** Selecting a package opens its details view or page. The details must show the package name, primary service, included services, features, conditions, price and currency, applicable fees, related service information, and cancellation/modification/refund policy. The page provides a **Book This Package** action when the primary service is confirmed as bookable. If clinic review is required before the final cost or schedule is confirmed, the action is shown as **Request This Package**.
+
+**Booking/request flow:** The customer signs in or registers, selects the required horse or horses, enters the primary service's required information, provides the applicable appointment/date/duration/location, reviews the package and final cost, and then pays through the approved flow or submits the request for clinic confirmation. Clear success, validation-error, payment-failure, and clinic-review states are required.
+
+**Conditions:** Show only packages published by clinic staff. Do not show an active booking action for a service that is not confirmed as bookable. Preserve booked prices when catalogue prices later change. Exact prices, currency, conditions, and policies are clinic-provided.
+
+### Package Details
+
+**Purpose:** Provide complete information about one published package and guide the visitor into the correct booking or clinic-review request flow.
+
+**Proposed route:** `/packages/{slug}`. Route names remain language-neutral; Arabic and English content are displayed according to the selected locale.
+
+**Page sections:**
+
+1. Package name in Arabic and English.
+2. Short and detailed package description.
+3. Primary service and link to its service details page.
+4. Included services, procedures, or deliverables.
+5. Package features and conditions.
+6. Price, currency, and applicable additional fees.
+7. Transport or location-related costs when applicable.
+8. Cancellation, modification, and refund policy.
+9. Required horse, customer, appointment, date, duration, or location information.
+10. Booking or clinic-review request action.
+
+**Actions:** The visitor can return to Packages and Pricing, open the primary service, and select **Book This Package** or **Request This Package**. The customer must sign in or register before submitting either action.
+
+**Booking behavior:** After sign-in, the platform collects the required horse or horses and primary-service information, then collects the applicable appointment, requested date or duration, location, and other service-specific fields. The customer reviews the package, included services, and final cost before proceeding to approved payment or submitting the request for clinic confirmation.
+
+**Conditions:** Show only published packages. Use **Book This Package** only when the primary service is confirmed as bookable. Use **Request This Package** when the clinic must confirm arrangements, schedule, or final cost. Show clear validation, success, payment-failure, and clinic-review states. Preserve the selected package, included services, and booked price in the resulting booking.
+
+### How It Works
+
+**Purpose:** Explain the general customer journey from selecting a service through booking, payment when applicable, and service-status follow-up.
+
+**Sections:** Choose a service; select the relevant horse or horses; select a package when applicable; provide location or service details; select an appointment or requested date; review the request and cost; complete payment when applicable; follow service updates.
+
+**Content rules:** Explain that customers must register and sign in before booking. Explain that each service has its own workflow, consultations use clinic-configured 15-minute slots, boarding and teasing use flexible requested dates and durations, and request-based services may require clinic review before arrangements, scheduling, and final cost are confirmed.
+
+**Actions:** Link to Services, Packages and Pricing, Booking, and Contact Us.
+
+**Conditions:** This page is informational and must not replace service-specific booking flows. It must not state unapproved service mappings, availability rules, or payment-provider details as final requirements. Explain that tracking updates are text-only and WhatsApp is the primary notification channel; optional transport stages appear only when relevant.
 
 ### Media Library
 
@@ -861,8 +906,7 @@ flowchart LR
 
 | Group | Required information | Status |
 | --- | --- | --- |
-| Clinic profile | Clinic name, mission, vision, story, slogan, logo, brand files, address, map, phone, WhatsApp, email, hours, social links | Clinic data partially available; remaining items TBD |
-| Team and credentials | Names, photos, qualifications, specialties, licenses, certificates, achievements | TBD |
+| Clinic profile | Clinic name, story, mission, vision, logo, brand files, address, map, phone, WhatsApp, email, hours, social links | Clinic data partially available; remaining items TBD |
 | Services | Final Arabic/English names, categories, descriptions, eligibility, steps, package, prices, policies, media | Proposed list available; final clinic approval TBD |
 | Booking rules | Mandatory fields, horse attendance, locations, appointments, flexible durations, review steps, conflicts | Partial; clinic decisions TBD |
 | Stallions | Bilingual name, photos/videos, breed, age, color, height, specifications, status, pedigree, achievements, offspring, services, fee | Structure available; inventory content TBD |
@@ -880,9 +924,29 @@ flowchart LR
 
 ### Main navigation
 
-The public primary navigation should group Home, About, Services, Stallions, Mares, Horse Comparison, Packages/Pricing, Media, News, and Contact. Legal pages belong in the footer.
+The public primary navigation should contain only the core pages needed for clinic discovery and service conversion:
 
-Items for FAQ and educational articles must remain absent or deferred until explicitly approved and launched.
+- Home
+- About Us
+- Services
+- Horses
+  - Stallions
+  - Mares
+  - Horse Comparison
+- Packages and Pricing
+- Contact Us
+
+The following pages remain available but should be placed in the footer or linked contextually from relevant pages:
+
+- How It Works
+- Media Library
+- FLA Clinic News
+- Privacy Policy
+- Terms and Conditions
+
+The customer login/account action should be presented separately as an account button or utility action, not as a primary public-navigation item. FAQ and educational articles must remain absent or deferred until explicitly approved and launched.
+
+The **Horses** navigation item should open a dropdown containing **Stallions**, **Mares**, and **Horse Comparison**. The dropdown may also provide a link to the general horse catalogue if one is introduced during design. Each destination remains accessible on mobile through an expandable menu item.
 
 ### Content relationships
 
@@ -934,7 +998,7 @@ Items for FAQ and educational articles must remain absent or deferred until expl
 
 | Question | Why it matters | Affected pages/features | Owner |
 | --- | --- | --- | --- |
-| Final clinic story, mission, team, certificates, achievements, and testimonials | Public claims and trust content | Home, About | Clinic |
+| Clinic story, mission, vision, team, licenses, partners, testimonials, achievements, and approved contact details | Required public identity and trust content | Home, About, Contact | Clinic |
 | Exact Arabic/English clinic content and slogan | Ensures approved bilingual content | Entire public website | Project team translation/clinic review |
 | Complete horse inventory and pedigrees | Required catalogue content | Stallion/Mare profiles, comparison | Clinic/Mr. Ahmed Ismail |
 | Horse owner publication consent and rights | Protects owners and supports catalogue publication | Horse profiles and listing requests | Clinic/horse owners |
@@ -960,8 +1024,8 @@ Items for FAQ and educational articles must remain absent or deferred until expl
 
 1. The SRS requires Privacy and Terms pages but does not provide approved legal text or a confirmed policy-preparation owner.
 2. The SRS defers educational articles and FAQ, while the original public sitemap proposes them. They remain proposed or postponed and should not be included in initial-release scope.
-3. The SRS proposes "How It Works" in the delivery plan, but this is not a separately confirmed SRS page and should only be added if clinic-approved content exists.
-4. "Packages and Pricing" may belong as a public page or as subcontent on Services. Its route and title require final navigation approval, but package management itself is confirmed.
+3. The How It Works page is confirmed as a public informational page, but its content must remain limited to the approved general journey and must not invent service rules or payment-provider details.
+4. "Packages and Pricing" is a confirmed public page. Its route is proposed as `/packages`; final navigation labels may be refined during design.
 5. The delivery plan labels an estimated 400 bookings/customers, while the SRS records 400 horses/customers as a planning estimate. This is a capacity-estimation ambiguity, not a booking-capacity requirement.
 6. The SRS lists bank transfer and cash on delivery in payment examples, but no clinic decision confirms enabled methods or provider support.
 7. The SRS has a proposed 15-minute slot rule for consultations and an unresolved scope for other appointment services. The rule should not be generalized until confirmed.
