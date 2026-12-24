@@ -95,3 +95,46 @@ Check applied versions with `SELECT name, run_on FROM public.pgmigrations ORDER 
 ## Troubleshooting
 
 If PostgreSQL refuses the connection, check that the local server is running and the PG settings match your role. If the API returns an empty list, check which services are published. The [booking diagrams](../docs/diagrams/Booking-Core.md) describe the proposed domain model. The current API exposes the published services list. Booking, payment and authentication flows are still pending.
+
+## PostgreSQL backups
+
+Run from `backend` and explicitly choose the source database.
+
+```sh
+PGDATABASE=fla_clinic_staging npm run db:backup
+```
+
+Local dumps belong in the ignored backups directory. For recovery testing, restore into a new database with `pg_restore --exit-on-error --no-owner -d fla_clinic_restore_test <backup-file>`. Verify the schema, migration history and sample counts.
+
+### Offsite backups using Cloudflare R2
+
+**Status (24 December 2026)** — R2 is the selected backup storage option for the staging setup. The backup script and encrypted archive validation were tested locally. Cloudflare requires a payment method to activate R2, so account activation and bucket creation are pending the clinic or team's authorized billing details. Live uploads, cloud recovery verification and the daily scheduled job are pending. Local staging and backup tests can continue in the meantime.
+
+For local setup, install PostgreSQL client tools, age and AWS CLI. On macOS, `brew install age awscli` installs the latter two. The PostgreSQL client must be compatible with the source database.
+
+1. In the [R2 dashboard](https://dash.cloudflare.com/), activate R2 and create a private Standard bucket such as `fla-clinic-staging-backups`. Production should use a separate approved bucket and credentials.
+2. Create an R2 API token with Object Read & Write permissions scoped to that bucket. Save the access key and secret using `aws configure --profile fla-r2`. Use region `auto`. Keep credentials outside the repository.
+3. Generate a recovery key using `age-keygen -o ~/.fla-backup-recovery.key`. Store the private key securely with the person responsible for recovery, in a separate protected location. Record the public recipient printed by age-keygen. The backup job only needs the public recipient.
+4. Export the configuration in the shell or in the scheduler's environment.
+
+```sh
+export AWS_PROFILE=fla-r2
+export R2_ENDPOINT=https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com
+export R2_BUCKET=fla-clinic-staging-backups
+export BACKUP_AGE_RECIPIENT=age1YOUR_PUBLIC_RECIPIENT
+PGDATABASE=fla_clinic_staging npm run db:backup:r2
+```
+
+The upload command streams the custom-format dump through age and uploads only encrypted output. It deletes the temporary encrypted file on exit. PostgreSQL connection variables and the AWS profile are read from the process environment. npm does not automatically load these settings from .env.
+
+Verify recovery by downloading the object's full key with the configured profile, decrypting it and restoring to a fresh local test database.
+
+```sh
+umask 077
+aws s3 cp "s3://$R2_BUCKET/postgres/fla_clinic_staging/OBJECT_NAME.backup.age" backups/recovery.backup.age --endpoint-url "$R2_ENDPOINT" --region auto
+age --decrypt -i ~/.fla-backup-recovery.key -o backups/recovery.backup backups/recovery.backup.age
+createdb fla_clinic_restore_test
+pg_restore --exit-on-error --no-owner -d fla_clinic_restore_test backups/recovery.backup
+```
+
+The proposed schedule is daily at 02:00 server time with 30-day expiration on the relevant staging bucket prefix. After hosting is confirmed, configure the server scheduler to run `npm run db:backup:r2` from backend with the correct PG and R2 environment. Check the scheduler's exit status, monitor failures and regularly verify a downloaded restore. Set the lifecycle rule in the R2 dashboard after the team agrees the retention period. Production data location and retention must follow confirmed clinic requirements. Actual R2 activation, upload verification and remote scheduling require the team's account and hosting settings.
