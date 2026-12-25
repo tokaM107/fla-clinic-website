@@ -20,7 +20,9 @@ function readFields(value: string | null) {
 export default async function BookingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations("StaffBookings");
-  const result = await getBookingData<StaffBooking>(`/${encodeURIComponent(id)}`);
+  const result = /^[1-9]\d{0,18}$/.test(id)
+    ? await getBookingData<StaffBooking>(`/${id}`)
+    : { status: "notFound" as const };
   if (result.status === "signIn") return <StaffSignIn />;
 
   const back = (
@@ -72,6 +74,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
       }),
     },
     { label: t("location"), value: location.address || location.text },
+    { label: t("region"), value: location.regionId && <bdi>{location.regionId}</bdi> },
     { label: t("locationNotes"), value: location.notes },
     { label: t("request"), value: details.requestText || details.text },
     { label: t("customerNote"), value: details.customerNote },

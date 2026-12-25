@@ -69,6 +69,7 @@
     "requestedDate": "تاريخ البدء المطلوب",
     "duration": "المدة المطلوبة",
     "location": "العنوان",
+    "region": "معرّف المنطقة",
     "locationNotes": "ملاحظات الموقع",
     "request": "تفاصيل الطلب",
     "customerNote": "ملاحظة العميل",

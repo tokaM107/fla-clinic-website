@@ -69,6 +69,7 @@
     "requestedDate": "Requested start date",
     "duration": "Requested duration",
     "location": "Address",
+    "region": "Region ID",
     "locationNotes": "Location notes",
     "request": "Request details",
     "customerNote": "Customer note",
