@@ -24,11 +24,19 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 - `app/[locale]/layout.tsx` provides the language, text direction, fonts and translations shared by all pages.
 - `app/[locale]/(public)/layout.tsx` renders the public navigation. Create public pages inside this route group, such as `(public)/services/page.tsx`.
-- `app/[locale]/staff/layout.tsx` renders the staff sidebar and header. Create staff pages inside `staff/`.
+- `app/[locale]/staff/template.tsx` checks the session and role before displaying the staff sidebar and header. Create staff pages inside `staff/`. Check access when fetching private data as well. NestJS enforces permissions on each protected endpoint.
 
 Route groups are omitted from URLs, so the services example resolves to `/en/services` and `/ar/services`. A page created directly under `[locale]` will bypass the public navigation layout. When introducing another section, such as the customer portal, define its layout and update the route check to include it.
 
 Run `npm run check:routes` to detect misplaced pages. This check also runs before the production build.
+
+## Staff horse list
+
+Start NestJS on port 3001 with a local database seeded using `npm run db:seed` from `backend`. Set `BACKEND_URL` before starting Next.js if the API runs elsewhere. Use a test account with the `staff` or `system_admin` role to sign in at `/ar/staff` or `/en/staff`.
+
+If a customer account is signed in, use Switch account to revoke its session and return to staff sign-in.
+
+Open Horses to see the five unpublished samples on a fresh database. The list reads `GET /api/staff/horses` with the active session. On narrow screens each horse occupies a separate row with field labels. Switch languages to check the names and publication status. An empty database shows an empty list message.
 
 ## Learn More
 

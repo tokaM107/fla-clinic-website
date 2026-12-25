@@ -41,6 +41,23 @@ describe('AppController (e2e)', () => {
     );
   });
 
+  it('revokes the current customer session and clears the cookie when switching accounts', async () => {
+    query.mockResolvedValueOnce([
+      { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+    ]);
+    const response = await request(app.getHttpServer())
+      .post('/api/auth/sign-out')
+      .set('Cookie', `fla_session=${'a'.repeat(64)}`)
+      .expect(201);
+    expect(query).toHaveBeenCalledWith(
+      expect.stringMatching(/UPDATE user_sessions\s+SET revoked_at = now\(\)/i),
+      [expect.stringMatching(/^[a-f0-9]{64}$/)],
+    );
+    expect(response.headers['set-cookie'][0]).toContain(
+      'fla_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0',
+    );
+  });
+
   it('requires a session for customer booking reads', async () => {
     await request(app.getHttpServer()).get('/api/account/bookings').expect(401);
     expect(query).not.toHaveBeenCalled();
@@ -110,6 +127,58 @@ describe('AppController (e2e)', () => {
       .send({ serviceId: '1', schedule: { kind: 'request' } })
       .expect(401);
   });
+
+  it('requires a session to read staff horses', async () => {
+    await request(app.getHttpServer()).get('/api/staff/horses').expect(401);
+
+    expect(query).not.toHaveBeenCalled();
+  });
+
+  it('denies customers access to staff horses', async () => {
+    query.mockResolvedValueOnce([
+      { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+    ]);
+
+    await request(app.getHttpServer())
+      .get('/api/staff/horses')
+      .set('Cookie', `fla_session=${'a'.repeat(64)}`)
+      .expect(403);
+
+    expect(query).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['staff', 'system_admin'])(
+    'allows %s to read unpublished horses',
+    async (role) => {
+      const horse = {
+        id: '1',
+        name_ar: 'برق',
+        name_en: 'Barq',
+        horse_type: 'stallion',
+        breed: 'Arabian',
+        color: 'Grey',
+        ownership: 'clinic',
+        published: false,
+      };
+
+      query
+        .mockResolvedValueOnce([
+          { user_id: '20', display_name: 'Staff', roles: [role] },
+        ])
+        .mockResolvedValueOnce([horse]);
+
+      await request(app.getHttpServer())
+        .get('/api/staff/horses')
+        .set('Cookie', `fla_session=${'b'.repeat(64)}`)
+        .expect(200)
+        .expect([horse]);
+
+      expect(query).toHaveBeenNthCalledWith(
+        2,
+        expect.stringMatching(/FROM horses\s+ORDER BY id/i),
+      );
+    },
+  );
 
   afterEach(async () => {
     await app.close();

@@ -1,0 +1,40 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+
+export default function SwitchAccount() {
+  const t = useTranslations("StaffAccess");
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function signOut() {
+    setPending(true);
+    setFailed(false);
+    try {
+      const response = await fetch("/api/auth/sign-out", { method: "POST" });
+      if (response.ok || response.status === 401) {
+        window.location.reload();
+        return;
+      }
+    } catch {
+      // Keep the current page available for a retry.
+    }
+    setFailed(true);
+    setPending(false);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={signOut}
+        className="mt-4 rounded bg-[#173d32] p-3 text-white"
+      >
+        {t(pending ? "signingOut" : "switchAccount")}
+      </button>
+      {failed && <p role="alert">{t("signOutError")}</p>}
+    </>
+  );
+}
