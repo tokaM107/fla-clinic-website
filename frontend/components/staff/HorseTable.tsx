@@ -1,5 +1,7 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { Horse } from "./Horse";
+import { useHorseLabels } from "./useHorseLabels";
 import styles from "./HorseTable.module.css";
 
 type HorseTableProps = {
@@ -8,37 +10,7 @@ type HorseTableProps = {
 
 export default function HorseTable({ horses }: HorseTableProps) {
   const t = useTranslations("StaffHorses");
-  const arabic = useLocale() === "ar";
-
-  function horseName(horse: Horse) {
-    const primary = arabic ? horse.name_ar : horse.name_en;
-    const fallback = arabic ? horse.name_en : horse.name_ar;
-    return primary?.trim() || fallback?.trim() || "—";
-  }
-
-  function typeLabel(type: string) {
-    if (type === "stallion" || type === "mare") return t(type);
-    return type;
-  }
-
-  function breedLabel(breed: string | null) {
-    return breed === "Arabian" ? t("arabian") : breed || "—";
-  }
-
-  function colorLabel(color: string | null) {
-    switch (color) {
-      case "Grey":
-        return t("grey");
-      case "Bay":
-        return t("bay");
-      case "Black":
-        return t("black");
-      case "Chestnut":
-        return t("chestnut");
-      default:
-        return color || "—";
-    }
-  }
+  const getLabels = useHorseLabels();
 
   return (
     <table className={styles.table} aria-label={t("list")} role="table">
@@ -65,32 +37,37 @@ export default function HorseTable({ horses }: HorseTableProps) {
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {horses.map((horse) => (
-          <tr key={horse.id} role="row">
-            <th scope="row" role="rowheader">
-              <bdi>{horseName(horse)}</bdi>
-            </th>
-            <td role="cell" data-label={t("type")}>
-              {typeLabel(horse.horse_type)}
-            </td>
-            <td role="cell" data-label={t("breed")}>
-              {breedLabel(horse.breed)}
-            </td>
-            <td role="cell" data-label={t("color")}>
-              {colorLabel(horse.color)}
-            </td>
-            <td role="cell" data-label={t("ownership")}>
-              {t(horse.ownership)}
-            </td>
-            <td role="cell" data-label={t("publication")}>
-              <span
-                className={horse.published ? styles.published : styles.private}
-              >
-                {t(horse.published ? "published" : "unpublished")}
-              </span>
-            </td>
-          </tr>
-        ))}
+        {horses.map((horse) => {
+          const labels = getLabels(horse);
+          return (
+            <tr key={horse.id} role="row">
+              <th scope="row" role="rowheader">
+                <Link href={`/staff/horses/${horse.id}`} className={styles.recordLink}>
+                  <bdi>{labels.name}</bdi>
+                </Link>
+              </th>
+              <td role="cell" data-label={t("type")}>
+                {labels.type}
+              </td>
+              <td role="cell" data-label={t("breed")}>
+                {labels.breed}
+              </td>
+              <td role="cell" data-label={t("color")}>
+                {labels.color}
+              </td>
+              <td role="cell" data-label={t("ownership")}>
+                {labels.ownership}
+              </td>
+              <td role="cell" data-label={t("publication")}>
+                <span
+                  className={horse.published ? styles.published : styles.private}
+                >
+                  {labels.publication}
+                </span>
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );

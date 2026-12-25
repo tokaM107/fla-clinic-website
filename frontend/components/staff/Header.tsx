@@ -3,7 +3,7 @@ import styles from "./Header.module.css";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { useTranslations } from "next-intl";
 
-export default function Header() {
+export default function Header({ displayName }: { displayName: string }) {
   const t = useTranslations("staffHeader");
   return (
     <header className={styles.header}>
@@ -13,9 +13,11 @@ export default function Header() {
       </div>
 
       <div className={styles.profile}>
-          <LocaleSwitcher />
-        <span className={styles.avatar}>S</span>
-        <span className={styles.member}>{t("member")}</span>
+        <LocaleSwitcher />
+        <span className={styles.avatar} aria-hidden="true">
+          {Array.from(displayName)[0]?.toLocaleUpperCase()}
+        </span>
+        <bdi className={styles.member} title={displayName}>{displayName}</bdi>
       </div>
     </header>
   );
