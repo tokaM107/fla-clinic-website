@@ -10,5 +10,46 @@
     "contact": "Contact Us",
     "bookNow": "Book Now",
     "language": "العربية"
+  },
+  "StaffSidebar": {
+    "operations": "Operations",
+    "catalogue": "Catalogue",
+    "content": "Content",
+    "communications": "Communications",
+    "administration": "Administration",
+    "dashboard": "Dashboard",
+    "horses": "Horses",
+    "bookings": "Bookings",
+    "customers": "Customers",
+    "services": "Services & Packages",
+    "tracking": "Service Tracking",
+    "payments": "Payments & Invoices",
+    "media": "Media Library",
+    "news": "Clinic News",
+    "appointments": "Appointments & Regions",
+    "users": "Users & Permissions",
+    "notifications": "Notifications",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "navigation": "Staff navigation"
+  },
+  "staffHeader": {
+    "title": "Staff Portal",
+    "member": "Staff Member"
+  },
+  "StaffDashboard": {
+    "title": "Staff Dashboard",
+    "totalHorses": "Total Horses",
+    "bookings": "Bookings",
+    "customers": "Customers",
+    "revenue": "Revenue",
+    "recentBookings": "Recent Bookings",
+    "bookingId": "Booking ID",
+    "horse": "Horse",
+    "service": "Service",
+    "status": "Status",
+    "confirmed": "Confirmed",
+    "requested": "Requested",
+    "demoData": "Sample data"
   }
 }

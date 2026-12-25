@@ -1,0 +1,30 @@
+.card {
+  background-color: white;
+  color: #173d32;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .card {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .value {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+}

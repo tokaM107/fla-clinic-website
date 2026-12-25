@@ -10,5 +10,46 @@
     "contact": "تواصل معنا",
     "bookNow": "احجز الآن",
     "language": "English"
+  },
+  "StaffSidebar": {
+    "operations": "العمليات",
+    "catalogue": "الدليل",
+    "content": "المحتوى",
+    "communications": "الاتصالات",
+    "administration": "الإدارة",
+    "dashboard": "لوحة التحكم",
+    "horses": "الخيول",
+    "bookings": "الحجوزات",
+    "customers": "العملاء",
+    "services": "الخدمات والباقات",
+    "tracking": "متابعة الخدمات",
+    "payments": "المدفوعات والفواتير",
+    "media": "مكتبة الوسائط",
+    "news": "أخبار العيادة",
+    "appointments": "المواعيد والمناطق",
+    "users": "المستخدمون والصلاحيات",
+    "notifications": "الإشعارات",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "navigation": "قائمة الموظفين"
+  },
+  "staffHeader": {
+    "title": "بوابة الموظفين",
+    "member": "عضو الفريق"
+  },
+  "StaffDashboard": {
+    "title": "لوحة تحكم الموظفين",
+    "totalHorses": "إجمالي الخيول",
+    "bookings": "الحجوزات",
+    "customers": "العملاء",
+    "revenue": "الإيرادات",
+    "recentBookings": "أحدث الحجوزات",
+    "bookingId": "رقم الحجز",
+    "horse": "الحصان",
+    "service": "الخدمة",
+    "status": "الحالة",
+    "confirmed": "مؤكد",
+    "requested": "قيد الطلب",
+    "demoData": "بيانات تجريبية"
   }
 }
