@@ -20,6 +20,20 @@
   gap: 4px;
 }
 
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.groupTitle {
+  margin-block-start: 12px;
+  padding-inline: 12px;
+  color: #c4ded5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .menuItem {
   padding: 12px;
   border-radius: 8px;

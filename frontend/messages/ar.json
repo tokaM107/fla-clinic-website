@@ -12,6 +12,11 @@
     "language": "English"
   },
   "StaffSidebar": {
+    "operations": "العمليات",
+    "catalogue": "الدليل",
+    "content": "المحتوى",
+    "communications": "الاتصالات",
+    "administration": "الإدارة",
     "dashboard": "لوحة التحكم",
     "horses": "الخيول",
     "bookings": "الحجوزات",
@@ -102,6 +107,9 @@
     "loading": "جارٍ تحميل الخيول…"
   },
   "StaffAccess": {
+    "switchAccount": "تبديل الحساب",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "signOutError": "تعذّر تسجيل الخروج. حاول مرة أخرى.",
     "title": "بوابة الموظفين",
     "signIn": "سجّل الدخول للوصول إلى بوابة الموظفين.",
     "forbidden": "هذا الحساب لا يملك صلاحية الدخول إلى بوابة الموظفين.",

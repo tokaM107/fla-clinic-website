@@ -12,6 +12,11 @@
     "language": "العربية"
   },
   "StaffSidebar": {
+    "operations": "Operations",
+    "catalogue": "Catalogue",
+    "content": "Content",
+    "communications": "Communications",
+    "administration": "Administration",
     "dashboard": "Dashboard",
     "horses": "Horses",
     "bookings": "Bookings",
@@ -102,6 +107,9 @@
     "loading": "Loading horses…"
   },
   "StaffAccess": {
+    "switchAccount": "Switch account",
+    "signingOut": "Signing out…",
+    "signOutError": "Couldn’t sign out. Please try again.",
     "title": "Staff portal",
     "signIn": "Sign in to access the staff portal.",
     "forbidden": "This account does not have staff access.",
