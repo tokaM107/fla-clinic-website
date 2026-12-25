@@ -159,24 +159,31 @@ The customer portal should minimize full-page navigation. Its primary areas are 
 
 | Page | Proposed route | Requirement status | Intended user | Stitch design |
 | --- | --- | --- | --- | --- |
-| Overview | `/admin` | Confirmed | Administrator and assigned staff | NOT YET |
-| Horses and Pedigrees | `/admin/horses` | Confirmed | Authorized horse managers | NOT YET |
-| Horse Detail and Pedigree Editor | `/admin/horses/{id}` | Confirmed | Authorized horse managers | NOT YET |
-| Horse Requests | `/admin/horses/requests` | Confirmed | Administrator or assigned reviewer | NOT YET |
-| Services | `/admin/services` | Confirmed | Service managers and administrators | NOT YET |
-| Packages and Pricing | `/admin/prices` | Confirmed | Authorized price managers | NOT YET |
-| Appointments and Regions | `/admin/scheduling` | Confirmed | Authorized operations staff | NOT YET |
-| Bookings | `/admin/bookings` | Confirmed | Assigned operations staff | NOT YET |
-| Booking Detail | `/admin/bookings/{id}` | Confirmed | Assigned operations staff | NOT YET |
-| Customers | `/admin/customers` | Confirmed | Authorized staff | NOT YET |
-| Service Tracking | `/admin/tracking` | Confirmed | Assigned service staff | NOT YET |
-| Payments and Invoices | `/admin/payments` | Confirmed | Authorized finance staff | NOT YET |
-| Media Library | `/admin/media` | Confirmed | Authorized content staff | NOT YET |
-| FLA Clinic News | `/admin/news` | Confirmed | Authorized content staff | NOT YET |
-| Website Content | `/admin/content` | Confirmed | Authorized content staff | NOT YET |
-| Notifications | `/admin/notifications` | Confirmed | Authorized operations/content staff | NOT YET |
-| Users and Permissions | `/admin/users` | Confirmed | System administrator | NOT YET |
-| Settings | `/admin/settings` | Confirmed | System administrator | NOT YET |
+| Overview | `/staff` | Confirmed | Administrator and assigned staff | NOT YET |
+| Horses and Pedigrees | `/staff/horses` | Confirmed | Authorized horse managers | NOT YET |
+| Horse Detail and Pedigree Editor | `/staff/horses/{id}` | Confirmed | Authorized horse managers | NOT YET |
+| Horse Requests | `/staff/horses/requests` | Confirmed | Administrator or assigned reviewer | NOT YET |
+| Services | `/staff/services` | Confirmed | Service managers and administrators | NOT YET |
+| Packages and Pricing | `/staff/prices` | Confirmed | Authorized price managers | NOT YET |
+| Appointments and Regions | `/staff/appointments` | Confirmed | Authorized operations staff | NOT YET |
+| Bookings | `/staff/bookings` | Confirmed | Assigned operations staff | NOT YET |
+| Booking Detail | `/staff/bookings/{id}` | Confirmed | Assigned operations staff | NOT YET |
+| Customers | `/staff/customers` | Confirmed | Authorized staff | NOT YET |
+| Service Tracking | `/staff/tracking` | Confirmed | Assigned service staff | NOT YET |
+| Payments and Invoices | `/staff/payments` | Confirmed | Authorized finance staff | NOT YET |
+| Media Library | `/staff/media` | Confirmed | Authorized content staff | NOT YET |
+| FLA Clinic News | `/staff/news` | Confirmed | Authorized content staff | NOT YET |
+| Website Content | `/staff/content` | Confirmed | Authorized content staff | NOT YET |
+| Notifications | `/staff/notifications` | Confirmed | Authorized operations/content staff | NOT YET |
+| Users and Permissions | `/staff/users` | Confirmed | System administrator | NOT YET |
+| Settings | `/staff/settings` | Confirmed | System administrator | NOT YET |
+
+The staff pages use the locale prefix, for example `/ar/staff/appointments` and `/en/staff/appointments`. API paths are language-neutral. The table includes planned pages. The shell provides navigation and sample data.
+
+| Staff page | API endpoint | Purpose |
+| --- | --- | --- |
+| Staff portal | `POST /api/auth/sign-in`, `GET /api/auth/me`, `POST /api/auth/sign-out` | Sign in, check the session and sign out |
+| `/staff/bookings` | `GET /api/staff/bookings` | Read booking requests |
 
 ### Recommended admin portal grouping
 

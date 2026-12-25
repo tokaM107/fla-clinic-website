@@ -12,6 +12,11 @@
     "language": "English"
   },
   "StaffSidebar": {
+    "operations": "العمليات",
+    "catalogue": "الدليل",
+    "content": "المحتوى",
+    "communications": "الاتصالات",
+    "administration": "الإدارة",
     "dashboard": "لوحة التحكم",
     "horses": "الخيول",
     "bookings": "الحجوزات",
