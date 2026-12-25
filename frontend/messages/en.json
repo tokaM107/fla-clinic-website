@@ -77,6 +77,9 @@
     "loading": "Loading horses…"
   },
   "StaffAccess": {
+    "switchAccount": "Switch account",
+    "signingOut": "Signing out…",
+    "signOutError": "Couldn’t sign out. Please try again.",
     "title": "Staff portal",
     "signIn": "Sign in to access the staff portal.",
     "forbidden": "This account does not have staff access.",

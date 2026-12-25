@@ -183,6 +183,7 @@ The staff pages use the locale prefix, for example `/ar/staff/appointments` and 
 | Staff page | API endpoint | Purpose |
 | --- | --- | --- |
 | Staff portal | `POST /api/auth/sign-in`, `GET /api/auth/me`, `POST /api/auth/sign-out` | Sign in, check the session and sign out |
+| `/staff/horses` | `GET /api/staff/horses` | Read clinic and customer horses |
 | `/staff/bookings` | `GET /api/staff/bookings` | Read booking requests |
 
 ### Recommended admin portal grouping

@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
+// Keep native submission disabled until React has attached the submit handler.
+const subscribe = () => () => {};
+
 export default function StaffSignIn() {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const t = useTranslations("StaffAccess");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -38,7 +42,7 @@ export default function StaffSignIn() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid max-w-sm gap-4">
+    <form method="post" onSubmit={handleSubmit} className="grid max-w-sm gap-4">
       <p>{t("signIn")}</p>
       <label className="grid gap-1">
         {t("email")}
@@ -63,7 +67,7 @@ export default function StaffSignIn() {
       </label>
       <button
         type="submit"
-        disabled={pending}
+        disabled={!ready || pending}
         className="rounded bg-[#173d32] p-3 text-white"
       >
         {pending ? t("signingIn") : t("submit")}

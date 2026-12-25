@@ -3,6 +3,7 @@ import LocaleSwitcher from "@/components/LocaleSwitcher";
 import Header from "@/components/staff/Header";
 import Sidebar from "@/components/staff/Sidebar";
 import StaffSignIn from "@/components/staff/StaffSignIn";
+import SwitchAccount from "@/components/staff/SwitchAccount";
 import { getStaffAccess } from "./staff-access";
 import styles from "./staff.module.css";
 
@@ -19,7 +20,10 @@ export default async function StaffTemplate({ children }: { children: React.Reac
         {access.status === "signIn" ? (
           <StaffSignIn />
         ) : (
-          <p role="alert">{t(access.status)}</p>
+          <>
+            <p role="alert">{t(access.status)}</p>
+            {access.status === "forbidden" && <SwitchAccount />}
+          </>
         )}
       </main>
     );

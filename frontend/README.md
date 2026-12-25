@@ -34,6 +34,8 @@ Run `npm run check:routes` to detect misplaced pages. This check also runs befor
 
 Start NestJS on port 3001 with a local database seeded using `npm run db:seed` from `backend`. Set `BACKEND_URL` before starting Next.js if the API runs elsewhere. Use a test account with the `staff` or `system_admin` role to sign in at `/ar/staff` or `/en/staff`.
 
+If a customer account is signed in, use Switch account to revoke its session and return to staff sign-in.
+
 Open Horses to see the five unpublished samples on a fresh database. The list reads `GET /api/staff/horses` with the active session. On narrow screens each horse occupies a separate row with field labels. Switch languages to check the names and publication status. An empty database shows an empty list message.
 
 ## Learn More

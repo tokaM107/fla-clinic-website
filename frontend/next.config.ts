@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         source: "/api/auth/sign-in",
         destination: `${backendUrl}/api/auth/sign-in`,
       },
+      {
+        source: "/api/auth/sign-out",
+        destination: `${backendUrl}/api/auth/sign-out`,
+      },
     ];
   },
 

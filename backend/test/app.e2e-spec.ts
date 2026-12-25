@@ -41,6 +41,23 @@ describe('AppController (e2e)', () => {
     );
   });
 
+  it('revokes the current customer session and clears the cookie when switching accounts', async () => {
+    query.mockResolvedValueOnce([
+      { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+    ]);
+    const response = await request(app.getHttpServer())
+      .post('/api/auth/sign-out')
+      .set('Cookie', `fla_session=${'a'.repeat(64)}`)
+      .expect(201);
+    expect(query).toHaveBeenCalledWith(
+      expect.stringMatching(/UPDATE user_sessions\s+SET revoked_at = now\(\)/i),
+      [expect.stringMatching(/^[a-f0-9]{64}$/)],
+    );
+    expect(response.headers['set-cookie'][0]).toContain(
+      'fla_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0',
+    );
+  });
+
   it('requires a session for customer booking reads', async () => {
     await request(app.getHttpServer()).get('/api/account/bookings').expect(401);
     expect(query).not.toHaveBeenCalled();
