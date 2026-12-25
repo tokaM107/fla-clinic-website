@@ -96,6 +96,10 @@ Check applied versions with `SELECT name, run_on FROM public.pgmigrations ORDER 
 
 If PostgreSQL refuses the connection, check that the local server is running and the PG settings match your role. If the API returns an empty list, check which services are published. The [booking diagrams](../docs/diagrams/Booking-Core.md) describe the proposed domain model. The current API exposes the published services list. Booking, payment and authentication flows are still pending.
 
+## Automated checks
+
+The frontend and backend workflows run on pushes to `main` and on pull requests targeting `main`, `feature/staff-dashboard-shell` or `feature/staff-horse-list`. After merging the CI setup, update the dashboard branch from `main`, then update the horse list branch from the dashboard branch. Each stacked PR needs its workflow on the base branch.
+
 ## PostgreSQL backups
 
 Run from `backend` and explicitly choose the source database.
@@ -131,6 +135,7 @@ Verify recovery by downloading the object's full key with the configured profile
 
 ```sh
 umask 077
+mkdir -p backups
 aws s3 cp "s3://$R2_BUCKET/postgres/fla_clinic_staging/OBJECT_NAME.backup.age" backups/recovery.backup.age --endpoint-url "$R2_ENDPOINT" --region auto
 age --decrypt -i ~/.fla-backup-recovery.key -o backups/recovery.backup backups/recovery.backup.age
 createdb fla_clinic_restore_test
