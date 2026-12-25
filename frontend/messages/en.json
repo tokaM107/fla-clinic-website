@@ -29,8 +29,7 @@
     "navigation": "Staff navigation"
   },
   "staffHeader": {
-    "title": "Staff Portal",
-    "member": "Staff Member"
+    "title": "Staff Portal"
   },
   "StaffDashboard": {
     "title": "Staff Dashboard",
@@ -43,9 +42,37 @@
     "horse": "Horse",
     "service": "Service",
     "status": "Status",
-    "confirmed": "Confirmed",
-    "requested": "Requested",
-    "demoData": "Sample data"
+    "unavailable": "Unavailable",
+    "noBookings": "No bookings yet.",
+    "error": "Couldn’t load the dashboard. Please try again."
+  },
+  "StaffBookings": {
+    "reference": "Booking ID",
+    "booking": "Booking #{id}",
+    "back": "Back to bookings",
+    "customer": "Customer",
+    "service": "Service",
+    "package": "Package",
+    "horses": "Horses",
+    "bookingStatus": "Booking status",
+    "paymentStatus": "Payment status",
+    "bookedTotal": "Booked amount",
+    "created": "Booking date",
+    "createdAt": "Created (UTC)",
+    "startsAt": "Appointment start (UTC)",
+    "endsAt": "Appointment end (UTC)",
+    "requestedDate": "Requested start date",
+    "duration": "Requested duration",
+    "location": "Address",
+    "locationNotes": "Location notes",
+    "request": "Request details",
+    "customerNote": "Customer note",
+    "noBookings": "No bookings yet.",
+    "noPayments": "No bookings with a recorded amount or payment status yet.",
+    "revenueNotice": "Total revenue is unavailable pending confirmation of currency and settlement rules. The booked amount is the price recorded at booking.",
+    "notFound": "Booking not found.",
+    "forbidden": "You don’t have permission to view these records.",
+    "error": "Couldn’t load the records. Please try again."
   },
   "StaffCustomers": {
   "name": "Customer name",
@@ -72,17 +99,6 @@
     "color": "Color",
     "ownership": "Ownership",
     "publication": "Publication status",
-    "stallion": "Stallion",
-    "mare": "Mare",
-    "clinic": "Clinic",
-    "customer": "Customer",
-    "published": "Published",
-    "unpublished": "Unpublished",
-    "arabian": "Arabian",
-    "grey": "Grey",
-    "bay": "Bay",
-    "black": "Black",
-    "chestnut": "Chestnut",
     "loading": "Loading horses…"
   },
   "StaffAccess": {

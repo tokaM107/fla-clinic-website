@@ -29,8 +29,7 @@
     "navigation": "قائمة الموظفين"
   },
   "staffHeader": {
-    "title": "بوابة الموظفين",
-    "member": "عضو الفريق"
+    "title": "بوابة الموظفين"
   },
   "StaffDashboard": {
     "title": "لوحة تحكم الموظفين",
@@ -43,9 +42,37 @@
     "horse": "الحصان",
     "service": "الخدمة",
     "status": "الحالة",
-    "confirmed": "مؤكد",
-    "requested": "قيد الطلب",
-    "demoData": "بيانات تجريبية"
+    "unavailable": "غير متاح",
+    "noBookings": "لا توجد حجوزات حتى الآن.",
+    "error": "تعذّر تحميل بيانات لوحة التحكم. حاول مرة أخرى."
+  },
+  "StaffBookings": {
+    "reference": "رقم الحجز",
+    "booking": "حجز رقم {id}",
+    "back": "العودة إلى الحجوزات",
+    "customer": "العميل",
+    "service": "الخدمة",
+    "package": "الباقة",
+    "horses": "الخيول",
+    "bookingStatus": "حالة الحجز",
+    "paymentStatus": "حالة الدفع",
+    "bookedTotal": "قيمة الحجز",
+    "created": "تاريخ الحجز",
+    "createdAt": "وقت إنشاء الحجز (UTC)",
+    "startsAt": "بداية الموعد (UTC)",
+    "endsAt": "نهاية الموعد (UTC)",
+    "requestedDate": "تاريخ البدء المطلوب",
+    "duration": "المدة المطلوبة",
+    "location": "العنوان",
+    "locationNotes": "ملاحظات الموقع",
+    "request": "تفاصيل الطلب",
+    "customerNote": "ملاحظة العميل",
+    "noBookings": "لا توجد حجوزات حتى الآن.",
+    "noPayments": "لا توجد حجوزات مسجّل لها مبلغ أو حالة دفع حتى الآن.",
+    "revenueNotice": "إجمالي الإيرادات غير متاح لحين اعتماد العملة وقواعد التسوية. قيمة الحجز هي السعر المسجّل عند الحجز.",
+    "notFound": "الحجز غير موجود.",
+    "forbidden": "ليس لديك صلاحية لعرض هذه البيانات.",
+    "error": "تعذّر تحميل البيانات. حاول مرة أخرى."
   },
   "StaffCustomers": {
   "name": "اسم العميل",
@@ -72,17 +99,6 @@
     "color": "اللون",
     "ownership": "الملكية",
     "publication": "حالة النشر",
-    "stallion": "فحل",
-    "mare": "فرس",
-    "clinic": "العيادة",
-    "customer": "العميل",
-    "published": "منشور",
-    "unpublished": "غير منشور",
-    "arabian": "عربي",
-    "grey": "رمادي",
-    "bay": "كميت",
-    "black": "أسود",
-    "chestnut": "أشقر",
     "loading": "جارٍ تحميل الخيول…"
   },
   "StaffAccess": {

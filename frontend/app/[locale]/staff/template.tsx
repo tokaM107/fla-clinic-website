@@ -31,7 +31,7 @@ export default async function StaffTemplate({ children }: { children: React.Reac
         <Sidebar />
       </div>
       <div className={styles.workspace}>
-        <Header />
+        <Header displayName={access.displayName} />
         <main className={styles.content}>{children}</main>
       </div>
     </div>

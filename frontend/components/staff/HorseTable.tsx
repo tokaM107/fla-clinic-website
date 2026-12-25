@@ -56,7 +56,7 @@ export default function HorseTable({ horses }: HorseTableProps) {
                 {labels.color}
               </td>
               <td role="cell" data-label={t("ownership")}>
-                {t(horse.ownership)}
+                {labels.ownership}
               </td>
               <td role="cell" data-label={t("publication")}>
                 <span

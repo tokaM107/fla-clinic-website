@@ -39,7 +39,9 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
 
       <nav className={styles.menu} aria-label={t("navigation")}>
         {menuItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive =
+            pathname === item.href ||
+            (item.href !== "/staff" && pathname.startsWith(`${item.href}/`));
 
           return (
             <Link
@@ -48,7 +50,7 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
               onClick={onNavigate}
               className={`${styles.menuItem} ${isActive ? styles.active : ""
                 }`}
-              aria-current={isActive ? "page" : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
             >
               {t(item.label)}
             </Link>

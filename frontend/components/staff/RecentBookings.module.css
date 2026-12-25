@@ -16,6 +16,15 @@
 .table {
   width: 100%;
   border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+.horse {
+  display: block;
+  color: #173d32;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 4px;
 }
 
 .table th,

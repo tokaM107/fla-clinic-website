@@ -19,17 +19,15 @@ export default function HorseProfile({ horse }: { horse: HorseDetail }) {
         <div>
           <dt>{t("owner")}</dt>
           <dd>
-            {horse.ownership === "clinic" ? (
-              t("clinic")
-            ) : horse.owner_id ? (
+            {horse.owner_id ? (
               <Link
                 href={`/staff/customers/${horse.owner_id}`}
                 className={tableStyles.recordLink}
               >
-                <bdi>{horse.owner_name?.trim() || t("customer")}</bdi>
+                <bdi>{horse.owner_name?.trim() || labels.ownership}</bdi>
               </Link>
             ) : (
-              t("customer")
+              labels.ownership
             )}
           </dd>
         </div>
