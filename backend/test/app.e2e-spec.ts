@@ -163,6 +163,182 @@ describe('AppController (e2e)', () => {
     },
   );
 
+  describe('staff horse details', () => {
+    const path = '/api/staff/horses/7';
+    const cookie = `fla_session=${'a'.repeat(64)}`;
+
+    it('requires a session', async () => {
+      await request(app.getHttpServer()).get(path).expect(401);
+      expect(query).not.toHaveBeenCalled();
+    });
+
+    it('denies customers before reading the horse', async () => {
+      query.mockResolvedValueOnce([
+        { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+      ]);
+
+      await request(app.getHttpServer())
+        .get(path)
+        .set('Cookie', cookie)
+        .expect(403);
+      expect(query).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      {
+        role: 'staff',
+        ownership: 'customer',
+        owner_id: '12',
+        owner_name: 'Sara',
+      },
+      {
+        role: 'system_admin',
+        ownership: 'clinic',
+        owner_id: null,
+        owner_name: null,
+      },
+    ])(
+      'allows $role to read a $ownership horse',
+      async ({ role, ...owner }) => {
+        const horse = { id: '7', published: false, ...owner };
+        query
+          .mockResolvedValueOnce([
+            { user_id: '20', display_name: 'Staff', roles: [role] },
+          ])
+          .mockResolvedValueOnce([horse]);
+
+        await request(app.getHttpServer())
+          .get(path)
+          .set('Cookie', cookie)
+          .expect(200)
+          .expect(horse);
+
+        expect(query).toHaveBeenNthCalledWith(
+          2,
+          expect.stringMatching(
+            /LEFT JOIN users u\s+ON h\.ownership = 'customer' AND u\.id = h\.owner_id\s+WHERE h\.id = \$1/,
+          ),
+          ['7'],
+        );
+      },
+    );
+
+    it('returns 404 for a missing horse', async () => {
+      query.mockResolvedValueOnce([
+        { user_id: '20', display_name: 'Staff', roles: ['staff'] },
+      ]);
+      await request(app.getHttpServer())
+        .get(path)
+        .set('Cookie', cookie)
+        .expect(404);
+    });
+
+    it.each(['abc', '0', '9223372036854775808'])(
+      'rejects invalid ID %s',
+      async (id) => {
+        query.mockResolvedValueOnce([
+          { user_id: '20', display_name: 'Staff', roles: ['staff'] },
+        ]);
+        await request(app.getHttpServer())
+          .get(`/api/staff/horses/${id}`)
+          .set('Cookie', cookie)
+          .expect(400);
+        expect(query).toHaveBeenCalledTimes(1);
+      },
+    );
+  });
+
+it('requires a session to read staff customers', async () => {
+  await request(app.getHttpServer())
+    .get('/api/staff/customers')
+    .expect(401);
+
+  expect(query).not.toHaveBeenCalled();
+});
+
+it('denies customers access to the staff customer list', async () => {
+  query.mockResolvedValueOnce([
+    { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+  ]);
+
+  await request(app.getHttpServer())
+    .get('/api/staff/customers')
+    .set('Cookie', `fla_session=${'a'.repeat(64)}`)
+    .expect(403);
+
+  expect(query).toHaveBeenCalledTimes(1);
+});
+
+it.each(['staff', 'system_admin'])(
+  'allows %s to read the customer list',
+  async (role) => {
+    const customer = { id: '12', display_name: 'Sara', horse_count: 0 };
+
+    query
+      .mockResolvedValueOnce([
+        { user_id: '20', display_name: 'Staff', roles: [role] },
+      ])
+      .mockResolvedValueOnce([customer]);
+
+    await request(app.getHttpServer())
+      .get('/api/staff/customers')
+      .set('Cookie', `fla_session=${'b'.repeat(64)}`)
+      .expect(200)
+      .expect([customer]);
+
+    expect(query).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining("WHERE r.role_code = 'customer'"),
+    );
+  },
+);
+it('requires a session to read customer details', async () => {
+  await request(app.getHttpServer())
+    .get('/api/staff/customers/12')
+    .expect(401);
+
+  expect(query).not.toHaveBeenCalled();
+});
+
+it('denies a customer access to another customer’s details', async () => {
+  query.mockResolvedValueOnce([
+    { user_id: '15', display_name: 'Mariam', roles: ['customer'] },
+  ]);
+
+  await request(app.getHttpServer())
+    .get('/api/staff/customers/12')
+    .set('Cookie', `fla_session=${'a'.repeat(64)}`)
+    .expect(403);
+
+  expect(query).toHaveBeenCalledTimes(1);
+});
+
+it.each(['staff', 'system_admin'])(
+  'allows %s to read a customer with no horses',
+  async (role) => {
+    const customer = { id: '15', display_name: 'Mariam', horses: [] };
+
+    query
+      .mockResolvedValueOnce([
+        { user_id: '20', display_name: 'Staff', roles: [role] },
+      ])
+      .mockResolvedValueOnce([customer]);
+
+    await request(app.getHttpServer())
+      .get('/api/staff/customers/15')
+      .set('Cookie', `fla_session=${'b'.repeat(64)}`)
+      .expect(200)
+      .expect(customer);
+
+    expect(query).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining("h.owner_id = u.id AND h.ownership = 'customer'"),
+      ['15'],
+    );
+  },
+);
+
+
   afterEach(async () => {
     await app.close();
   });
