@@ -104,6 +104,105 @@ describe('AppController (e2e)', () => {
     );
   });
 
+  describe('staff booking details and payment summaries', () => {
+    const cookie = `fla_session=${'a'.repeat(64)}`;
+    const staff = { user_id: '20', display_name: 'Staff', roles: ['staff'] };
+
+    it.each(['/api/staff/bookings/7', '/api/staff/bookings/payments'])(
+      'requires staff access for %s',
+      async (path) => {
+        await request(app.getHttpServer()).get(path).expect(401);
+        expect(query).not.toHaveBeenCalled();
+        query.mockResolvedValueOnce([{ ...staff, roles: ['customer'] }]);
+        await request(app.getHttpServer())
+          .get(path)
+          .set('Cookie', cookie)
+          .expect(403);
+        expect(query).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it('loads only the requested booking', async () => {
+      const booking = { id: '7', horses: [], payment_status: null };
+      query.mockResolvedValueOnce([staff]).mockResolvedValueOnce([booking]);
+      await request(app.getHttpServer())
+        .get('/api/staff/bookings/7')
+        .set('Cookie', cookie)
+        .expect(200)
+        .expect(booking);
+      expect(query).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('WHERE b.id = $1'),
+        ['7'],
+      );
+    });
+
+    it('returns 404 for an absent booking and 400 for a malformed ID', async () => {
+      query.mockResolvedValueOnce([staff]);
+      await request(app.getHttpServer())
+        .get('/api/staff/bookings/7')
+        .set('Cookie', cookie)
+        .expect(404);
+      query.mockResolvedValueOnce([staff]);
+      await request(app.getHttpServer())
+        .get('/api/staff/bookings/invalid')
+        .set('Cookie', cookie)
+        .expect(400);
+      expect(query).toHaveBeenCalledTimes(3);
+    });
+
+    it('only requests payment fields for bookings with a status or saved price', async () => {
+      query.mockResolvedValueOnce([{ ...staff, roles: ['system_admin'] }]);
+      await request(app.getHttpServer())
+        .get('/api/staff/bookings/payments')
+        .set('Cookie', cookie)
+        .expect(200)
+        .expect([]);
+      const sql = query.mock.calls[1][0] as string;
+      expect(sql).toContain(
+        'WHERE b.payment_status IS NOT NULL OR b.booked_total IS NOT NULL',
+      );
+      expect(sql).not.toMatch(/request_details|location/);
+    });
+  });
+
+  describe('staff dashboard', () => {
+    const path = '/api/staff/dashboard';
+    const cookie = `fla_session=${'a'.repeat(64)}`;
+
+    it('requires a session', async () => {
+      await request(app.getHttpServer()).get(path).expect(401);
+      expect(query).not.toHaveBeenCalled();
+    });
+
+    it('denies customers before loading clinic totals', async () => {
+      query.mockResolvedValueOnce([
+        { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+      ]);
+      await request(app.getHttpServer()).get(path).set('Cookie', cookie).expect(403);
+      expect(query).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(['staff', 'system_admin'])('allows %s to read the summary', async (role) => {
+      const summary = {
+        horse_count: 2,
+        customer_count: 1,
+        booking_count: 0,
+        recent_bookings: [],
+      };
+      query
+        .mockResolvedValueOnce([
+          { user_id: '20', display_name: 'Staff', roles: [role] },
+        ])
+        .mockResolvedValueOnce([summary]);
+      await request(app.getHttpServer())
+        .get(path)
+        .set('Cookie', cookie)
+        .expect(200)
+        .expect(summary);
+    });
+  });
+
   it('requires a customer session to create a booking', async () => {
     await request(app.getHttpServer())
       .post('/api/bookings')
@@ -158,7 +257,7 @@ describe('AppController (e2e)', () => {
 
       expect(query).toHaveBeenNthCalledWith(
         2,
-        expect.stringMatching(/FROM horses\s+ORDER BY id/i),
+        expect.stringMatching(/labels\s+FROM staff_horse_display\s+ORDER BY id/i),
       );
     },
   );

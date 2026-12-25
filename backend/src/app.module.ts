@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { BookingsModule } from './bookings/bookings.module.js';
 import { HorsesModule } from './horses/horses.module.js';
 import { StaffCustomersController } from './customers/staff-customers.controller.js';
+import { StaffDashboardController } from './dashboard/staff-dashboard.controller.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,7 +27,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BookingsModule,
     HorsesModule,
   ],
-  controllers: [AppController, ServicesController, StaffCustomersController],
+  controllers: [
+    AppController,
+    ServicesController,
+    StaffCustomersController,
+    StaffDashboardController,
+  ],
   providers: [AppService],
 })
 export class AppModule {}
