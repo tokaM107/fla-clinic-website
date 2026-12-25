@@ -33,6 +33,20 @@
   border-bottom: 0;
 }
 
+.recordLink {
+  display: inline-block;
+  color: #173d32;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 6px;
+}
+
+.recordLink:focus-visible {
+  outline: 2px solid #14543e;
+  outline-offset: 3px;
+}
+
 .published,
 .private {
   display: inline-block;
