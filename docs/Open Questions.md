@@ -44,7 +44,7 @@ Use this register for decisions that still need an answer. Record the decision a
 
 | ID | Open question | Known context | Decision owner |
 | --- | --- | --- | --- |
-| OQ-16 | Which Hostinger plan and deployment topology will host Next.js, NestJS, PostgreSQL, backups, and uploaded media? | Hostinger is the intended hosting provider, but the server topology, service placement, storage approach, and deployment method are not confirmed. | Technical team and clinic management |
+| OQ-16 | Which Hostinger plan and deployment topology will host Next.js, NestJS, PostgreSQL, backups, and uploaded media? Who will activate the R2 storage account? | Hostinger is the intended hosting provider, but the deployment details are unconfirmed. As of 24 December 2026, Cloudflare R2 is selected for staging backup storage and activation is pending an authorized payment method supplied by the clinic or team. The encrypted backup script is prepared locally. The live bucket, upload and recovery test, and daily scheduling remain pending. | Technical team and clinic management |
 | OQ-17 | What peak traffic and concurrent usage should be used for capacity planning beyond the current seasonal estimate? | Latest clarification: about 400 bookings/customers during the November-to-June breeding season, not necessarily 400 unique horses. Demand is expected to grow after launch. This is a planning estimate, not a performance target. | Clinic management and technical team |
 
 ## Confirmed Decisions
