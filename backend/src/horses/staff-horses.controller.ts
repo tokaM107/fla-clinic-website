@@ -1,9 +1,12 @@
 import {
+  BadRequestException,
   Controller,
+  ForbiddenException,
   Get,
+  NotFoundException,
+  Param,
   Req,
   UseGuards,
-  ForbiddenException,
 } from '@nestjs/common';
 
 import { DatabaseService } from '../database/database.service.js';
@@ -17,8 +20,13 @@ interface StaffHorse {
   horse_type: string;
   breed: string | null;
   color: string | null;
-  ownership: string;
+  ownership: 'clinic' | 'customer';
   published: boolean;
+}
+
+interface StaffHorseDetail extends StaffHorse {
+  owner_id: string | null;
+  owner_name: string | null;
 }
 
 @Controller('api/staff/horses')
@@ -26,16 +34,17 @@ interface StaffHorse {
 export class StaffHorsesController {
   constructor(private readonly db: DatabaseService) {}
 
-  @Get()
-  listForStaff(@Req() request: AuthenticatedRequest): Promise<StaffHorse[]> {
-    const principal = request.principal!;
+  private requireStaff(request: AuthenticatedRequest) {
+    const { roles } = request.principal!;
 
-    if (
-      !principal.roles.includes('staff') &&
-      !principal.roles.includes('system_admin')
-    ) {
+    if (!roles.includes('staff') && !roles.includes('system_admin')) {
       throw new ForbiddenException('Staff access required');
     }
+  }
+
+  @Get()
+  listForStaff(@Req() request: AuthenticatedRequest): Promise<StaffHorse[]> {
+    this.requireStaff(request);
 
     return this.db.query<StaffHorse>(`
       SELECT id::text, name_ar, name_en,
@@ -44,5 +53,34 @@ export class StaffHorsesController {
       FROM horses
       ORDER BY id
     `);
+  }
+
+  @Get(':id')
+  async getHorseDetail(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+  ): Promise<StaffHorseDetail> {
+    this.requireStaff(request);
+
+    if (!/^[1-9]\d{0,18}$/.test(id) || BigInt(id) > 9223372036854775807n) {
+      throw new BadRequestException('Invalid horse ID');
+    }
+
+    const [horse] = await this.db.query<StaffHorseDetail>(
+      `SELECT h.id::text, h.name_ar, h.name_en, h.horse_type,
+              h.breed, h.color, h.ownership, h.published,
+              u.id::text AS owner_id, u.display_name AS owner_name
+       FROM horses h
+       LEFT JOIN users u
+         ON h.ownership = 'customer' AND u.id = h.owner_id
+       WHERE h.id = $1`,
+      [id],
+    );
+
+    if (!horse) {
+      throw new NotFoundException('Horse not found');
+    }
+
+    return horse;
   }
 }
