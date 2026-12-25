@@ -47,7 +47,21 @@
     "requested": "Requested",
     "demoData": "Sample data"
   },
+  "StaffCustomers": {
+  "name": "Customer name",
+  "horseCount": "Horses",
+  "loading": "Loading customers…",
+  "empty": "No registered customers.",
+  "error": "Couldn’t load customers. Please try again.",
+  "forbidden": "You don’t have permission to view the customer list.",
+  "back": "Back to customers",
+"noHorses": "No horses registered for this customer.",
+"notFound": "Customer not found."
+},
   "StaffHorses": {
+    "back": "Back to horses",
+    "owner": "Owner",
+    "notFound": "Horse not found.",
     "forbidden": "You don’t have permission to view this list.",
     "error": "Couldn’t load the horses. Please try again.",
     "empty": "No horses found.",
