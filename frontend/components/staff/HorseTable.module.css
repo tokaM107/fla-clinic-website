@@ -1,0 +1,123 @@
+.table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--foreground);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table thead {
+  background: var(--surface-subtle);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.table tbody th {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.recordLink {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 6px;
+}
+
+.recordLink:focus-visible {
+  outline: 2px solid var(--success-text);
+  outline-offset: 3px;
+}
+
+.published,
+.private {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.published {
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+
+.private {
+  color: var(--neutral-text);
+  background: var(--neutral-bg);
+}
+
+@media (max-width: 1024px) {
+  .table th,
+  .table td {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .table tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+    font-size: 18px;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .table td:last-child {
+    grid-column: 1 / -1;
+  }
+}

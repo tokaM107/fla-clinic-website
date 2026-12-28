@@ -19,6 +19,48 @@ BEGIN
   INSERT INTO user_roles VALUES (customer,'customer'), (publisher,'staff');
   INSERT INTO horses(ownership,owner_id,name_ar,horse_type) VALUES ('customer',customer,'اختبار','mare')
     RETURNING id INTO horse;
+  UPDATE horses SET embryo_transfer_program = false, mare_availability = 'for_service'
+    WHERE id = horse;
+  BEGIN
+    UPDATE horses SET embryo_transfer_role = 'donor' WHERE horse_type = 'stallion';
+    RAISE EXCEPTION 'Mare fields allowed for a stallion';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  -- An unlisted value must remain visible and acquire translations without changing the horse.
+  UPDATE horses SET color = 'Test color' WHERE id = horse;
+  IF NOT EXISTS (SELECT FROM staff_horse_display WHERE id = horse
+                 AND labels #>> '{ar,color}' = 'Test color'
+                 AND labels #>> '{en,color}' = 'Test color') THEN
+    RAISE EXCEPTION 'Missing fallback for a new color';
+  END IF;
+  INSERT INTO horse_display_labels (field, code, label_ar, label_en)
+    VALUES ('color', 'Test color', 'لون تجريبي', 'Translated color');
+  BEGIN
+    INSERT INTO horse_display_labels (field, code, label_ar, label_en)
+      VALUES ('breed', 'duplicate-en', 'سلالة مختلفة', ' arabian ');
+    RAISE EXCEPTION 'Duplicate English breed name allowed';
+  EXCEPTION WHEN unique_violation THEN NULL; END;
+  BEGIN
+    INSERT INTO horse_display_labels (field, code, label_ar, label_en)
+      VALUES ('breed', 'duplicate-ar', ' عربي ', 'Different breed');
+    RAISE EXCEPTION 'Duplicate Arabic breed name allowed';
+  EXCEPTION WHEN unique_violation THEN NULL; END;
+  BEGIN
+    INSERT INTO horse_display_labels (field, code, label_ar, label_en)
+      VALUES ('color', 'duplicate-en', 'لون مختلف', ' translated COLOR ');
+    RAISE EXCEPTION 'Duplicate English color name allowed';
+  EXCEPTION WHEN unique_violation THEN NULL; END;
+  BEGIN
+    INSERT INTO horse_display_labels (field, code, label_ar, label_en)
+      VALUES ('color', 'duplicate-ar', ' لون تجريبي ', 'Different color');
+    RAISE EXCEPTION 'Duplicate Arabic color name allowed';
+  EXCEPTION WHEN unique_violation THEN NULL; END;
+  IF NOT EXISTS (SELECT FROM staff_horse_display WHERE id = horse
+                 AND labels #>> '{ar,color}' = 'لون تجريبي'
+                 AND labels #>> '{en,color}' = 'Translated color'
+                 AND labels #>> '{ar,ownership}' = 'العميل'
+                 AND labels #>> '{en,publication}' = 'Unpublished') THEN
+    RAISE EXCEPTION 'Expected horse labels to reflect the current database values';
+  END IF;
   BEGIN
     UPDATE horses SET published = true, published_by = publisher, published_at = now() WHERE id = horse;
     RAISE EXCEPTION 'Missing consent allowed';

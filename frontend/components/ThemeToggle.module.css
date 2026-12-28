@@ -1,0 +1,24 @@
+.button {
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--surface-hover);
+}
+
+.light {
+  display: var(--light-toggle-display);
+}
+
+.dark {
+  display: var(--dark-toggle-display);
+}
