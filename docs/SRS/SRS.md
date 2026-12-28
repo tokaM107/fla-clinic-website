@@ -226,7 +226,7 @@ This page is informational and must not replace the service-specific booking flo
 
 ### 3.3 Services Section
 
-**FR-S01:** The site must provide an admin-managed bilingual catalogue that keeps packages separate from standalone services. The clinic update dated 25 december 2026 supplies the catalogue names, prices, descriptions, and internal workflow mappings below. Workflow mappings guide the booking form and staff handling; they must not appear as public categories, tabs, badges, or filters. Public visitors see the two top-level catalogue choices **Packages** and **Services**. Explain the general booking paths in How It Works and only the applicable path on each service or package detail page. Details explicitly marked for confirmation remain unresolved. Only listed items may be presented for request/booking. Veterinary examination, vaccinations, and field visits are not currently offered as bookable catalogue items.
+**FR-S01:** The site must provide an admin-managed bilingual catalogue that keeps packages separate from standalone services. The clinic update dated 25 December 2026 supplies the catalogue names, prices, descriptions, and internal workflow mappings below. Workflow mappings guide the booking form and staff handling; they must not appear as public categories, tabs, badges, or filters. Public visitors see the two top-level catalogue choices **Packages** and **Services**. Explain the general booking paths in How It Works and only the applicable path on each service or package detail page. Details explicitly marked for confirmation remain unresolved. Only listed items may be presented for request/booking. Veterinary examination, vaccinations, and field visits are not currently offered as bookable catalogue items.
 
 | Internal workflow group | English name | Arabic name | Price (SAR) | Booking treatment |
 | --- | --- | --- | ---: | --- |
@@ -245,7 +245,7 @@ This page is informational and must not replace the service-specific booking flo
 | Flexible-duration request | Boarding and Monitoring | إيواء ومتابعة | 1,800; period to confirm | Customer requests dates/duration; clinic reviews availability and total before payment request. |
 | Flexible-duration request | Mare and Foal Boarding | إيواء فرس + مولودة | 2,200; period to confirm | Customer requests dates/duration; clinic reviews availability and total before payment request. |
 
-Arabic and English service descriptions, package inclusions, and full request flows are recorded in [Clinic Service Catalogue Update — 25 december 2026](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md). Breeding method and semen types are options within packages or the Breeding Service; they are not standalone catalogue services. The appointment slot interval and clinic working hours apply to the three direct appointment services only, subject to clinic configuration. The detailed service descriptions are clinic-supplied and require clinic review/approval before publication.
+Arabic and English service descriptions, package inclusions, and full request flows are recorded in [Clinic Service Catalogue Update — 25 December 2026](Clinic%20Service%20Catalogue%20Update%20-%202026-12-25.md). Breeding method and semen types are options within packages or the Breeding Service; they are not standalone catalogue services. The appointment slot interval and clinic working hours apply to the three direct appointment services only, subject to clinic configuration. The detailed service descriptions are clinic-supplied and require clinic review/approval before publication.
 
 **FR-S02:** FLA Clinic News may display informational announcements about events, auctions, and sales. The platform must not implement an online auction system or manage auction or sale operations and transactions.
 
@@ -306,7 +306,7 @@ The Media Library is an independent website section. Media items may be independ
 6. Review the booking details and cost.
 7. Proceed to payment, when applicable, after required arrangements and costs have been confirmed.
 
-The service-specific flows in Section 3.3 and the Clinic Service Catalogue Update — 25 december 2026 define when payment may be requested. Direct appointment services collect payment after an available appointment is selected and confirm only after successful payment. Package, clinic-reviewed, and flexible-duration requests must not collect payment before clinic review and a clinic-issued final payment request. Show Preparation is contact-only. Services remain separate catalogue items; packages are separate catalogue items from services.
+The service-specific flows in Section 3.3 and the Clinic Service Catalogue Update — 25 December 2026 define when payment may be requested. Direct appointment services collect payment after an available appointment is selected and confirm only after successful payment. Package, clinic-reviewed, and flexible-duration requests must not collect payment before clinic review and a clinic-issued final payment request. Show Preparation is contact-only. Services remain separate catalogue items; packages are separate catalogue items from services.
 
 | ID | Requirement |
 | --- | --- |

@@ -4,9 +4,9 @@
 **Primary requirement source:** [SRS](../SRS/SRS.md)  
 **Supplementary sources:** [Platform Design](../diagrams/Platform%20Design.md), [Open Questions](../Open%20Questions.md), [Client Information Checklist](../SRS/Client%20Information%20Checklist.md), [Meeting Minutes](../MOMs/FLA_Clinic_Meeting_Minutes_15-12-2026.md)
 
-**Latest catalogue source:** [Clinic Service Catalogue Update — 25 december 2026](../SRS/Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md). It supersedes older service groupings and booking-flow assumptions in this document. Items marked for clinic confirmation remain unresolved.
+**Latest catalogue source:** [Clinic Service Catalogue Update — 25 December 2026](../SRS/Clinic%20Service%20Catalogue%20Update%20-%202026-12-25.md). It supersedes older service groupings and booking-flow assumptions in this document. Items marked for clinic confirmation remain unresolved.
 
-**UI/UX design status:** The Stitch UI/UX designs have not yet been updated to reflect the 25 december 2026 clinic changes. Any `DONE` label in the Stitch design columns refers to the earlier design version and does not mean that screen has been revised for the updated package/service split, service descriptions, or booking and payment flows. Affected screens must be revised before design approval or implementation handoff.
+**UI/UX design status:** The Stitch UI/UX designs have not yet been updated to reflect the 25 December 2026 clinic changes. Any `DONE` label in the Stitch design columns refers to the earlier design version and does not mean that screen has been revised for the updated package/service split, service descriptions, or booking and payment flows. Affected screens must be revised before design approval or implementation handoff.
 
 ## Purpose and Scope
 
@@ -1075,5 +1075,5 @@ The **Horses** navigation item should open a dropdown containing **Stallions**, 
 9. The exact public fields for customer-owned horses and the request-review form are unresolved.
 10. The platform design refers to additional booking and dashboard workflows, but it must not override the SRS or invent unconfirmed medical, scheduling, or mare-conflict rules.
 11. The "Status: available for sale" field for mares is confirmed as public horse status, but online sale functionality is explicitly out of scope.
-12. The clinic supplied a structured catalogue update on 25 december 2026. The website structure now reflects its separate package/service groups and payment flows; unresolved prices and operating details must remain flagged and configurable.
+12. The clinic supplied a structured catalogue update on 25 December 2026. The website structure now reflects its separate package/service groups and payment flows; unresolved prices and operating details must remain flagged and configurable.
 13. The one-month delivery plan includes a Contact enquiry endpoint and PDF/README output; this architecture document does not infer whether the clinic supplied all required fields or the approved delivery channel.
