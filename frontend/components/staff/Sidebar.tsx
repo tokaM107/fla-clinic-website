@@ -47,14 +47,16 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
   const pathname = usePathname();
   const t = useTranslations("StaffSidebar");
   function renderLink(item: { label: string; href: string }) {
-    const isActive = pathname === item.href;
+    const isActive =
+      pathname === item.href ||
+      (item.href !== "/staff" && pathname.startsWith(`${item.href}/`));
     return (
       <Link
         key={item.href}
         href={item.href}
         onClick={onNavigate}
         className={isActive ? `${styles.menuItem} ${styles.active}` : styles.menuItem}
-        aria-current={isActive ? "page" : undefined}
+        aria-current={pathname === item.href ? "page" : undefined}
       >
         {t(item.label)}
       </Link>

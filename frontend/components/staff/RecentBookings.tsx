@@ -1,58 +1,57 @@
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { Horse } from "./Horse";
+import { horseName } from "./useHorseLabels";
 import styles from "./RecentBookings.module.css";
-import { useTranslations, useLocale } from "next-intl";
 
+export type RecentBooking = {
+  id: string;
+  service?: { ar: string; en: string } | null;
+  status?: { ar: string; en: string } | null;
+  horses: Pick<Horse, "id" | "name_ar" | "name_en">[];
+};
 
+export default function RecentBookings({ bookings }: { bookings: RecentBooking[] }) {
+  const t = useTranslations("StaffDashboard");
+  const locale = useLocale() === "ar" ? "ar" : "en";
 
-const bookings = [
-    {
-        id: 101,
-        horse: { ar: "برق", en: "Barq" },
-        service: {
-            ar: "كشف بيطري",
-            en: "Veterinary Examination",
-        },
-        status: "confirmed",
-    },
-    {
-        id: 102,
-        horse: { ar: "نجمة", en: "Najma" },
-        service: {
-            ar: "تلقيح",
-            en: "Breeding",
-        },
-        status: "requested",
-    },
-];
-
-export default function RecentBookings() {
-    const t = useTranslations("StaffDashboard");
-    const locale = useLocale();
-    const language = locale === "ar" ? "ar" : "en";
-    return (
-        <section className={styles.container}>
-            <h2>{t("recentBookings")}</h2>
-
-            <table className={styles.table}>
-                <thead>
-                    <tr>
-                        <th scope="col">{t("bookingId")}</th>
-                        <th scope="col">{t("horse")}</th>
-                        <th scope="col">{t("service")}</th>
-                        <th scope="col">{t("status")}</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {bookings.map((booking) => (
-                        <tr key={booking.id}>
-                            <td>{booking.id}</td>
-                            <td>{booking.horse[language]}</td>
-                            <td>{booking.service[language]}</td>
-                            <td>{t(booking.status)}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </section>
-    );
+  return (
+    <section className={styles.container}>
+      <h2 id="recent-bookings">{t("recentBookings")}</h2>
+      {bookings.length === 0 ? (
+        <p>{t("noBookings")}</p>
+      ) : (
+        <table className={styles.table} aria-labelledby="recent-bookings">
+          <thead>
+            <tr>
+              <th scope="col">{t("bookingId")}</th>
+              <th scope="col">{t("horse")}</th>
+              <th scope="col">{t("service")}</th>
+              <th scope="col">{t("status")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bookings.map((booking) => (
+              <tr key={booking.id}>
+                <td>
+                  <Link href={`/staff/bookings/${booking.id}`} className={styles.horse}>
+                    {booking.id}
+                  </Link>
+                </td>
+                <td>
+                  {booking.horses.length === 0 ? "—" : booking.horses.map((horse) => (
+                    <Link key={horse.id} href={`/staff/horses/${horse.id}`} className={styles.horse}>
+                      <bdi>{horseName(horse, locale)}</bdi>
+                    </Link>
+                  ))}
+                </td>
+                <td><bdi>{booking.service?.[locale] || "—"}</bdi></td>
+                <td>{booking.status?.[locale] || "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
 }

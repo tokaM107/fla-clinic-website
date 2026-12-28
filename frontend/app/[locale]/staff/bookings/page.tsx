@@ -1,8 +1,5 @@
-import { useTranslations } from "next-intl";
-import styles from "../staff.module.css";
+import BookingList from "./BookingList";
 
 export default function BookingsPage() {
-  const t = useTranslations("StaffSidebar");
-
-  return <h1 className={styles.pageTitle}>{t("bookings")}</h1>;
+  return <BookingList />;
 }
