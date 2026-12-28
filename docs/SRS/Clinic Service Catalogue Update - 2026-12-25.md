@@ -1,4 +1,4 @@
-# Clinic Service Catalogue Update — 28 December 2026
+# Clinic Service Catalogue Update — 25 December 2026
 
 **Status:** Clinic-supplied update; operational details and the listed open points remain subject to clinic confirmation. This document records the updated catalogue and descriptions independently. It does not by itself approve unresolved clinical, pricing, or operating decisions.
 

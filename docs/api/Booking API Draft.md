@@ -2,9 +2,9 @@
 
 **Owner:** Alaa  
 **Task:** Day 1 — 14 December 2026, draft booking API with fictional requests and list unknown rules next to each field.  
-**Status:** Working draft for review. A provisional backend implementation now supports the documented request shape, but the contract is not approved for production use. The clinic catalogue grouping and payment timing were updated on 28 December 2026; this draft must be reconciled with that update before implementation.
+**Status:** Working draft for review. A provisional backend implementation now supports the documented request shape, but the contract is not approved for production use. The clinic catalogue grouping and payment timing were updated on 25 december 2026; this draft must be reconciled with that update before implementation.
 
-This draft translates the booking requirements in [SRS §3.6](../SRS/SRS.md) into a language-neutral request shape. Service names and IDs in examples are fictional. Use the [28 December clinic catalogue update](../SRS/Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md) for the current catalogue and payment timing; outstanding values and validation rules remain subject to clinic confirmation. See [Open Questions](../Open%20Questions.md) before implementing unresolved behavior.
+This draft translates the booking requirements in [SRS §3.6](../SRS/SRS.md) into a language-neutral request shape. Service names and IDs in examples are fictional. Use the [25 december clinic catalogue update](../SRS/Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md) for the current catalogue and payment timing; outstanding values and validation rules remain subject to clinic confirmation. See [Open Questions](../Open%20Questions.md) before implementing unresolved behavior.
 
 ## API boundary
 
@@ -19,7 +19,7 @@ This draft translates the booking requirements in [SRS §3.6](../SRS/SRS.md) int
 
 | Field | Draft requirement | Unknown rule to confirm |
 | --- | --- | --- |
-| `catalogueItem` | Exactly one of `serviceId` or `packageId`; package is an independent catalogue item, not a service relationship. | Final request field shape and any additional clinic-required fields. The current item groups are in the 28 December update. |
+| `catalogueItem` | Exactly one of `serviceId` or `packageId`; package is an independent catalogue item, not a service relationship. | Final request field shape and any additional clinic-required fields. The current item groups are in the 25 december update. |
 | `horses[]` | Optional list of `{ horseId, role }`; include only horses relevant to the service. Role is `mare`, `stallion`, or `other` in this draft. | Exact required horse roles per service, whether a customer-owned horse or clinic catalogue horse is eligible, and allowed roles/horse counts (OQ-04). Do not enforce mare overlap rules. |
 | `schedule` | Form depends on the selected item: appointment slot, requested flexible dates/duration, or clinic-reviewed request. | Clinic hours/time zone, slot length for the three direct appointment services, and flexible duration format/bounds (OQ-02, OQ-24). |
 | `location` | Conditional object for Horse Transport and any other clinic-confirmed item that needs a location. Draft shape: `{ address, regionId?, notes? }`. | Required address components, supported regions, distance calculation, and which item requires these fields (SRS FR-B05, FR-B12; OQ-04, OQ-21). |

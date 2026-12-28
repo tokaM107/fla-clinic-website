@@ -2,6 +2,6 @@
 
 The bilingual clinic service names, descriptions, prices, catalogue groups, and request/payment flows are maintained in the consolidated document:
 
-[Clinic Service Catalogue Update — 28 December 2026](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md)
+[Clinic Service Catalogue Update — 25 december 2026](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md)
 
 Use that dated document as the current reference for separating packages from services. Prices and details marked for confirmation are not final publication values or policies.

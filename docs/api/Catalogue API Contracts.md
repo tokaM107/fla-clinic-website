@@ -69,7 +69,7 @@ List response items are service cards:
 }
 ```
 
-`GET /api/services/:slug` adds the full bilingual description, media, booking steps, relevant horse roles, prices, and policies supplied by the clinic. Breeding packages are returned by the separate package catalogue and must not be modeled as services or nested under a service. The current bilingual catalogue and booking groups are recorded in the SRS and the Clinic Service Catalogue Update dated 28 December 2026; unresolved values remain unpublished pending confirmation.
+`GET /api/services/:slug` adds the full bilingual description, media, booking steps, relevant horse roles, prices, and policies supplied by the clinic. Breeding packages are returned by the separate package catalogue and must not be modeled as services or nested under a service. The current bilingual catalogue and booking groups are recorded in the SRS and the Clinic Service Catalogue Update dated 25 december 2026; unresolved values remain unpublished pending confirmation.
 
 ## Packages and pricing
 

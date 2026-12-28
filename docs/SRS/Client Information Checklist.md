@@ -1,12 +1,12 @@
 # Client Information Checklist
 
-This checklist contains project inputs that should be supplied by Clinic FLA. It is separate from the Software Requirements Specification because these items are content and configuration inputs rather than software requirements. The clinic's 28 December 2026 catalogue update is recorded in the [bilingual standalone service catalogue](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md); listed unresolved details below still need confirmation.
+This checklist contains project inputs that should be supplied by Clinic FLA. It is separate from the Software Requirements Specification because these items are content and configuration inputs rather than software requirements. The clinic's 25 december 2026 catalogue update is recorded in the [bilingual standalone service catalogue](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md); listed unresolved details below still need confirmation.
 
 The project team should collect architecture, core booking, and integration decisions before implementing those parts. The complete clinic profile, horse inventory, pedigrees, and expanded content do not need to be ready before development starts; they can be added through the Admin Dashboard later.
 
 ## Inputs Required for Design and Core Implementation
 
-- Confirm the 28 December catalogue names, descriptions, prices, categories, and request/payment flows for publication
+- Confirm the 25 december catalogue names, descriptions, prices, categories, and request/payment flows for publication
 - Confirm the outstanding lavage price, boarding price periods, breeding package semen options and validity, meaning of “التشبية”, transport boundary, embryo-transfer exclusions, and frozen-semen monitoring policy
 - Core booking steps and required information for each service, including whether a mare, stallion, or both are involved
 - Working hours and slot length for the three direct appointment services (the 15-minute interval is not confirmed for them)
