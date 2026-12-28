@@ -40,6 +40,34 @@
   overflow: hidden;
 }
 
+.bookingDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  background: white;
+  color: #173d32;
+  border: 1px solid #d9e3de;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.bookingDetails > div {
+  padding: 20px;
+}
+
+.bookingDetails dt {
+  color: #52625d;
+  font-size: 14px;
+}
+
+.bookingDetails dd {
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.bookingDetails dd a {
+  display: block;
+}
+
 @media (max-width: 768px) {
   .desktopSidebar {
     display: none;

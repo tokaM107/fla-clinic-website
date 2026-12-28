@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 
 type StaffAccess =
-  | { status: "allowed"; cookie: string }
+  | { status: "allowed"; cookie: string; displayName: string }
   | { status: "signIn" | "forbidden" | "error" };
 
 const backendUrl = process.env.BACKEND_URL ?? "http://localhost:3001";
@@ -22,12 +22,14 @@ export const getStaffAccess = cache(async (): Promise<StaffAccess> => {
     if (response.status === 403) return { status: "forbidden" };
     if (!response.ok) return { status: "error" };
 
-    const { roles } = await response.json();
-    if (!Array.isArray(roles)) return { status: "error" };
+    const { roles, displayName } = await response.json();
+    if (!Array.isArray(roles) || typeof displayName !== "string" || !displayName.trim()) {
+      return { status: "error" };
+    }
     if (!roles.includes("staff") && !roles.includes("system_admin")) {
       return { status: "forbidden" };
     }
-    return { status: "allowed", cookie };
+    return { status: "allowed", cookie, displayName: displayName.trim() };
   } catch {
     return { status: "error" };
   }

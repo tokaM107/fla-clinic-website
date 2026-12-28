@@ -21,6 +21,7 @@
 }
 
 .avatar {
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -29,6 +30,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.member {
+  max-width: 30vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .heading {
@@ -64,6 +72,7 @@
   }
 
   .member {
-    display: none;
+    max-width: 25vw;
+    font-size: 14px;
   }
 }

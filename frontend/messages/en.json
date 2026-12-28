@@ -34,8 +34,7 @@
     "navigation": "Staff navigation"
   },
   "staffHeader": {
-    "title": "Staff Portal",
-    "member": "Staff Member"
+    "title": "Staff Portal"
   },
   "StaffDashboard": {
     "title": "Staff Dashboard",
@@ -48,11 +47,54 @@
     "horse": "Horse",
     "service": "Service",
     "status": "Status",
-    "confirmed": "Confirmed",
-    "requested": "Requested",
-    "demoData": "Sample data"
+    "unavailable": "Unavailable",
+    "noBookings": "No bookings yet.",
+    "error": "Couldn’t load the dashboard. Please try again."
   },
+  "StaffBookings": {
+    "reference": "Booking ID",
+    "booking": "Booking #{id}",
+    "back": "Back to bookings",
+    "customer": "Customer",
+    "service": "Service",
+    "package": "Package",
+    "horses": "Horses",
+    "bookingStatus": "Booking status",
+    "paymentStatus": "Payment status",
+    "bookedTotal": "Booked amount",
+    "created": "Booking date",
+    "createdAt": "Created (UTC)",
+    "startsAt": "Appointment start (UTC)",
+    "endsAt": "Appointment end (UTC)",
+    "requestedDate": "Requested start date",
+    "duration": "Requested duration",
+    "location": "Address",
+    "region": "Region ID",
+    "locationNotes": "Location notes",
+    "request": "Request details",
+    "customerNote": "Customer note",
+    "noBookings": "No bookings yet.",
+    "noPayments": "No bookings with a recorded amount or payment status yet.",
+    "revenueNotice": "Total revenue is unavailable pending confirmation of currency and settlement rules. The booked amount is the price recorded at booking.",
+    "notFound": "Booking not found.",
+    "forbidden": "You don’t have permission to view these records.",
+    "error": "Couldn’t load the records. Please try again."
+  },
+  "StaffCustomers": {
+  "name": "Customer name",
+  "horseCount": "Horses",
+  "loading": "Loading customers…",
+  "empty": "No registered customers.",
+  "error": "Couldn’t load customers. Please try again.",
+  "forbidden": "You don’t have permission to view the customer list.",
+  "back": "Back to customers",
+"noHorses": "No horses registered for this customer.",
+"notFound": "Customer not found."
+},
   "StaffHorses": {
+    "back": "Back to horses",
+    "owner": "Owner",
+    "notFound": "Horse not found.",
     "forbidden": "You don’t have permission to view this list.",
     "error": "Couldn’t load the horses. Please try again.",
     "empty": "No horses found.",
@@ -63,17 +105,6 @@
     "color": "Color",
     "ownership": "Ownership",
     "publication": "Publication status",
-    "stallion": "Stallion",
-    "mare": "Mare",
-    "clinic": "Clinic",
-    "customer": "Customer",
-    "published": "Published",
-    "unpublished": "Unpublished",
-    "arabian": "Arabian",
-    "grey": "Grey",
-    "bay": "Bay",
-    "black": "Black",
-    "chestnut": "Chestnut",
     "loading": "Loading horses…"
   },
   "StaffAccess": {

@@ -1,9 +1,26 @@
 .card {
+  display: block;
+  min-width: 0;
   background-color: white;
   color: #173d32;
   border: 1px solid #dddddd;
   border-radius: 12px;
   padding: 24px;
+}
+
+.card:hover {
+  border-color: #62a68b;
+  background-color: #f4faf7;
+}
+
+.card:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card:focus-visible {
+  outline: 3px solid #62a68b;
+  outline-offset: 3px;
 }
 
 .title {
@@ -16,15 +33,14 @@
   font-size: 32px;
   font-weight: bold;
   margin-top: 12px;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 768px) {
   .card {
-    min-width: 0;
     padding: 14px;
   }
 
   .value {
     font-size: 22px;
-    overflow-wrap: anywhere;
   }
 }

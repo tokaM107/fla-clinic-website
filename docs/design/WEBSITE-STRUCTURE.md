@@ -169,6 +169,7 @@ The customer portal should minimize full-page navigation. Its primary areas are 
 | Bookings | `/staff/bookings` | Confirmed | Assigned operations staff | NOT YET |
 | Booking Detail | `/staff/bookings/{id}` | Confirmed | Assigned operations staff | NOT YET |
 | Customers | `/staff/customers` | Confirmed | Authorized staff | NOT YET |
+| Customer Detail | `/staff/customers/{id}` | Confirmed | Authorized staff | NOT YET |
 | Service Tracking | `/staff/tracking` | Confirmed | Assigned service staff | NOT YET |
 | Payments and Invoices | `/staff/payments` | Confirmed | Authorized finance staff | NOT YET |
 | Media Library | `/staff/media` | Confirmed | Authorized content staff | NOT YET |
@@ -178,13 +179,19 @@ The customer portal should minimize full-page navigation. Its primary areas are 
 | Users and Permissions | `/staff/users` | Confirmed | System administrator | NOT YET |
 | Settings | `/staff/settings` | Confirmed | System administrator | NOT YET |
 
-The staff pages use the locale prefix, for example `/ar/staff/appointments` and `/en/staff/appointments`. API paths are language-neutral. The table includes planned pages. The shell provides navigation and sample data.
+The staff pages use the locale prefix, for example `/ar/staff/appointments` and `/en/staff/appointments`. API paths are language-neutral. The table includes planned pages. The read-only views use live data. Staff and system administrators currently have clinic-wide read access pending the assignment rules in OQ-06.
 
 | Staff page | API endpoint | Purpose |
 | --- | --- | --- |
 | Staff portal | `POST /api/auth/sign-in`, `GET /api/auth/me`, `POST /api/auth/sign-out` | Sign in, check the session and sign out |
+| `/staff` | `GET /api/staff/dashboard` | Read counts and the five latest bookings |
 | `/staff/horses` | `GET /api/staff/horses` | Read clinic and customer horses |
+| `/staff/horses/{id}` | `GET /api/staff/horses/:id` | Read a horse and its owner |
+| `/staff/customers` | `GET /api/staff/customers` | Read customers and horse counts |
+| `/staff/customers/{id}` | `GET /api/staff/customers/:id` | Read a customer and their horses |
 | `/staff/bookings` | `GET /api/staff/bookings` | Read booking requests |
+| `/staff/bookings/{id}` | `GET /api/staff/bookings/:id` | Read booking details, including the region ID when supplied |
+| `/staff/payments` | `GET /api/staff/bookings/payments` | Read bookings with a saved amount or payment status |
 
 ### Recommended admin portal grouping
 
