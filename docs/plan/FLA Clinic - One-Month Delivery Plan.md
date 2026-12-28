@@ -64,6 +64,8 @@ If replies are pending, retain both prototype paths and continue catalogue and i
 
 **Checkpoint update - 22 December 2026:** The repository now includes bilingual Home/About and horse catalogue/profile screens with fictional sample content, protected clinic horse editing routes, public/customer horse read boundaries, and a provisional booking confirmation route with status history. The disposable local database check now validates a backup restore. The frontend preview has not been built or deployed because its locked dependencies did not finish installing in this environment. Staging deployment and a real backup restore remain pending until the hosting topology and test source are confirmed (OQ-16). The exact staff permission levels remain a project-team decision (OQ-06); unresolved service and mare scheduling rules remain open (OQ-01 to OQ-04).
 
+**Alaa follow-up - 28 December 2026:** Booking requests now reject appointment slots that are closed, already reserved, or no longer in the future. Focused booking validation, booking service, booking-read access, authentication, and HTTP tests pass (22 tests); backend build and lint pass. The full backend suite still has four failures in staff horse controller tests, outside this booking change. `npm run test:db` is blocked by a schema/migration conflict: migration `2000000000000-horse-profile-fields.sql` tries to add `production_record`, which already exists at migration setup. Slot-to-service association and clinic working-hour validation remain unavailable in the current slot model and need approved availability rules. The planned 23 December booking walkthrough has no completion evidence in this repository and remains unverified.
+
 ## 2. Catalogue and Booking
 
 **Period:** 26-30 December 2026

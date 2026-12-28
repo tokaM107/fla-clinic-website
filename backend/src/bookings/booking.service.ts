@@ -197,6 +197,7 @@ export class BookingService {
       `SELECT s.id::text
        FROM appointment_slots s
        WHERE s.id = $1 AND s.is_open = true
+         AND s.starts_at > now()
          AND NOT EXISTS (
            SELECT 1 FROM bookings b
            WHERE b.slot_id = s.id AND b.status NOT IN ('cancelled', 'rejected')

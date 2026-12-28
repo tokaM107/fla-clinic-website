@@ -11,7 +11,7 @@ const principal = {
   tokenHash: 'a'.repeat(64),
 };
 
-function setup(method: string) {
+function setup(method: string, slotAvailable = true) {
   const clientQuery = vi.fn(async (sql: string, _values?: unknown[]) => {
     if (sql.includes('FROM services')) {
       return { rows: [{ id: '3', booking_method: method }], rowCount: 1 };
@@ -28,6 +28,12 @@ function setup(method: string) {
           },
         ],
         rowCount: 1,
+      };
+    }
+    if (sql.includes('FROM appointment_slots')) {
+      return {
+        rows: slotAvailable ? [{ id: '18' }] : [],
+        rowCount: slotAvailable ? 1 : 0,
       };
     }
     if (sql.includes('INSERT INTO bookings')) {
@@ -99,6 +105,38 @@ describe('BookingService', () => {
         principal,
       ),
     ).rejects.toThrow(BadRequestException);
+  });
+
+  it('accepts an open future appointment slot and checks availability in the database', async () => {
+    const { service, clientQuery } = setup('appointment');
+    const result = await service.create(
+      {
+        serviceId: '3',
+        schedule: { kind: 'appointment', slotId: '18' },
+      },
+      principal,
+    );
+
+    expect(result.status).toBe('requested');
+    const slotCheck = clientQuery.mock.calls.find(([sql]) =>
+      sql.includes('FROM appointment_slots'),
+    );
+    expect(slotCheck?.[0]).toMatch(/s\.starts_at > now\(\)/i);
+    expect(slotCheck?.[0]).toMatch(/s\.is_open = true/i);
+    expect(slotCheck?.[1]).toEqual(['18']);
+  });
+
+  it('rejects an unavailable or non-future appointment slot', async () => {
+    const { service } = setup('appointment', false);
+    await expect(
+      service.create(
+        {
+          serviceId: '3',
+          schedule: { kind: 'appointment', slotId: '18' },
+        },
+        principal,
+      ),
+    ).rejects.toThrow('The selected appointment slot is unavailable.');
   });
 
   it('does not accept caller-supplied customer identity or booking state', async () => {
