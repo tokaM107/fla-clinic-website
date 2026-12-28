@@ -33,6 +33,12 @@ GROUP BY horse_type;
 
 ## Horse publication
 
+Staff can edit clinic-owned horse records through `PATCH /api/staff/horses/:id`.
+The editor accepts direct sire and dam IDs and checks parent type and pedigree
+cycles before saving. The staff detail response includes up to five ancestor
+generations. Mare fields are optional for existing records and restricted to
+mares. Ownership and publication are managed separately from these edits.
+
 `owner_id` identifies the customer who owns a horse and stays null for clinic horses. The proposed admin action approves and publishes in one step. After verifying permissions and owner consent, the application should set `published_by` to the acting user's ID, record `published_at` and set `published` to true in one update. Ownership stays unchanged.
 
 The database requires `owner_consent_at` and both publication fields for visible horses. Hiding a listing can preserve its last publisher and timestamp. The migration stops if legacy approvals or published listings need review. Verify those records before migrating. Rollback also stops if it would erase publication history.

@@ -283,6 +283,35 @@ describe('AppController (e2e)', () => {
     const path = '/api/staff/horses/7';
     const cookie = `fla_session=${'a'.repeat(64)}`;
 
+    it('denies a customer before starting a horse update', async () => {
+      query.mockResolvedValueOnce([
+        { user_id: '12', display_name: 'Customer', roles: ['customer'] },
+      ]);
+      await request(app.getHttpServer())
+        .patch(path)
+        .set('Cookie', cookie)
+        .send({ sire_id: '2' })
+        .expect(403);
+      expect(query).toHaveBeenCalledTimes(1);
+    });
+
+    it('rejects ownership changes and malformed parent IDs', async () => {
+      const staff = { user_id: '20', display_name: 'Staff', roles: ['staff'] };
+      query.mockResolvedValueOnce([staff]).mockResolvedValueOnce([staff]);
+      await request(app.getHttpServer())
+        .patch(path)
+        .set('Cookie', cookie)
+        .send({ ownership: 'customer' })
+        .expect(400);
+      await request(app.getHttpServer())
+        .patch(path)
+        .set('Cookie', cookie)
+        .send({ dam_id: '9223372036854775808' })
+        .expect(400)
+        .expect(({ body }) => expect(body.code).toBe('invalidDam'));
+      expect(query).toHaveBeenCalledTimes(2);
+    });
+
     it('requires a session', async () => {
       await request(app.getHttpServer()).get(path).expect(401);
       expect(query).not.toHaveBeenCalled();
