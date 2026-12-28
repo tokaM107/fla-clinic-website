@@ -2,11 +2,11 @@
   width: 100%;
   border-spacing: 0;
   border-collapse: separate;
-  border: 1px solid #d9e3de;
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: white;
-  color: #222;
+  background: var(--surface);
+  color: var(--foreground);
   text-align: start;
   overflow-wrap: anywhere;
 }
@@ -15,18 +15,18 @@
 .table td {
   text-align: start;
   padding: 16px;
-  border-bottom: 1px solid #e2e9e6;
+  border-bottom: 1px solid var(--border);
 }
 
 .table thead {
-  background: #f0f3f2;
-  color: #173d32;
+  background: var(--surface-subtle);
+  color: var(--accent);
   font-size: 14px;
 }
 
 .table tbody th {
   font-weight: 600;
-  color: #173d32;
+  color: var(--accent);
 }
 
 .table tbody tr:last-child > * {
@@ -35,7 +35,7 @@
 
 .recordLink {
   display: inline-block;
-  color: #173d32;
+  color: var(--accent);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -43,7 +43,7 @@
 }
 
 .recordLink:focus-visible {
-  outline: 2px solid #14543e;
+  outline: 2px solid var(--success-text);
   outline-offset: 3px;
 }
 
@@ -57,13 +57,13 @@
 }
 
 .published {
-  color: #14543e;
-  background: #d9f2e6;
+  color: var(--success-text);
+  background: var(--success-bg);
 }
 
 .private {
-  color: #464d50;
-  background: #eef0f1;
+  color: var(--neutral-text);
+  background: var(--neutral-bg);
 }
 
 @media (max-width: 1024px) {
@@ -95,7 +95,7 @@
   }
 
   .table tbody tr + tr {
-    border-top: 1px solid #d9e3de;
+    border-top: 1px solid var(--border);
   }
 
   .table tbody th {
@@ -113,7 +113,7 @@
     content: attr(data-label);
     display: block;
     margin-bottom: 4px;
-    color: #52625d;
+    color: var(--muted);
     font-size: 13px;
   }
 

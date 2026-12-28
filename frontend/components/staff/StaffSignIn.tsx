@@ -47,7 +47,7 @@ export default function StaffSignIn() {
       <label className="grid gap-1">
         {t("email")}
         <input
-          className="rounded border p-2"
+          className="rounded border border-input-line bg-surface p-2"
           name="email"
           type="email"
           autoComplete="username"
@@ -58,7 +58,7 @@ export default function StaffSignIn() {
       <label className="grid gap-1">
         {t("password")}
         <input
-          className="rounded border p-2"
+          className="rounded border border-input-line bg-surface p-2"
           name="password"
           type="password"
           autoComplete="current-password"
@@ -68,7 +68,7 @@ export default function StaffSignIn() {
       <button
         type="submit"
         disabled={!ready || pending}
-        className="rounded bg-[#173d32] p-3 text-white"
+        className="rounded bg-primary p-3 text-on-primary"
       >
         {pending ? t("signingIn") : t("submit")}
       </button>

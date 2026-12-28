@@ -7,10 +7,10 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #285748;
+  border: 1px solid var(--nav-active);
   border-radius: 8px;
-  background-color: #173d32;
-  color: white;
+  background-color: var(--nav);
+  color: var(--nav-text);
   cursor: pointer;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .menuButton:focus-visible {
-  outline: 2px solid #6cb8a1;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -36,8 +36,8 @@
   max-height: none;
   padding: 0;
   border: 0;
-  background: #173d32;
-  color: white;
+  background: var(--nav);
+  color: var(--nav-text);
   overflow: hidden;
 }
 

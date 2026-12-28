@@ -30,7 +30,7 @@ export default function SwitchAccount() {
         type="button"
         disabled={pending}
         onClick={signOut}
-        className="mt-4 rounded bg-[#173d32] p-3 text-white"
+        className="mt-4 rounded bg-primary p-3 text-on-primary"
       >
         {t(pending ? "signingOut" : "switchAccount")}
       </button>

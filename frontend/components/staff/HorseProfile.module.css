@@ -1,17 +1,25 @@
-.title {
+.heading {
   margin-block: 12px 20px;
+  overflow-wrap: anywhere;
+}
+
+.title {
   font-size: 28px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+}
+
+.secondaryName {
+  margin-block-start: 2px;
+  color: var(--muted);
 }
 
 .details {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   max-width: 900px;
-  background: white;
-  color: #173d32;
-  border: 1px solid #d9e3de;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
@@ -23,12 +31,16 @@
 
 .details > div:nth-child(-n + 2) {
   grid-column: span 3;
-  border-bottom: 1px solid #e2e9e6;
+  border-bottom: 1px solid var(--border);
+}
+
+.details > .production {
+  grid-column: 1 / -1;
 }
 
 .details dt {
   font-size: 14px;
-  color: #52625d;
+  color: var(--muted);
 }
 
 .details dd {

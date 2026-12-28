@@ -1,8 +1,8 @@
 .container {
   margin-top: 32px;
   padding: 24px;
-  background-color: white;
-  color: #222222;
+  background-color: var(--surface);
+  color: var(--foreground);
   border-radius: 12px;
   overflow-x: auto;
 }
@@ -21,7 +21,7 @@
 
 .horse {
   display: block;
-  color: #173d32;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
   padding-block: 4px;
@@ -31,11 +31,11 @@
 .table td {
   padding: 16px;
   text-align: start;
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid var(--border);
 }
 
 .table th {
-  background-color: #f0f3f2;
+  background-color: var(--surface-subtle);
 }
 @media (max-width: 768px) {
   .container {
