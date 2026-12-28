@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { HorseDetail } from "./Horse";
 import { useHorseLabels } from "./useHorseLabels";
@@ -9,12 +9,24 @@ export default function HorseProfile({ horse }: { horse: HorseDetail }) {
   const t = useTranslations("StaffHorses");
   const getLabels = useHorseLabels();
   const labels = getLabels(horse);
+  const locale = useLocale();
+  const secondaryLocale = locale === "ar" ? "en" : "ar";
+  const secondaryName = horse[`name_${secondaryLocale}`]?.trim();
 
   return (
     <>
-      <h1 className={styles.title}>
-        <bdi>{labels.name}</bdi>
-      </h1>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>
+          <bdi>{labels.name}</bdi>
+        </h1>
+        {secondaryName && secondaryName !== labels.name && (
+          <p className={styles.secondaryName}>
+            <bdi lang={secondaryLocale} dir={secondaryLocale === "ar" ? "rtl" : "ltr"}>
+              {secondaryName}
+            </bdi>
+          </p>
+        )}
+      </div>
       <dl className={styles.details}>
         <div>
           <dt>{t("owner")}</dt>

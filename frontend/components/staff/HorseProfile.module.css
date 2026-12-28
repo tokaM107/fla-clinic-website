@@ -1,8 +1,16 @@
-.title {
+.heading {
   margin-block: 12px 20px;
+  overflow-wrap: anywhere;
+}
+
+.title {
   font-size: 28px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+}
+
+.secondaryName {
+  margin-block-start: 2px;
+  color: var(--muted);
 }
 
 .details {
