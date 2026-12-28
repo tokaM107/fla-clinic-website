@@ -51,6 +51,34 @@ export default function HorseProfile({ horse }: { horse: HorseDetail }) {
           <dt>{t("color")}</dt>
           <dd>{labels.color}</dd>
         </div>
+        {horse.horse_type === "mare" && (
+          <>
+            {horse.embryo_transfer_program != null && (
+              <div>
+                <dt>{t("embryoProgram")}</dt>
+                <dd>{t(horse.embryo_transfer_program ? "yes" : "no")}</dd>
+              </div>
+            )}
+            {horse.embryo_transfer_role && (
+              <div>
+                <dt>{t("embryoRole")}</dt>
+                <dd>{t(horse.embryo_transfer_role)}</dd>
+              </div>
+            )}
+            {horse.mare_availability && (
+              <div>
+                <dt>{t("mareAvailability")}</dt>
+                <dd>{t(horse.mare_availability)}</dd>
+              </div>
+            )}
+            {horse.production_record && (
+              <div className={styles.production}>
+                <dt>{t("productionRecord")}</dt>
+                <dd dir="auto" className="whitespace-pre-wrap">{horse.production_record}</dd>
+              </div>
+            )}
+          </>
+        )}
       </dl>
     </>
   );

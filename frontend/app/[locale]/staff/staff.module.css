@@ -43,9 +43,9 @@
 .bookingDetails {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  background: white;
-  color: #173d32;
-  border: 1px solid #d9e3de;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
@@ -55,7 +55,7 @@
 }
 
 .bookingDetails dt {
-  color: #52625d;
+  color: var(--muted);
   font-size: 14px;
 }
 

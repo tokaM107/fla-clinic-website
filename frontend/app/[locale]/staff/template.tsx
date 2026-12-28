@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import Header from "@/components/staff/Header";
 import Sidebar from "@/components/staff/Sidebar";
 import StaffSignIn from "@/components/staff/StaffSignIn";
@@ -15,7 +16,10 @@ export default async function StaffTemplate({ children }: { children: React.Reac
       <main className="mx-auto w-full max-w-md p-6">
         <div className="mb-6 flex items-center justify-between gap-4">
           <h1 className="text-xl font-semibold">{t("title")}</h1>
-          <LocaleSwitcher />
+          <div className="flex items-center gap-2">
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
         </div>
         {access.status === "signIn" ? (
           <StaffSignIn />
