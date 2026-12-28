@@ -1,17 +1,16 @@
 # Client Information Checklist
 
-This checklist contains project inputs that should be supplied by Clinic FLA. It is separate from the Software Requirements Specification because these items are content and configuration inputs rather than software requirements.
+This checklist contains project inputs that should be supplied by Clinic FLA. It is separate from the Software Requirements Specification because these items are content and configuration inputs rather than software requirements. The clinic's 28 December 2026 catalogue update is recorded in the [bilingual standalone service catalogue](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md); listed unresolved details below still need confirmation.
 
 The project team should collect architecture, core booking, and integration decisions before implementing those parts. The complete clinic profile, horse inventory, pedigrees, and expanded content do not need to be ready before development starts; they can be added through the Admin Dashboard later.
 
 ## Inputs Required for Design and Core Implementation
 
-- Final service list, names, categories, and which services can be booked online
-- Review and approve the proposed booking-method mapping for each service; this does not change service catalogue categories or merge services
+- Confirm the 28 December catalogue names, descriptions, prices, categories, and request/payment flows for publication
+- Confirm the outstanding lavage price, boarding price periods, breeding package semen options and validity, meaning of “التشبية”, transport boundary, embryo-transfer exclusions, and frozen-semen monitoring policy
 - Core booking steps and required information for each service, including whether a mare, stallion, or both are involved
-- Appointment-based service working hours and 15-minute slot configuration
+- Working hours and slot length for the three direct appointment services (the 15-minute interval is not confirmed for them)
 - Request-based service details, review process, and how the clinic confirms scheduling and applicable costs
-- Whether teasing is booked independently or as part of boarding
 - Unavailable-slot display choice (hidden or shown as unavailable)
 - Service-specific horse attendance, transport, availability, and request-review rules
 - Mare booking-conflict rule
@@ -49,7 +48,7 @@ For each service, provide:
 - Whether a booking is immediate or requires clinic review
 - Service-specific restrictions and follow-up stages
 - Tests, vaccinations, or documents the customer must prepare
-- Prices and packages before the relevant service is launched
+- Confirm all prices and package terms marked open in the dated service catalogue before publication
 - Cancellation, modification, and refund policy
 - Short and detailed descriptions, photos, and videos can be supplied later through the Admin Dashboard
 
@@ -94,7 +93,7 @@ Provide the same fields listed for stallions, plus:
 - Confirm the customer sign-in and registration flow required before booking
 - Consultation working hours and the 15-minute appointment schedule
 - How unavailable appointment slots should be displayed (hidden or marked unavailable)
-- Flexible date and duration rules for boarding and teasing
+- Flexible date and duration rules for frozen semen storage and the two boarding services
 - Any service-specific booking flow, including horse attendance and transport requirements
 - Mare booking-conflict rules; this remains unresolved and must be confirmed before enforcing conflicts
 - No general daily service-capacity limit is required; confirm any specific service restrictions

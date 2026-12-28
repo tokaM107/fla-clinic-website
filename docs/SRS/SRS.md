@@ -197,16 +197,16 @@ Educational articles, FAQs, and general educational content are postponed and ar
 
 The Packages and Pricing page is a public catalogue page for presenting the clinic's available service packages and prices. It must:
 
-- Display active packages with their Arabic and English names, descriptions, included services, features, price, currency, and applicable conditions.
-- Allow visitors to browse packages by service or service category.
-- Link each package to its related service detail page and, when the package is bookable, to the applicable booking flow.
+- Display active packages as catalogue items separate from services, with Arabic and English names, descriptions, inclusions, features, price, currency, and applicable conditions.
+- Allow visitors to browse the available packages independently from standalone services.
+- Link each package to its own detail view and package request flow when clinic review is required.
 - Display only packages and prices published by clinic staff.
 - Support package visibility changes from the admin dashboard without deleting historical package or booking information.
 - Preserve the package and price selected for an existing booking even if the clinic later changes the public package or price.
 - Clearly identify packages that require clinic confirmation before the final cost or schedule is established.
 - Support Arabic RTL and English LTR presentation and responsive layouts on desktop, tablet, and mobile.
 
-The page must not imply that a package is bookable when its related service has not been approved as bookable. Package prices, inclusions, offers, discounts, and booking-button visibility are managed through the Packages and Prices requirements in Section 3.7.
+The page must not imply that a package is confirmed before the clinic reviews the request and successful payment is received. Package prices, inclusions, offers, discounts, and request-action visibility are managed through the Packages and Prices requirements in Section 3.7.
 
 #### How It Works Page
 
@@ -215,8 +215,8 @@ The How It Works page is a public informational page explaining the general cust
 - Explain the main stages: choose a service, select the relevant horse or horses, select a package when applicable, provide location or service details when required, select an appointment or requested date, review the request and cost, complete payment when applicable, and follow the service status.
 - Explain that customers must create an account and sign in before making a booking or reservation.
 - Explain that booking steps and required information vary by service.
-- Explain that consultations use clinic-configured 15-minute appointment slots and that boarding and teasing use flexible requested dates and durations.
-- Explain that transportation, vaccination, field visits, and show preparation may require clinic review before arrangements, scheduling, and final costs are confirmed.
+- Explain that three direct appointment services require selecting an available appointment and direct payment, while packages, clinic-reviewed requests, and flexible-duration requests require clinic review and a final payment request before payment.
+- Explain that show preparation is a contact request without a displayed price or direct booking action.
 - Explain that customers can track text-based service updates through their account and receive WhatsApp notifications as the primary channel.
 - Explain that transport and other optional stages appear only when relevant to the selected service.
 - Link visitors to the Services, Packages and Pricing, Booking, and Contact Us pages.
@@ -226,30 +226,26 @@ This page is informational and must not replace the service-specific booking flo
 
 ### 3.3 Services Section
 
-**FR-S01:** The site must provide an admin-managed service catalogue. The categories and standalone services below are proposed and require clinic confirmation before being treated as the final service list. Only services confirmed as bookable may show a booking button. Each published service page must support its own description, media, packages, and prices as provided by the clinic.
+**FR-S01:** The site must provide an admin-managed bilingual catalogue that keeps packages separate from standalone services. The clinic update dated 28 December 2026 supplies the catalogue names, prices, descriptions, and internal workflow mappings below. Workflow mappings guide the booking form and staff handling; they must not appear as public categories, tabs, badges, or filters. Public visitors see the two top-level catalogue choices **Packages** and **Services**. Explain the general booking paths in How It Works and only the applicable path on each service or package detail page. Details explicitly marked for confirmation remain unresolved. Only listed items may be presented for request/booking. Veterinary examination, vaccinations, and field visits are not currently offered as bookable catalogue items.
 
-The booking-method group is a workflow attribute only. It does not change the proposed website category structure or merge services. Booking methods and service-to-group mappings remain subject to clinic review and approval.
+| Internal workflow group | English name | Arabic name | Price (SAR) | Booking treatment |
+| --- | --- | --- | ---: | --- |
+| Package | Two-Attempt Breeding Package | فتح كارت محاولتين | 1,500 | Package request; clinic review and final payment request before payment. |
+| Package | Frozen Semen Two-Attempt Package | فتح كارت سيمن مجمد محاولتين | 2,500 | Package request; clinic review and final payment request before payment. |
+| Direct appointment | Uterine Swab | أخذ مسحة رحمية | 250 | Select an available appointment and pay directly; confirm after successful payment. |
+| Direct appointment | Uterine Lavage | غسيل رحمي | 200–250 or 350; confirm | Direct appointment flow; final displayed price must await clinic confirmation. Antibiotics excluded. |
+| Direct appointment | Mare Ultrasound Examination | فحص الفرس سونار | 100 | Select an available appointment and pay directly; confirm after successful payment. |
+| Clinic-reviewed request | Breeding Service (Teasing/Breeding) | التشبية | Set after review | One service; fresh or frozen choice subject to stallion availability; clinic reviews details, sets appointment and final price, then requests payment. Exact service meaning needs confirmation. |
+| Clinic-reviewed request | Semen Collection and Analysis | تجميع سيمن وفحصه | 500 | Clinic reviews request and availability before setting appointment/payment request. |
+| Clinic-reviewed request | Stallion Semen Freezing | فرزنة سيمن من فحل | 2,000/session | One collection session/day; clinic reviews request and availability before payment request. |
+| Clinic-reviewed request | Horse Transport | نقل الخيل | 100 within Al Rahmaniyah; 3/km outside | Clinic reviews distance, availability, and final cost before payment request. Geographic boundary needs confirmation. |
+| Clinic-reviewed request | Embryo Transfer | نقل أجنة | 8,000 | Clinic reviews details and availability before payment request; inclusions/exclusions require confirmation. |
+| Clinic-reviewed request/contact | Show Preparation | تجهيز الخيل للعروض | No fixed price | Contact request only; no price or direct booking action. A request may later be converted to a booking. |
+| Flexible-duration request | Frozen Semen Receipt and Storage | استلام سيمن مجمد وتخزينه | 200/month | Customer requests period; clinic reviews availability and calculates total before payment request. |
+| Flexible-duration request | Boarding and Monitoring | إيواء ومتابعة | 1,800; period to confirm | Customer requests dates/duration; clinic reviews availability and total before payment request. |
+| Flexible-duration request | Mare and Foal Boarding | إيواء فرس + مولودة | 2,200; period to confirm | Customer requests dates/duration; clinic reviews availability and total before payment request. |
 
-| Proposed website category | Standalone service | Arabic service name | Proposed booking-method group | Proposed booking details |
-| --- | --- | --- | --- | --- |
-| Consultations and examinations | Veterinary Examination | الفحص البيطري | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Reproductive Examination | فحص التناسل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Pregnancy Examination | فحص الحمل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Consultations and examinations | Pregnancy Follow-up | متابعة الحمل | Appointment-based | Select an available appointment during clinic working hours in 15-minute slots. |
-| Breeding and reproduction | Natural Breeding | التلقيح الطبيعي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Artificial Insemination | التلقيح الصناعي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Semen Services | خدمات السائل المنوي (طازج / مبرد / مجمد) | Breeding and reproduction | Select the semen type within the service: fresh, chilled, or frozen. Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Semen Collection | جمع السائل المنوي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Semen Analysis | تحليل السائل المنوي | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Breeding and reproduction | Embryo Transfer | نقل الأجنة | Breeding and reproduction | Provide the relevant mare, stallion, or both as required; submit for clinic confirmation when needed. |
-| Boarding and care | Boarding/Accommodation | الإقامة / الإيواء | Flexible-duration | Select the horse and request a start date and duration; fixed appointment slots do not apply. |
-| Boarding and care | Teasing | التشبية | Flexible-duration | Select the horse and request a start date and duration; whether this is booked independently or with boarding remains to be confirmed. |
-| Field and support services | Transportation | النقل | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Vaccination | التطعيم | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Field Visit | الزيارة الميدانية | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-| Field and support services | Show Preparation | تجهيز الخيل للعروض | Request-based | Submit the horse, location, and service details. The clinic reviews the request and confirms arrangements, scheduling, and applicable costs. |
-
-The clinic must confirm the complete list, individual service names and categories, which services are bookable, the available semen options, and whether embryo transfer is offered as a standalone service or teasing is offered as a service. Fresh, chilled, and frozen semen are options within the Semen Services booking flow unless the clinic later approves separate booking services.
+Arabic and English service descriptions, package inclusions, and full request flows are recorded in [Clinic Service Catalogue Update — 28 December 2026](Clinic%20Service%20Catalogue%20Update%20-%202026-12-28.md). Breeding method and semen types are options within packages or the Breeding Service; they are not standalone catalogue services. The appointment slot interval and clinic working hours apply to the three direct appointment services only, subject to clinic configuration. The detailed service descriptions are clinic-supplied and require clinic review/approval before publication.
 
 **FR-S02:** FLA Clinic News may display informational announcements about events, auctions, and sales. The platform must not implement an online auction system or manage auction or sale operations and transactions.
 
@@ -310,7 +306,7 @@ The Media Library is an independent website section. Media items may be independ
 6. Review the booking details and cost.
 7. Proceed to payment, when applicable, after required arrangements and costs have been confirmed.
 
-The proposed booking-method group and method for each standalone service are listed in the service catalogue in Section 3.3. These are workflow proposals only and require clinic review and approval. Services remain individually listed and managed, with their own descriptions, details, and pricing. Individual booking flows may require additional service-specific fields and steps.
+The service-specific flows in Section 3.3 and the Clinic Service Catalogue Update — 28 December 2026 define when payment may be requested. Direct appointment services collect payment after an available appointment is selected and confirm only after successful payment. Package, clinic-reviewed, and flexible-duration requests must not collect payment before clinic review and a clinic-issued final payment request. Show Preparation is contact-only. Services remain separate catalogue items; packages are separate catalogue items from services.
 
 | ID | Requirement |
 | --- | --- |
@@ -318,35 +314,35 @@ The proposed booking-method group and method for each standalone service are lis
 | FR-B03 | Receive and save booking requests, then make them available to clinic staff for follow-up and management. |
 | FR-B04 | Validate booking data before it is saved or processed. |
 | FR-B05 | Display each step according to the selected service. For example, location should appear only for transport or delivery. |
-| FR-B06 | For appointment-based services, including veterinary examinations, reproductive examinations, and pregnancy examination/follow-up, use clinic-configured working hours and 15-minute appointment slots. An unavailable slot must not be bookable; it may be hidden or shown as unavailable. |
-| FR-B07 | For boarding and teasing, allow the customer to request a flexible start date and duration. Do not reject these requests because of a fixed appointment-slot conflict; the clinic expects to receive horses at any time. Whether teasing is booked independently or as part of boarding remains to be confirmed. |
+| FR-B06 | For the three direct appointment services listed in Section 3.3, show clinic-configured available appointments. The existing 15-minute consultation slot rule applies only if the clinic confirms it for these services; an unavailable slot must not be bookable. |
+| FR-B07 | For Frozen Semen Receipt and Storage, Boarding and Monitoring, and Mare and Foal Boarding, let the customer request a period/duration. The clinic reviews availability and calculates the total before sending a payment request. Do not collect payment before that review. |
 | FR-B08 | Allow multiple mares to be booked with the same stallion for overlapping times. A stallion booking alone must not create an availability conflict. |
 | FR-B09 | Do not assume or enforce a mare booking-conflict rule until the clinic clarifies it. Record the rule as an open decision. |
 | FR-B10 | Do not enforce a general daily service-capacity limit. Apply only service-specific booking restrictions and confirmation rules approved by the clinic. |
-| FR-B11 | For breeding and reproduction services, collect the relevant mare, stallion, or both according to the selected service. Submit the booking to the clinic for confirmation when required. |
-| FR-B12 | For transportation, vaccination and field visits, and show preparation, collect the relevant horse, location, and service details. Allow the clinic to review the request and confirm arrangements, scheduling, and applicable costs. |
+| FR-B11 | For package and clinic-reviewed breeding/reproduction requests, collect the relevant mare, stallion, or both and the requested options/details. The clinic reviews availability and sends the final price/payment request; do not collect payment before clinic review. |
+| FR-B12 | For Horse Transport and Embryo Transfer, collect relevant horse, location, and service details and require clinic review before payment. Show Preparation is contact-only. Do not list veterinary examination, vaccinations, or field visits as currently bookable services. |
 
 ### 3.7 Packages and Prices
 
 **FR-P01:** The dashboard must allow the clinic to manage all prices and packages at any time.
 
-**FR-P02:** A package may group one or more standalone services. Each package must have a primary service that determines the initial booking entry point and booking workflow. The package must also identify all included services, inclusions, features, conditions, price, currency, and applicable fees.
+**FR-P02:** Packages are separate catalogue items and must not be presented as standalone services. Each package must identify its inclusions, features, conditions, price, currency, and applicable fees. The two currently listed breeding packages require clinic review before payment.
 
-**FR-P03:** Price management must cover packages, package-to-service relationships, package inclusions, service prices, stallion service fees, transport fees, offers, discounts, and booking buttons associated with each package.
+**FR-P03:** Price management must cover independent package prices and inclusions, service prices, stallion service fees, transport fees, offers, discounts, and the applicable request or booking action for each catalogue item.
 
-**FR-P04:** When a customer selects a package, the booking must retain the selected package, primary service, included services, and final booked price. The system must preserve these values if the package, included services, or public price changes later.
+**FR-P04:** When a customer submits a package request, retain the selected package, inclusions, and clinic-confirmed final booked price. Preserve these values if the public package or price changes later.
 
-**FR-P05:** A package may be displayed on the Packages and Pricing page and on each related service page. A package must not display a booking action unless its primary service is confirmed as bookable.
+**FR-P05:** Packages may be displayed on the Packages and Pricing page. Use a package request action when clinic review is required before final price/payment; do not imply that a package is a standalone service.
 
 **FR-P06:** Each service and package must display its cancellation, modification, and refund policy as supplied by the clinic.
 
-**FR-P07:** When a visitor selects a package, the platform must open a package details view or page showing the package name, primary service, included services, features, conditions, price and currency, applicable fees, related service information, and cancellation, modification, and refund policy.
+**FR-P07:** When a visitor selects a package, the platform must open a package details view or page showing the package name, inclusions, features, conditions, price and currency, applicable fees, and cancellation, modification, and refund policy.
 
-**FR-P08:** The package details view must provide a **Book This Package** action only when the primary service is confirmed as bookable. If the package requires clinic review before the final cost or schedule is confirmed, the action must be presented as a request action, such as **Request This Package**.
+**FR-P08:** The package details view must present a request action, such as **Request This Package**, when clinic review is required before the final price and payment request.
 
-**FR-P09:** Selecting the package booking or request action must require customer sign-in, then collect the horse or horses and service-specific information required by the primary service. The customer must be able to provide the applicable appointment, requested date or duration, location, and other required details before reviewing the package, included services, and final cost.
+**FR-P09:** Selecting the package request action must require customer sign-in, then collect the relevant horse and breeding/insemination details. The clinic reviews the request and sends the final price and payment request.
 
-**FR-P10:** After review, the customer must either proceed to the approved payment flow or submit the package request for clinic confirmation, according to the primary service's booking rules. The platform must show clear success, error, payment-failure, and clinic-review states.
+**FR-P10:** A package request must be reviewed by the clinic before it sends the final price and payment request. Confirm the package only after successful payment. Show clear request, clinic-review, payment, success, and error states.
 
 ### 3.8 Customer Account
 
@@ -465,7 +461,7 @@ The proposed stages are:
 
 | ID | Type | Scope |
 | --- | --- | --- |
-| QA-01 | Functional testing | Signed-in, service-specific booking; appointment slots; flexible boarding and teasing requests; horse records, update requests, and listing approval; tracking; dashboard; and comparison. |
+| QA-01 | Functional testing | Signed-in package requests; direct appointment booking and payment; clinic-reviewed and flexible-duration requests; horse records, update requests, and listing approval; tracking; dashboard; and comparison. |
 | QA-02 | Interface testing | RTL and LTR directions, screen sizes, and interactions. |
 | QA-03 | Compatibility testing | Major browsers and devices. |
 | QA-04 | Performance testing | Page and image loading speed. |
