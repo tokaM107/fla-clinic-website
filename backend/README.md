@@ -15,6 +15,15 @@ On Windows, copy .env.example to .env only if .env does not exist. Keep existing
 
 Open http://localhost:3000/api/services (or your configured PORT). An empty array is normal before seeding.
 
+## Provisional booking and horse APIs
+
+- `POST /api/bookings` creates a signed-in customer's request with status `requested`. `POST /api/staff/bookings/:bookingId/confirm` allows a signed-in `staff` or `system_admin` session to confirm a request once. The status update is recorded in `booking_status_history`. This is a provisional coarse role check; the project team still needs to define the three administrative permission levels (OQ-06).
+- `GET /api/horses?type=stallion|mare` lists only published display fields. `GET /api/horses/:horseId` returns a published profile, visible published relatives, achievements, and up to five pedigree generations. Private or unpublished horses are not returned.
+- `GET /api/account/horses` returns only the signed-in customer's registered horses. `GET /api/staff/horses` returns clinic catalogue records to staff. `POST /api/staff/horses` creates an unpublished clinic record; `PUT /api/staff/horses/:horseId` validates parent types and updates clinic-owned records. Customer-owned records are not editable through these routes.
+- Mare-specific catalogue fields include status, embryo-transfer role, and production notes. Achievement records support Arabic/English titles and organizing bodies. No horse image, owner-private note, or publication-consent data is included in public responses.
+
+The website preview uses clearly labeled fictional local records. Production catalogue content, media, and publication permissions still require clinic approval. The appointment slot check remains limited to open/unused 15-minute slots; service association and configured working hours are not enforced.
+
 ## Local sample data
 
 Run `npm run db:seed` from `backend` to apply pending migrations and add fictional records.

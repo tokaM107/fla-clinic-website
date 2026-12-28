@@ -5,6 +5,9 @@ DECLARE
   customer bigint;
   publisher bigint;
   horse bigint;
+  lineage_target bigint;
+  lineage_descendant bigint;
+  found_cycle boolean;
 BEGIN
   IF (SELECT count(*) FROM horses) <> 5
      OR (SELECT count(*) FROM horses WHERE horse_type = 'stallion') <> 3
@@ -36,6 +39,36 @@ BEGIN
   IF NOT EXISTS (SELECT FROM horses WHERE id = horse AND owner_id = customer
                  AND published_by = publisher AND published) THEN
     RAISE EXCEPTION 'Owner and publisher must remain independent';
+  END IF;
+  INSERT INTO horses(ownership, name_en, horse_type)
+    VALUES ('clinic', 'Pedigree check target', 'mare') RETURNING id INTO lineage_target;
+  INSERT INTO horses(ownership, name_en, horse_type, dam_id)
+    VALUES ('clinic', 'Pedigree check descendant', 'stallion', lineage_target)
+    RETURNING id INTO lineage_descendant;
+  WITH RECURSIVE ancestors(id, depth, path) AS (
+    SELECT id, 1, ARRAY[id]
+    FROM unnest(ARRAY[lineage_descendant]::bigint[]) AS parent_ids(id)
+    UNION ALL
+    SELECT parent_id, ancestors.depth + 1, path || parent_id
+    FROM ancestors
+    JOIN horses h ON h.id = ancestors.id
+    CROSS JOIN LATERAL (VALUES (h.sire_id), (h.dam_id)) p(parent_id)
+    WHERE parent_id IS NOT NULL AND ancestors.depth < 6 AND NOT parent_id = ANY(path)
+  )
+  SELECT EXISTS(SELECT FROM ancestors WHERE id = lineage_target) INTO found_cycle;
+  IF NOT found_cycle THEN
+    RAISE EXCEPTION 'Pedigree updates must reject ancestry cycles';
+  END IF;
+END $$;
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = 'horses'
+        AND column_name IN ('height_cm', 'mare_status', 'embryo_program_role', 'production_record')) <> 4 THEN
+    RAISE EXCEPTION 'Horse profile fields must be available';
+  END IF;
+  IF to_regclass('public.horse_achievements') IS NULL THEN
+    RAISE EXCEPTION 'Horse achievements must be available';
   END IF;
 END $$;
 ROLLBACK;

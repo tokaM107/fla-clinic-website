@@ -62,6 +62,8 @@ Ask the clinic to confirm service-specific booking flows and scheduling rules. T
 
 If replies are pending, retain both prototype paths and continue catalogue and integration work.
 
+**Checkpoint update - 22 December 2026:** The repository now includes bilingual Home/About and horse catalogue/profile screens with fictional sample content, protected clinic horse editing routes, public/customer horse read boundaries, and a provisional booking confirmation route with status history. The disposable local database check now validates a backup restore. The frontend preview has not been built or deployed because its locked dependencies did not finish installing in this environment. Staging deployment and a real backup restore remain pending until the hosting topology and test source are confirmed (OQ-16). The exact staff permission levels remain a project-team decision (OQ-06); unresolved service and mare scheduling rules remain open (OQ-01 to OQ-04).
+
 ## 2. Catalogue and Booking
 
 **Period:** 26-30 December 2026
