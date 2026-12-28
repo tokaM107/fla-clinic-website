@@ -27,7 +27,9 @@
     "db:seed": "npm run migration:up && node --env-file-if-exists=.env database/manage.mjs seed",
     "prestart:dev": "npm run migration:up",
     "db:sync": "npm ci --include=optional && npm run db:setup",
-    "test:db": "node --env-file-if-exists=.env database/test-migrations.mjs"
+    "test:db": "node --env-file-if-exists=.env database/test-migrations.mjs",
+    "db:backup": "bash database/backup.sh",
+    "db:backup:r2": "bash database/backup-r2.sh"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
