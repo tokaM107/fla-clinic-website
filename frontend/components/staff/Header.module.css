@@ -85,3 +85,57 @@
     clip-path: inset(50%);
   }
 }
+
+.breadcrumb,
+.account {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.breadcrumb {
+  font-size: .85rem;
+  color: var(--gold-text);
+}
+
+.breadcrumb .title {
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.account {
+  padding: .2rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  font-size: .9rem;
+}
+
+.account .avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding-inline: .65rem;
+  }
+
+  .breadcrumb a,
+  .breadcrumb span[aria-hidden] {
+    display: none;
+  }
+
+  .breadcrumb .title {
+    font-size: .85rem;
+  }
+
+  .profile {
+    gap: .4rem;
+  }
+}

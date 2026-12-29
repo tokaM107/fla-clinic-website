@@ -3,8 +3,9 @@
   padding: 24px;
   background-color: var(--surface);
   color: var(--foreground);
-  border-radius: 12px;
+  border-radius: .4rem;
   overflow-x: auto;
+  border: 1px solid var(--border);
 }
 
 .container h2 {

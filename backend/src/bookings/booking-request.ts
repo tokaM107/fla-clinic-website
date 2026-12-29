@@ -15,7 +15,7 @@ export interface BookingHorseInput {
 }
 
 export interface BookingRequest {
-  serviceId: string;
+  serviceId?: string;
   packageId?: string;
   horses: BookingHorseInput[];
   schedule: BookingSchedule;
@@ -34,7 +34,10 @@ export function parseBookingRequest(value: unknown): BookingRequest {
     'details',
     'customerNote',
   ]);
-  const serviceId = id(body.serviceId, 'serviceId');
+  if ((body.serviceId === undefined) === (body.packageId === undefined)) {
+    fail('body', 'Select exactly one service or package.');
+  }
+  const serviceId = body.serviceId === undefined ? undefined : id(body.serviceId, 'serviceId');
   const packageId =
     body.packageId === undefined ? undefined : id(body.packageId, 'packageId');
   const horses = parseHorses(body.horses);
@@ -56,13 +59,14 @@ export function parseBookingRequest(value: unknown): BookingRequest {
 export function assertScheduleMatchesMethod(
   request: BookingRequest,
   method: string,
+  locationRequired = false,
 ): void {
   const expected =
     method === 'appointment'
       ? 'appointment'
       : method === 'flexible'
         ? 'flexible'
-        : method === 'breeding' || method === 'request'
+        : method === 'breeding' || method === 'request' || method === 'package_request'
           ? 'request'
           : undefined;
   if (!expected)
@@ -80,8 +84,16 @@ export function assertScheduleMatchesMethod(
   ) {
     fail('horses', 'Select at least one relevant horse for this service.');
   }
+  if (method === 'package_request') {
+    if (request.horses.filter(({ role }) => role === 'mare').length !== 1) {
+      fail('horses', 'Select exactly one mare for this package.');
+    }
+    if (!request.details?.requestText?.trim()) {
+      fail('details.requestText', 'Breeding or insemination details are required.');
+    }
+  }
   if (method === 'request') {
-    if (!request.location)
+    if (locationRequired && !request.location)
       fail('location', 'A location is required for this request.');
     if (!request.details?.requestText?.trim()) {
       fail('details.requestText', 'Service request details are required.');

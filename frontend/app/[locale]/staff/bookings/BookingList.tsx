@@ -1,13 +1,14 @@
+import StaffPageHeading from "@/components/staff/StaffPageHeading";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import StaffSignIn from "@/components/staff/StaffSignIn";
 import tableStyles from "@/components/staff/HorseTable.module.css";
-import styles from "../staff.module.css";
 import { getBookingData, type BookingPayment, type StaffBooking } from "./booking-data";
 
 export default async function BookingList({ payments = false }: { payments?: boolean }) {
   const sidebar = await getTranslations("StaffSidebar");
   const t = await getTranslations("StaffBookings");
+  const actions = await getTranslations("BookingActions");
   const locale = (await getLocale()) === "ar" ? "ar" : "en";
   const format = await getFormatter();
   const result = payments
@@ -24,7 +25,7 @@ export default async function BookingList({ payments = false }: { payments?: boo
 
   return (
     <section>
-      <h1 className={styles.pageTitle}>{title}</h1>
+      <StaffPageHeading title={title} />
       {payments && <p className="mb-5">{t("revenueNotice")}</p>}
       {rows.length === 0 ? (
         <p>{t(payments ? "noPayments" : "noBookings")}</p>
@@ -59,7 +60,9 @@ export default async function BookingList({ payments = false }: { payments?: boo
                 </td>
                 <td role="cell" data-label={statusTitle}>
                   {"status_label" in row
-                    ? row.status_label?.[locale] || row.status
+                    ? row.status === "requested" && row.reviewed_at && row.payment_status === "pending"
+                      ? actions("awaitingPayment")
+                      : row.status_label?.[locale] || row.status
                     : row.payment_label?.[locale] || row.payment_status || "—"}
                 </td>
                 <td role="cell" data-label={t("created")}>

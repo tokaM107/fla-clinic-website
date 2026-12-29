@@ -12,7 +12,7 @@ it('lists only published services, including paused bilingual entries', async ()
   }).compile();
   expect(await module.get(ServicesController).listPublished()).toEqual(rows);
   expect(query).toHaveBeenCalledWith(
-    expect.stringMatching(/WHERE published = true\s+ORDER BY id/i),
+    expect.stringMatching(/WHERE published = true\s+ORDER BY (?:services\.)?id/i),
   );
   await module.close();
 });

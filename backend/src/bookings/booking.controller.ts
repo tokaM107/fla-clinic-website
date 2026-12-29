@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   ForbiddenException,
+  Get,
   Post,
   Req,
   UseGuards,
@@ -15,8 +16,17 @@ import { BookingService } from './booking.service.js';
 export class BookingController {
   constructor(private readonly bookings: BookingService) {}
 
+  @Get('options')
+  options(@Req() request: AuthenticatedRequest) {
+    return this.bookings.options(this.customer(request));
+  }
+
   @Post()
   create(@Body() body: unknown, @Req() request: AuthenticatedRequest) {
+    return this.bookings.create(body, this.customer(request));
+  }
+
+  private customer(request: AuthenticatedRequest) {
     const principal = request.principal!;
     if (!principal.roles.includes('customer')) {
       throw new ForbiddenException({
@@ -24,6 +34,6 @@ export class BookingController {
         message: 'Customer access is required to create a booking.',
       });
     }
-    return this.bookings.create(body, principal);
+    return principal;
   }
 }

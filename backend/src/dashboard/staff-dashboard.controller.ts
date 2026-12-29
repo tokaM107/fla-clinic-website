@@ -34,7 +34,7 @@ export class StaffDashboardController {
              ARRAY(
                SELECT json_build_object(
                  'id', b.id::text,
-                 'service', json_build_object('ar', s.name_ar, 'en', s.name_en),
+                 'service', json_build_object('ar', COALESCE(s.name_ar, p.name_ar), 'en', COALESCE(s.name_en, p.name_en)),
                  'status', json_build_object(
                    'ar', COALESCE(l.label_ar, b.status),
                    'en', COALESCE(l.label_en, b.status)
@@ -50,7 +50,8 @@ export class StaffDashboardController {
                  )
                )
                FROM bookings b
-               JOIN services s ON s.id = b.service_id
+               LEFT JOIN services s ON s.id = b.service_id
+               LEFT JOIN packages p ON p.id = b.package_id
                LEFT JOIN booking_status_labels l ON l.code = b.status
                ORDER BY b.created_at DESC, b.id DESC
                LIMIT 5

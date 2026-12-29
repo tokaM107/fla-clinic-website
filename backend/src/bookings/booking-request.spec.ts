@@ -65,7 +65,7 @@ describe('booking request validation', () => {
     ).toThrow(BadRequestException);
   });
 
-  it('requires horse, location, and request details for request-based service bookings', () => {
+  it('requires location only for services configured to collect it', () => {
     const invalid = parseBookingRequest({
       serviceId: '1',
       schedule: { kind: 'request' },
@@ -81,7 +81,10 @@ describe('booking request validation', () => {
       location: { address: 'Fictional location' },
       details: { requestText: 'Fictional request details' },
     });
-    expect(() => assertScheduleMatchesMethod(valid, 'request')).not.toThrow();
+    expect(() => assertScheduleMatchesMethod(valid, 'request', true)).not.toThrow();
+    const withoutLocation = { ...valid, location: undefined };
+    expect(() => assertScheduleMatchesMethod(withoutLocation, 'request')).not.toThrow();
+    expect(() => assertScheduleMatchesMethod(withoutLocation, 'request', true)).toThrow(BadRequestException);
   });
 
   it('allows the draft request form for breeding while requiring at least one horse', () => {

@@ -16,6 +16,9 @@ function setup(method: string) {
     if (sql.includes('FROM services')) {
       return { rows: [{ id: '3', booking_method: method }], rowCount: 1 };
     }
+    if (sql.includes('FROM packages')) {
+      return { rows: [{ id: '8', booking_method: 'package_request', package_inclusions: { ar: 'متابعة', en: 'Follow-up' } }], rowCount: 1 };
+    }
     if (sql.includes('FROM horses')) {
       return {
         rows: [
@@ -85,7 +88,31 @@ describe('BookingService', () => {
       '2 day',
       null,
       null,
+      null,
     ]);
+  });
+
+  it('saves an independent package request with inclusions and no payable amount', async () => {
+    const { service, clientQuery } = setup('appointment');
+    const result = await service.create({
+      packageId: '8',
+      horses: [{ horseId: '11', role: 'mare' }],
+      schedule: { kind: 'request' },
+      details: { requestText: 'Artificial insemination' },
+    }, principal);
+    expect(result.status).toBe('requested');
+    expect(clientQuery).not.toHaveBeenCalledWith(expect.stringContaining('FROM services'), expect.anything());
+    expect(clientQuery).toHaveBeenCalledWith(expect.stringContaining("NULL, 'requested', NULL"), [
+      '7', null, '8', 'package_request', null, null, null, null,
+      '{"requestText":"Artificial insemination"}', { ar: 'متابعة', en: 'Follow-up' },
+    ]);
+  });
+
+  it('rejects payloads that select a service and a package together', async () => {
+    const { service } = setup('appointment');
+    await expect(service.create({
+      serviceId: '3', packageId: '8', schedule: { kind: 'request' },
+    }, principal)).rejects.toThrow(BadRequestException);
   });
 
   it('requires the schedule shape configured for the selected service', async () => {

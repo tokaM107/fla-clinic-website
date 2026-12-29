@@ -26,7 +26,7 @@ const assertBookingStatusConstraint = async (db) => {
       [user.rows[0].id],
     );
     const service = await db.query(
-      "INSERT INTO services(name_ar, name_en) VALUES ('اختبار', 'Status test') RETURNING id",
+      "INSERT INTO services(slug, name_ar, name_en) VALUES ('status-test', 'اختبار', 'Status test') RETURNING id",
     );
     await assert.rejects(
       db.query(
@@ -51,7 +51,7 @@ try {
     );
     await db.query(initial.split('-- Down Migration')[0]);
     await db.query(await readFile('database/check.sql', 'utf8'));
-    await db.query(await readFile('database/seeds/services.sql', 'utf8'));
+    await db.query("INSERT INTO services (name_ar, name_en) VALUES ('خدمة قديمة', 'Legacy service')");
     // Simulate a pre-migration installation in this disposable database.
     await db.query('CREATE TABLE unexpected(id int)');
     assert.throws(() => run('setup'), /Schema differs/);
@@ -70,14 +70,12 @@ try {
       (await db.query('SELECT * FROM pgmigrations')).rowCount,
       files.length,
     );
-    assert.equal(
-      (
-        await db.query(
-          'SELECT * FROM services WHERE published AND name_en LIKE $$%(demo)$$',
-        )
-      ).rowCount,
-      2,
-    );
+    assert.equal((await db.query(
+      "SELECT count(*)::int AS count FROM services WHERE NOT published AND catalogue_price_note IS NOT NULL",
+    )).rows[0].count, 12);
+    assert.equal((await db.query(
+      "SELECT slug FROM services WHERE name_en = 'Legacy service'",
+    )).rows[0].slug.startsWith('service-'), true);
     if (files.length === 1)
       assert.throws(() => run('down'), /cannot be rolled back/);
     // Reset only this isolated test schema to check the fresh installation path.

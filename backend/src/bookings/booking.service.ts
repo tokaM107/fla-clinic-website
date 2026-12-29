@@ -25,6 +25,9 @@ export type ProvisionalBookingStatus =
 interface ServiceRow {
   id: string;
   booking_method: string;
+  booking_location_required?: boolean;
+  quote_transport_mode?: 'none' | 'optional' | 'required';
+  package_inclusions?: { ar: string | null; en: string | null };
 }
 
 interface HorseRow {
@@ -45,35 +48,60 @@ interface CreatedBooking {
 export class BookingService {
   constructor(private readonly db: DatabaseService) {}
 
+  async options(principal: SessionPrincipal) {
+    const [horses, slots] = await Promise.all([
+      this.db.query(`
+        SELECT id::text, name_ar, name_en, horse_type
+        FROM horses
+        WHERE (ownership = 'clinic' AND published = true)
+           OR (ownership = 'customer' AND owner_id = $1)
+        ORDER BY id
+      `, [principal.userId]),
+      this.db.query(`
+        SELECT s.id::text, s.starts_at
+        FROM appointment_slots s
+        WHERE s.is_open = true AND s.starts_at > now()
+          AND NOT EXISTS (
+            SELECT 1 FROM bookings b
+            WHERE b.slot_id = s.id AND b.status NOT IN ('cancelled', 'rejected')
+          )
+        ORDER BY s.starts_at
+      `),
+    ]);
+    return { horses, slots };
+  }
+
   async create(raw: unknown, principal: SessionPrincipal) {
     const request = parseBookingRequest(raw);
     return this.db
       .transaction(async (client) => {
-        const serviceRows = await client.query<ServiceRow>(
-          `SELECT id::text, booking_method
-         FROM services
-         WHERE id = $1 AND published = true AND bookable = true`,
-          [request.serviceId],
-        );
-        const service = serviceRows.rows[0];
-        if (!service) {
+        const { rows: [item] } = request.packageId
+          ? await client.query<ServiceRow>(
+              `SELECT id::text, 'package_request' AS booking_method, quote_transport_mode,
+                      jsonb_build_object('ar', features_ar, 'en', features_en) AS package_inclusions
+               FROM packages WHERE id = $1 AND published = true`,
+              [request.packageId],
+            )
+          : await client.query<ServiceRow>(
+              `SELECT id::text, booking_method, booking_location_required
+               FROM services WHERE id = $1 AND published = true AND bookable = true`,
+              [request.serviceId],
+            );
+        if (!item) {
           throw new NotFoundException({
-            code: 'SERVICE_NOT_BOOKABLE',
-            message: 'The selected service is unavailable for booking.',
+            code: request.packageId ? 'PACKAGE_NOT_AVAILABLE' : 'SERVICE_NOT_BOOKABLE',
+            message: 'The selected catalogue item is unavailable for booking.',
           });
         }
-        assertScheduleMatchesMethod(request, service.booking_method);
+        assertScheduleMatchesMethod(request, item.booking_method, item.booking_location_required);
 
         if (request.packageId) {
-          const packages = await client.query(
-            'SELECT 1 FROM packages WHERE id = $1 AND service_id = $2',
-            [request.packageId, service.id],
-          );
-          if (!packages.rowCount) {
-            throw new BadRequestException({
-              code: 'PACKAGE_SERVICE_MISMATCH',
-              message: 'The selected package does not belong to this service.',
-            });
+          const transportRequested = Boolean(request.location);
+          if (
+            (item.quote_transport_mode === 'none' && transportRequested) ||
+            ((item.quote_transport_mode === 'required' || transportRequested) && !request.location)
+          ) {
+            throw new BadRequestException('Transport details do not match this package.');
           }
         }
 
@@ -106,22 +134,23 @@ export class BookingService {
           `INSERT INTO bookings(
            customer_id, service_id, package_id, booking_method, slot_id,
            requested_date, requested_duration, location, request_details,
-           booked_total, status, payment_status
+           booked_total, status, payment_status, package_inclusions
          ) VALUES (
            $1, $2, $3, $4, $5, $6, $7::interval, $8, $9,
-           NULL, 'requested', NULL
+           NULL, 'requested', NULL, $10
          )
          RETURNING id::text, status, created_at`,
           [
             principal.userId,
-            service.id,
+            request.serviceId ?? null,
             request.packageId ?? null,
-            service.booking_method,
+            item.booking_method,
             slotId,
             requestedDate,
             requestedDuration,
             location,
             requestDetails,
+            item.package_inclusions ?? null,
           ],
         );
         const booking = bookingRows.rows[0];
@@ -196,7 +225,7 @@ export class BookingService {
     const result = await client.query<{ id: string }>(
       `SELECT s.id::text
        FROM appointment_slots s
-       WHERE s.id = $1 AND s.is_open = true
+       WHERE s.id = $1 AND s.is_open = true AND s.starts_at > clock_timestamp()
          AND NOT EXISTS (
            SELECT 1 FROM bookings b
            WHERE b.slot_id = s.id AND b.status NOT IN ('cancelled', 'rejected')

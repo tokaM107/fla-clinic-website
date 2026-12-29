@@ -2,28 +2,44 @@
 
 :root {
   color-scheme: light;
-  --background: light-dark(#f1f5f2, #101b17);
-  --foreground: light-dark(#172923, #e6f2ec);
-  --surface: light-dark(#ffffff, #192a23);
-  --surface-subtle: light-dark(#edf4ef, #223930);
-  --surface-hover: light-dark(#f3faf6, #284138);
-  --border: light-dark(#d3e0d8, #395248);
-  --input-border: light-dark(#788f84, #708f82);
-  --muted: light-dark(#505f58, #b4cac0);
-  --accent: light-dark(#173d32, #b3e3cc);
-  --focus: light-dark(#27765a, #90dcbc);
-  --primary: light-dark(#173d32, #a8dfc4);
-  --primary-text: light-dark(#ffffff, #10291f);
-  --nav: light-dark(#173d32, #14271f);
-  --nav-text: #f1fbf6;
-  --nav-muted: #bcd7cb;
-  --nav-active: light-dark(#285748, #2a4c3d);
-  --success-bg: light-dark(#d9f2e6, #244637);
-  --success-text: light-dark(#14543e, #b3efd0);
-  --neutral-bg: light-dark(#eef0f1, #30453e);
-  --neutral-text: light-dark(#464d50, #d3e2db);
+  /* FLA Core Components palette */
+  --olive-deep: #343a28;
+  --sage-deep: #5e684c;
+  --antique-gold: #a4884e;
+  --ivory: #fafaf7;
+  --sage-soft: #eff1e9;
+  --parchment: #dfd2b5;
+
+  --background: light-dark(var(--ivory), #1d2318);
+  --foreground: light-dark(#252c1d, #f3f1e7);
+  --surface: light-dark(#fffefa, #2a3224);
+  --surface-subtle: light-dark(var(--sage-soft), #353f2e);
+  --surface-hover: light-dark(#f4f2e9, #3b4633);
+  --border: light-dark(#dce0d3, #515e46);
+  --input-border: light-dark(#798368, #859477);
+  --muted: light-dark(#555e4c, #c9d1bf);
+  --accent: light-dark(var(--olive-deep), #e3ecd8);
+  --gold-text: light-dark(#775716, var(--parchment));
+  --focus: light-dark(#826124, #dbbc7b);
+  --primary: light-dark(var(--olive-deep), #d4dfc4);
+  --primary-text: light-dark(var(--ivory), #252c1d);
+  --nav: light-dark(var(--olive-deep), #202719);
+  --nav-text: var(--ivory);
+  --nav-muted: var(--parchment);
+  --nav-active: light-dark(#4c583d, #3a4531);
+  --success-bg: light-dark(#e1eee2, #244637);
+  --success-text: light-dark(#3e6a46, #b3efd0);
+  --neutral-bg: light-dark(var(--sage-soft), #384331);
+  --neutral-text: light-dark(var(--sage-deep), #d3e2ce);
+  --body-font: var(--font-manrope), Arial, sans-serif;
+  --heading-font: var(--font-cormorant), Georgia, serif;
   --light-toggle-display: none;
   --dark-toggle-display: inline;
+}
+
+:root[lang="ar"] {
+  --body-font: var(--font-tajawal), Arial, sans-serif;
+  --heading-font: var(--font-amiri), "Times New Roman", serif;
 }
 
 :root[data-theme="dark"] {
@@ -42,8 +58,7 @@
   --color-accent: var(--accent);
   --color-primary: var(--primary);
   --color-on-primary: var(--primary-text);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--body-font);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -62,5 +77,10 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--body-font);
+}
+
+
+:where(h1, h2, h3) {
+  font-family: var(--heading-font);
 }

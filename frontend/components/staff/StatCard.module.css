@@ -4,8 +4,9 @@
   background-color: var(--surface);
   color: var(--accent);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: .4rem;
+  padding: 1rem;
+  border-block-start: 2px solid var(--antique-gold);
 }
 
 .card:hover {

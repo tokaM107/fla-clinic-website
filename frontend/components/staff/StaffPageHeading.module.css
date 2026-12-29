@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  margin-block-end: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--antique-gold);
+  border-radius: .4rem;
+}
+
+.header h1 {
+  color: var(--accent);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.actions a {
+  border: 1px solid var(--antique-gold);
+  border-radius: 999px;
+  color: var(--accent);
+  padding: .4rem .85rem;
+}
