@@ -1,3 +1,5 @@
+import StaffPageHeading from "@/components/staff/StaffPageHeading";
+import BookingActions from "./BookingActions";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import StaffSignIn from "@/components/staff/StaffSignIn";
@@ -37,6 +39,8 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
   const booking = result.data;
   const locale = (await getLocale()) === "ar" ? "ar" : "en";
   const format = await getFormatter();
+  const packages = await getTranslations("Packages");
+  const actions = await getTranslations("BookingActions");
   const packageName = locale === "ar" ? booking.package_name_ar : booking.package_name_en;
   const location = readFields(booking.location);
   const details = readFields(booking.request_details);
@@ -52,9 +56,12 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
         </Link>
       ),
     },
-    { label: t("bookingStatus"), value: booking.status_label?.[locale] || booking.status },
-    { label: t("service"), value: locale === "ar" ? booking.service_name_ar : booking.service_name_en },
+    { label: t("bookingStatus"), value: booking.status === "requested" && booking.reviewed_at && booking.payment_status === "pending"
+      ? actions("awaitingPayment")
+      : booking.status_label?.[locale] || booking.status },
+    { label: t("service"), value: booking.service_id !== null && (locale === "ar" ? booking.service_name_ar : booking.service_name_en) },
     { label: t("package"), value: packageName },
+    { label: packages("features"), value: booking.package_inclusions?.[locale] },
     {
       label: t("horses"),
       value: booking.horses?.map((horse) => (
@@ -78,14 +85,15 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
     { label: t("locationNotes"), value: location.notes },
     { label: t("request"), value: details.requestText || details.text },
     { label: t("customerNote"), value: details.customerNote },
-    { label: t("bookedTotal"), value: booking.booked_total },
+    { label: t("bookedTotal"), value: booking.booked_total && [booking.booked_total, booking.booked_currency].filter(Boolean).join(" ") },
+    { label: actions("reviewedAt"), value: booking.reviewed_at && dateTime(booking.reviewed_at) },
     { label: t("paymentStatus"), value: booking.payment_label?.[locale] || booking.payment_status },
   ];
 
   return (
     <section>
       {back}
-      <h1 className={styles.pageTitle}>{t("booking", { id: booking.id })}</h1>
+      <StaffPageHeading title={t("booking", { id: booking.id })} />
       <dl className={styles.bookingDetails}>
         {fields.map(({ label, value }) => {
           if (!value || (Array.isArray(value) && value.length === 0)) return null;
@@ -97,6 +105,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
           );
         })}
       </dl>
+      <BookingActions booking={booking} />
     </section>
   );
 }

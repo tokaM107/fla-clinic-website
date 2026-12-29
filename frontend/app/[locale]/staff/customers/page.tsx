@@ -1,9 +1,9 @@
+import StaffPageHeading from "@/components/staff/StaffPageHeading";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import StaffSignIn from "@/components/staff/StaffSignIn";
 import tableStyles from "@/components/staff/HorseTable.module.css";
 import { getStaffAccess } from "../staff-access";
-import styles from "../staff.module.css";
 
 import { Link } from "@/i18n/navigation";
 
@@ -22,9 +22,7 @@ export default async function CustomersPage() {
 
   return (
     <section>
-      <h1 id="customers-title" className={styles.pageTitle}>
-        {sidebar("customers")}
-      </h1>
+      <StaffPageHeading id="customers-title" title={sidebar("customers")} />
       <Suspense fallback={<p role="status">{t("loading")}</p>}>
         <CustomerList cookie={access.cookie} />
       </Suspense>

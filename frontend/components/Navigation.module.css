@@ -1,0 +1,48 @@
+.header {
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0.65rem clamp(1rem, 4vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.links,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+}
+
+.links {
+  flex-wrap: wrap;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 700px) {
+  .links {
+    order: 1;
+    width: 100%;
+    padding-block: 0.35rem;
+  }
+}

@@ -1,42 +1,10 @@
 "use client";
 import styles from "./Sidebar.module.css";
 import { Link, usePathname } from "@/i18n/navigation";
+import SwitchAccount from "./SwitchAccount";
 import { useTranslations } from "next-intl";
 
-const menuGroups = [
-  {
-    label: "operations",
-    items: [
-      { label: "bookings", href: "/staff/bookings" },
-      { label: "appointments", href: "/staff/appointments" },
-      { label: "customers", href: "/staff/customers" },
-      { label: "tracking", href: "/staff/tracking" },
-      { label: "payments", href: "/staff/payments" },
-    ],
-  },
-  {
-    label: "catalogue",
-    items: [
-      { label: "horses", href: "/staff/horses" },
-      { label: "services", href: "/staff/services" },
-    ],
-  },
-  {
-    label: "content",
-    items: [
-      { label: "media", href: "/staff/media" },
-      { label: "news", href: "/staff/news" },
-    ],
-  },
-  {
-    label: "communications",
-    items: [{ label: "notifications", href: "/staff/notifications" }],
-  },
-  {
-    label: "administration",
-    items: [{ label: "users", href: "/staff/users" }],
-  },
-];
+import { staffMenuGroups } from "./staff-navigation";
 
 type SidebarProps = {
   onNavigate?: () => void;
@@ -66,7 +34,10 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.brand}>
-        <h2 className={styles.title}>FLA Clinic</h2>
+        <Link href="/staff" onClick={onNavigate} className={styles.brandLink}>
+          <span className={styles.brandMark} aria-hidden="true">FLA</span>
+          <span><strong className={styles.title}>{t("portal")}</strong><small>{t("portalDescription")}</small></span>
+        </Link>
         {onClose && (
           <button type="button" className={styles.closeButton} aria-label={t("closeMenu")} onClick={onClose}>
             <span aria-hidden="true">×</span>
@@ -76,13 +47,17 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
 
       <nav className={styles.menu} aria-label={t("navigation")}>
         {renderLink({ label: "dashboard", href: "/staff" })}
-        {menuGroups.map((group) => (
+        {staffMenuGroups.map((group) => (
           <div key={group.label} className={styles.group}>
             <h3 className={styles.groupTitle}>{t(group.label)}</h3>
             {group.items.map(renderLink)}
           </div>
         ))}
       </nav>
+      <footer className={styles.footer}>
+        <Link href="/" onClick={onNavigate}>{t("publicSite")}</Link>
+        <SwitchAccount variant="signOut" />
+      </footer>
     </aside>
   );
 }

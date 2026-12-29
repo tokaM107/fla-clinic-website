@@ -13,10 +13,17 @@ export type BookingPayment = {
 };
 
 export type StaffBooking = BookingPayment & {
+  booking_method: string;
+  reviewed_at: string | null;
+  booked_currency: string | null;
+  payment_reference: string | null;
+  invoice_reference: string | null;
   service_name_ar: string;
   service_name_en: string;
   status: string;
   status_label: Localized;
+  service_id?: string | null;
+  package_inclusions?: { ar: string | null; en: string | null } | null;
   package_name_ar: string | null;
   package_name_en: string | null;
   starts_at: string | null;

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 // Keep native submission disabled until React has attached the submit handler.
 const subscribe = () => () => {};
 
-export default function StaffSignIn() {
+export default function StaffSignIn({ customer = false }: { customer?: boolean }) {
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const t = useTranslations("StaffAccess");
   const [error, setError] = useState("");
@@ -43,7 +43,7 @@ export default function StaffSignIn() {
 
   return (
     <form method="post" onSubmit={handleSubmit} className="grid max-w-sm gap-4">
-      <p>{t("signIn")}</p>
+      <p>{customer ? t("customerSignIn") : t("signIn")}</p>
       <label className="grid gap-1">
         {t("email")}
         <input

@@ -8,7 +8,7 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 24px;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .workspace {
@@ -20,8 +20,10 @@
 }
 
 .pageTitle {
-  font-size: 28px;
-  font-weight: bold;
+  color: var(--accent);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
   margin-bottom: 24px;
 }
 
@@ -35,7 +37,7 @@
 }
 
 .desktopSidebar {
-  flex: 0 0 240px;
+  flex: 0 0 clamp(13rem, 19vw, 16rem);
   min-height: 0;
   overflow: hidden;
 }
@@ -46,7 +48,7 @@
   background: var(--surface);
   color: var(--accent);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: .4rem;
   overflow-wrap: anywhere;
 }
 

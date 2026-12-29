@@ -1,10 +1,10 @@
+import StaffPageHeading from "@/components/staff/StaffPageHeading";
 import { Suspense } from "react";
 import { getStaffAccess } from "../staff-access";
 import { getTranslations } from "next-intl/server";
 import HorseTable from "@/components/staff/HorseTable";
 import StaffSignIn from "@/components/staff/StaffSignIn";
 import type { Horse } from "@/components/staff/Horse";
-import styles from "../staff.module.css";
 
 export default async function HorsesPage() {
   const sidebar = await getTranslations("StaffSidebar");
@@ -14,7 +14,7 @@ export default async function HorsesPage() {
 
   return (
     <section>
-      <h1 className={styles.pageTitle}>{sidebar("horses")}</h1>
+      <StaffPageHeading title={sidebar("horses")} />
       <Suspense fallback={<p role="status">{t("loading")}</p>}>
         <HorseList cookie={access.cookie} />
       </Suspense>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-export default function SwitchAccount() {
+export default function SwitchAccount({ variant = "switchAccount" }: { variant?: "switchAccount" | "signOut" } ) {
   const t = useTranslations("StaffAccess");
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -30,9 +30,9 @@ export default function SwitchAccount() {
         type="button"
         disabled={pending}
         onClick={signOut}
-        className="mt-4 rounded bg-primary p-3 text-on-primary"
+        className={variant === "signOut" ? "w-fit text-start font-semibold text-[var(--error-text)]" : "mt-4 rounded bg-primary p-3 text-on-primary"}
       >
-        {t(pending ? "signingOut" : "switchAccount")}
+        {t(pending ? "signingOut" : variant)}
       </button>
       {failed && <p role="alert">{t("signOutError")}</p>}
     </>

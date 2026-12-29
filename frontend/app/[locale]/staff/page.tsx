@@ -1,3 +1,4 @@
+import StaffPageHeading from "@/components/staff/StaffPageHeading";
 import { getFormatter, getTranslations } from "next-intl/server";
 import RecentBookings, { type RecentBooking } from "@/components/staff/RecentBookings";
 import StaffSignIn from "@/components/staff/StaffSignIn";
@@ -40,7 +41,7 @@ export default async function StaffDashboard() {
 
   return (
     <section>
-      <h1 className={styles.pageTitle}>{t("title")}</h1>
+      <StaffPageHeading title={t("title")} />
       {dashboard ? (
         <>
           <div className={styles.statsGrid}>
