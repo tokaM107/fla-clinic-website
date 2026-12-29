@@ -50,8 +50,7 @@ erDiagram
     USERS o|--o{ HORSES : owns
     USERS o|--o{ HORSES : publishes
     USERS ||--o{ BOOKINGS : requests
-    SERVICES ||--o{ PACKAGES : offers
-    SERVICES ||--o{ BOOKINGS : receives
+    SERVICES o|--o{ BOOKINGS : selected_for
     PACKAGES o|--o{ BOOKINGS : selected_for
     APPOINTMENT_SLOTS o|--o{ BOOKINGS : reserved_in
     BOOKINGS ||--o{ BOOKING_HORSES : includes
@@ -78,8 +77,8 @@ The test uses a disposable database for the [initial schema](../../backend/datab
 ## 4. Walk through a booking
 
 1. NestJS takes the customer ID from the session. Check ownership or permitted catalogue access for each horse. Keep customer edits behind administrator review and verify reviewer permissions for publication.
-2. In one transaction, read the published, bookable service and applicable package. Derive the method, required horse roles, location and price from trusted records. Save the agreed total separately from live prices. Leave it null while awaiting a quote.
-3. For appointments, lock the slot row and verify it is open, in clinic hours and valid for the service. The draft models one reservable place per slot ID. Cancellation or rejection releases it. Flexible requests use a date and duration without a slot.
+2. In one transaction, read either the published, bookable service or the independently published package. Derive the method, required horse roles, location and price from trusted records. Save the staff-approved amount and currency separately from live prices. Leave them unset while awaiting clinic review.
+3. For appointments, lock the slot row and verify it is open, unused, and in the future. Clinic hours and service-specific slot rules still require confirmation. The draft models one reservable place per slot ID. Cancellation or rejection releases it. Flexible requests use a date and duration without a slot.
 4. Insert the booking and its horse links together. Roll back on failure. Return a clear availability error if another request claimed the same slot.
 5. Track booking status, payment status and customer-visible text updates independently. Keep card details with the gateway and private clinical notes outside the timeline.
 

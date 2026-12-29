@@ -95,7 +95,7 @@ await target.connect();
 try {
   if (action === 'seed') {
     const seeds = await Promise.all(
-      ['services', 'horses'].map((name) =>
+      ['services', 'horses', 'packages'].map((name) =>
         readFile(`database/seeds/${name}.sql`, 'utf8'),
       ),
     );

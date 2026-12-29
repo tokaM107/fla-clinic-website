@@ -1,4 +1,4 @@
-import { ServicesController } from './services/services.controller.js';
+import { ServicesController, StaffServicesController } from './services/services.controller.js';
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
@@ -9,6 +9,9 @@ import { BookingsModule } from './bookings/bookings.module.js';
 import { HorsesModule } from './horses/horses.module.js';
 import { StaffCustomersController } from './customers/staff-customers.controller.js';
 import { StaffDashboardController } from './dashboard/staff-dashboard.controller.js';
+import { StaffPackagesController } from './packages/staff-packages.controller.js';
+import { PackageQuotesController } from './packages/package-quotes.controller.js';
+import { PackagesController } from './packages/packages.controller.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,6 +33,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   controllers: [
     AppController,
     ServicesController,
+    StaffServicesController,
+    PackagesController,
+    PackageQuotesController,
+    StaffPackagesController,
     StaffCustomersController,
     StaffDashboardController,
   ],
