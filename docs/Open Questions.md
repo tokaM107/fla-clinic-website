@@ -1,7 +1,7 @@
 # Clinic FLA Platform - Open Questions
 
-**Compiled:** 18 December 2026  
-**Status:** Open items compiled from the 15 December clinic meeting and current project documents. This is a decision register, not a replacement for the SRS.
+**Compiled:** 18 December 2026; updated 25 December 2026
+**Status:** Open items compiled from the 15 December clinic meeting and clinic catalogue updates received through 25 December 2026. This is a decision register, not a replacement for the SRS.
 
 Use this register for decisions that still need an answer. Record the decision and date when resolved, then update the relevant requirement, design, checklist, or delivery plan. Items owned by the project team are implementation decisions, not clinic questions.
 
@@ -11,7 +11,7 @@ Use this register for decisions that still need an answer. Record the decision a
 | --- | --- | --- | --- |
 | OQ-01 | What rule should determine booking conflicts involving mares, and which cases should block a booking? | Overlapping bookings for the same stallion are allowed. The mare-conflict process has not been clarified; do not enforce an assumed rule. | Clinic operations |
 | OQ-02 | What working hours apply to consultations and any other approved appointment-based services? Should unavailable 15-minute slots be hidden or shown as unavailable? | The meeting confirmed clinic-defined working hours and 15-minute slots for consultations. Applying the same rule to the other proposed appointment-based services awaits approval. Unavailable slots must not be bookable. | Clinic operations |
-| OQ-03 | Does the clinic approve the proposed booking-method group and flow for each standalone service? What additional steps or fields are needed? | The SRS lists each service separately and proposes a booking-method group for it. These groups describe workflows only; they do not change catalogue categories or combine services. | Clinic operations |
+| OQ-03 | Does the clinic approve the updated internal workflow mappings and request/payment flows recorded on 25 December 2026, and what additional fields or steps are required? | The update separates two packages from three direct appointment services, six clinic-reviewed service requests, and three flexible-duration requests. These mappings are internal and are not public service categories. Direct appointments are paid after slot selection; other request types require clinic review and a clinic-issued final payment request before payment. | Clinic operations |
 | OQ-04 | For each service, which horse or horses must be provided, attend the clinic, or be transported, and what location or field-service details are required? | Customers provide horse information when a service needs it. Exact requirements vary by service and remain to be confirmed. | Clinic operations |
 | OQ-05 | Who updates each service-tracking stage, which exact statuses/stages apply to each service, and which updates or results may customers see? | Staff may select a predefined status or enter text. Updates are text-only, with no images. WhatsApp is the primary customer channel. | Clinic operations |
 | OQ-06 | What permissions belong to each of the three administrative levels, and who will be assigned as the initial website administrator? | The project team defines the three levels. One person currently administers the website. | Project team |
@@ -37,8 +37,15 @@ Use this register for decisions that still need an answer. Record the decision a
 
 | ID | Open question | Known context | Decision owner |
 | --- | --- | --- | --- |
-| OQ-14 | What are the final service names and catalogue categories, which services are bookable, and is embryo transfer standalone? Is teasing offered, and if so, is it independent of boarding? | The SRS lists the proposed services individually. The clinic supplies service and horse information; pedigrees may cover up to five generations, with Mr. Ahmed Ismail assisting. | Clinic team |
-| OQ-15 | Which of the proposed designs does the clinic select, and what revisions are required before implementation? | The clinic is to review the two proposed designs and provide its selection and requested changes. | Clinic management |
+| OQ-14 | What are the final service names and catalogue categories, which services are bookable, and what precisely does “التشبية” mean operationally? | The 25 December update lists “التشبية” as one clinic-reviewed service with Fresh/Frozen options depending on stallion availability. It lists Embryo Transfer as a clinic-reviewed request and excludes veterinary examination, vaccinations, and field visits from the current bookable catalogue. | Clinic team |
+| OQ-18 | What is the confirmed uterine lavage price and does it vary by case or lavage size? | The update lists SAR 200–250 and also records SAR 350 as a reported price; antibiotics are separate. Do not publish one final price until confirmed. | Clinic and finance |
+| OQ-19 | What period is covered by the SAR 1,800 Boarding and Monitoring price and the SAR 2,200 Mare and Foal Boarding price? | Both prices are listed, but the covered period is not confirmed. | Clinic and finance |
+| OQ-20 | Which semen types are included in the standard Two-Attempt Breeding Package, and what is the expiry period for the two attempts in each package? | Package details describe natural/artificial breeding and mention fresh/chilled options; the clinic must confirm the exact options and validity period. | Clinic operations |
+| OQ-21 | Is the horse transport local-price area Al Rahmaniyah or Janadriyah, and how should distance outside that area be measured? | The 25 December update says Al Rahmaniyah; an earlier service description says Janadriyah. The listed outside rate is SAR 3/km. | Clinic operations and finance |
+| OQ-22 | What exactly is included and excluded in the SAR 8,000 Embryo Transfer price? | Confirm donor mare breeding fees, recipient mare/“الشبوات”, and medication. Wording about “الشبوات” in the latest text is ambiguous. | Clinic and finance |
+| OQ-23 | Is ultrasound monitoring every 6–12 hours required for all Frozen Semen Two-Attempt Package cases? | The interval is included in the supplied description as an explanation of the package price; confirm it as clinic policy before presenting it as a universal requirement. | Clinic operations |
+| OQ-24 | Are the three direct appointment services subject to the existing 15-minute consultation slot rule and configured clinic working hours? | The latest update confirms appointment selection and direct payment, but does not specify slot length or hours. | Clinic operations |
+| OQ-15 | Which revised UI/UX design does the clinic select, and what further revisions are required before implementation? | Stitch UI/UX screens have not yet been updated to reflect the 25 December 2026 package/service split, updated descriptions, and booking/payment flows. Update affected screens, then have the clinic review the revised designs and provide approval/changes. | Project team and clinic management |
 
 ## Hosting and Capacity
 
@@ -56,7 +63,7 @@ Use this register for decisions that still need an answer. Record the decision a
 - After publication, customers must submit a separate update request for every proposed public horse-detail change; administrators must approve it before the public record changes.
 - Pedigrees may show a maximum of five generations.
 - A stallion may be booked for multiple mares at overlapping times; this is not a conflict.
-- Consultations use clinic-defined working hours and 15-minute slots. Applying this to other proposed appointment-based services remains subject to clinic approval. Boarding and teasing use flexible dates and durations; the clinic can receive horses at any time.
+- Consultations use clinic-defined working hours and 15-minute slots. Whether this interval and schedule apply to the three direct appointment services in the 25 December update is open (OQ-24). The three flexible-duration services use requested dates/durations and clinic review before payment. “التشبية” is a clinic-reviewed request, not a flexible-duration item, pending OQ-14 clarification.
 - No general daily booking or service-capacity limit is required; any service-specific restrictions must be approved.
 - Full and installment payments are required. Installments use an external provider; provider selection and integration details remain open.
 - Installments are handled through an external provider; the provider determines eligibility and handles collection. The project team integrates the provider but does not manage or collect installments.
@@ -73,8 +80,8 @@ Use this register for decisions that still need an answer. Record the decision a
 
 ## Proposals Awaiting Clinic Approval
 
-- The service-to-booking-method mapping in the SRS is proposed. It does not change the service catalogue categories or merge services.
-- The final service list, categories, bookable services, and teasing/embryo-transfer arrangements remain to be confirmed.
+- Service descriptions and the service-to-booking/payment mapping from 25 December are recorded in the standalone [Clinic Service Catalogue Update — 25 December 2026](SRS/Clinic%20Service%20Catalogue%20Update%20-%202026-12-25.md); confirm outstanding pricing, operational details, and publication wording before treating them as final.
+- The final meaning and operating procedure for “التشبية,” lavage price, boarding price periods, transport boundary, embryo-transfer exclusions, semen-package options/validity, and appointment slot rules remain open.
 
 ## Related Documents
 

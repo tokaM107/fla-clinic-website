@@ -69,7 +69,7 @@ List response items are service cards:
 }
 ```
 
-`GET /api/services/:slug` adds the full bilingual description, media, booking steps, relevant horse roles, published packages, prices, and policies supplied by the clinic. The response must not invent service-to-booking mappings; the SRS marks the current mappings as proposed pending clinic confirmation.
+`GET /api/services/:slug` adds the full bilingual description, media, booking steps, relevant horse roles, prices, and policies supplied by the clinic. Breeding packages are returned by the separate package catalogue and must not be modeled as services or nested under a service. The current bilingual catalogue and booking groups are recorded in the SRS and the Clinic Service Catalogue Update dated 25 December 2026; unresolved values remain unpublished pending confirmation.
 
 ## Packages and pricing
 
@@ -83,23 +83,18 @@ Supported query parameters: `service`, `category`, `page`, `pageSize`.
   "slug": "standard-ai",
   "name": { "ar": "الباقة الأساسية", "en": "Standard Package" },
   "description": { "ar": "...", "en": "..." },
-  "primaryService": {
-    "id": "service_001",
-    "slug": "artificial-insemination",
-    "name": { "ar": "التلقيح الاصطناعي", "en": "Artificial Insemination" }
-  },
-  "includedServices": [],
-  "inclusions": [{ "ar": "فحص أولي", "en": "Initial examination" }],
+  "inclusions": [{ "ar": "محاولتان لفرس واحدة؛ متابعة بالسونار وإبر التبويض والتلقيح وفحص تأكيد الحمل", "en": "Two attempts for one mare; ultrasound monitoring, ovulation injections, breeding/insemination, and pregnancy confirmation" }],
   "features": [],
   "price": { "amount": "2500.00", "currency": "SAR" },
   "offer": null,
   "conditions": { "ar": "...", "en": "..." },
-  "bookable": true,
-  "requiresClinicConfirmation": false
+  "requestable": true,
+  "requiresClinicReviewBeforePayment": true,
+  "bookingMethod": "package_request"
 }
 ```
 
-A package may include one or more standalone services but must have one `primaryService`. `bookable` must be false when the primary service is not approved as bookable. Public catalogue changes must not alter prices already copied into bookings.
+The two current breeding packages are separate catalogue items and require a clinic-reviewed request before payment. Do not require a `primaryService` relationship for these packages and do not model breeding method or semen type as standalone services. Public catalogue changes must not alter prices already copied into bookings. Direct appointment services may accept payment after slot selection; clinic-reviewed and flexible-duration requests must not accept payment until the clinic has reviewed the request and issued a final payment request.
 
 ## Stallions and mares
 

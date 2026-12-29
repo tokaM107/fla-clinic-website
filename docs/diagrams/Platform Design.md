@@ -135,17 +135,16 @@ flowchart TD
     START[Start booking]
     LOGIN[Sign in or register]
     SERVICE[Choose service]
-    MODE{Selected service}
-    APPOINTMENT[Choose an available<br/>15-minute appointment slot]
-    BREEDING[Provide relevant mare,<br/>stallion, or both]
-    BOARDING[Request flexible start date<br/>and duration for boarding/teasing]
-    REQUEST[Submit horse, location,<br/>and service details]
-    CLINIC_REVIEW[Clinic confirms arrangements,<br/>schedule, and applicable costs]
-    HORSE[Choose horse<br/>if required]
-    PACKAGE[Choose package]
-    LOCATION[Set horse location<br/>transport or delivery only]
-    REVIEW[Review details and cost]
-    PAYMENT[Choose full or installment<br/>payment and pay]
+    MODE{Selected catalogue item}
+    PACKAGE_REQUEST[Submit package request<br/>with mare and breeding details]
+    APPOINTMENT[Choose available appointment<br/>for one of three direct services]
+    FLEXIBLE[Request duration for storage<br/>or boarding service]
+    REQUEST[Submit reviewed-service details<br/>and relevant horse/location]
+    CONTACT[Contact clinic<br/>no price or direct booking]
+    CONTACT_END[Contact request submitted]
+    CLINIC_REVIEW[Clinic reviews availability/details<br/>and sets final price/schedule]
+    REVIEW[Review details]
+    PAYMENT[Pay after clinic payment request<br/>or direct appointment selection]
     CHECK{Payment successful?}
     CONFIRM[Create confirmed booking]
     TRACK[Start service tracking]
@@ -154,19 +153,18 @@ flowchart TD
     START --> LOGIN
     LOGIN --> SERVICE
     SERVICE --> MODE
-    MODE -->|Appointment-based| APPOINTMENT
-    MODE -->|Breeding and reproduction| BREEDING
-    MODE -->|Flexible-duration| BOARDING
-    MODE -->|Request-based| REQUEST
-    APPOINTMENT --> HORSE
-    BREEDING --> HORSE
-    BOARDING --> HORSE
-    HORSE --> PACKAGE
-    PACKAGE --> LOCATION
-    LOCATION --> REVIEW
+    MODE -->|Package| PACKAGE_REQUEST
+    MODE -->|Direct appointment| APPOINTMENT
+    MODE -->|Flexible duration| FLEXIBLE
+    MODE -->|Clinic-reviewed request| REQUEST
+    MODE -->|Show Preparation| CONTACT
+    PACKAGE_REQUEST --> CLINIC_REVIEW
+    FLEXIBLE --> CLINIC_REVIEW
     REQUEST --> CLINIC_REVIEW
+    CONTACT --> CONTACT_END
     CLINIC_REVIEW --> REVIEW
     REVIEW --> PAYMENT
+    APPOINTMENT --> PAYMENT
     PAYMENT --> CHECK
     CHECK -->|Yes| CONFIRM
     CONFIRM --> TRACK
@@ -174,9 +172,9 @@ flowchart TD
     ERROR --> PAYMENT
 ```
 
-The four booking-method groups shown are proposed workflow groupings only. They do not change the website's service categories or merge individually listed services. Their service mappings and flows require clinic review and approval before backend implementation. Customers must create an account and sign in. Appointment-based services use clinic-configured working hours and 15-minute slots; unavailable slots cannot be booked. Boarding and teasing use flexible requested dates and durations rather than fixed appointment slots. For request-based services, the clinic reviews the request and confirms arrangements, scheduling, and applicable costs. There is no general daily service-capacity limit; only clinic-approved service-specific restrictions apply. Full and installment payments are supported, with installment eligibility determined by the selected external provider.
+This flow reflects the clinic catalogue update dated 25 December 2026: packages are separate catalogue items, with two package requests, three direct appointment services, six clinic-reviewed service requests, and three flexible-duration requests. Customers must sign in. Direct appointment services are paid after selecting an available appointment and confirm only after successful payment. Package, clinic-reviewed, and flexible-duration requests go through clinic review and receive a clinic-issued final payment request before payment. Show Preparation is contact-only. The 15-minute slot interval and working hours for the three direct appointment services require clinic confirmation. The service names, descriptions, and unresolved details are recorded in the SRS and the standalone Clinic Service Catalogue Update.
 
-For breeding and reproduction services, collect information about the mare, stallion, or both as applicable; clinic confirmation may be required. Overlapping bookings for the same stallion are allowed. The clinic has not yet clarified how conflicts involving mares should be handled; do not infer a mare-conflict rule. Whether teasing is booked independently or as part of boarding must also be confirmed.
+For package and clinic-reviewed breeding requests, collect the mare, stallion, and requested breeding details as applicable. The Breeding Service (التشبية) is one clinic-reviewed service with fresh or frozen semen choice subject to stallion availability; its exact meaning needs clinic clarification. Overlapping bookings for the same stallion are allowed. The clinic has not clarified how conflicts involving mares should be handled; do not infer a mare-conflict rule.
 
 ## 4. Service Tracking
 
@@ -251,14 +249,22 @@ erDiagram
     SERVICE {
         string name_ar
         string name_en
-        string description
+        string description_ar
+        string description_en
         string status
+        string booking_method
     }
 
     PACKAGE {
-        string name
+        string name_ar
+        string name_en
+        string description_ar
+        string description_en
         number price
-        string inclusions
+        string currency
+        string inclusions_ar
+        string inclusions_en
+        boolean requires_clinic_review_before_payment
     }
 
     BOOKING {
@@ -313,9 +319,9 @@ erDiagram
 - Publicly approved customer-owned horse records require a separate approved update request for any subsequent public-detail changes.
 - Pedigree information is limited to five generations.
 - A customer may create multiple bookings.
-- A booking links to one service, one applicable horse, and one package.
+- A booking request links to the selected catalogue item (service or package) and the applicable horse or horses.
 - A booking may have multiple payments and tracking steps.
-- A service may contain multiple packages.
+- Packages are independent catalogue items; breeding method and semen type are package/service options, not standalone services.
 - A horse may have multiple achievements.
 - The sire and dam links use horse records to form the pedigree tree.
 
