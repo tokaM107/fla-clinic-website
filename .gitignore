@@ -12,3 +12,5 @@ venv/
 dist/
 build/
 .next/
+
+stitch_fla_clinic_project/
