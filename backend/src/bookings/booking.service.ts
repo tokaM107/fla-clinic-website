@@ -25,6 +25,7 @@ export type ProvisionalBookingStatus =
 interface ServiceRow {
   id: string;
   booking_method: string;
+  base_price: string | null;
 }
 
 interface HorseRow {
@@ -50,7 +51,7 @@ export class BookingService {
     return this.db
       .transaction(async (client) => {
         const serviceRows = await client.query<ServiceRow>(
-          `SELECT id::text, booking_method
+          `SELECT id::text, booking_method, base_price::text
          FROM services
          WHERE id = $1 AND published = true AND bookable = true`,
           [request.serviceId],
@@ -63,10 +64,11 @@ export class BookingService {
           });
         }
         assertScheduleMatchesMethod(request, service.booking_method);
+        let bookedPrice = service.base_price ?? null;
 
         if (request.packageId) {
-          const packages = await client.query(
-            'SELECT 1 FROM packages WHERE id = $1 AND service_id = $2',
+          const packages = await client.query<{ price: string | null }>(
+            'SELECT price::text FROM packages WHERE id = $1 AND service_id = $2',
             [request.packageId, service.id],
           );
           if (!packages.rowCount) {
@@ -75,6 +77,7 @@ export class BookingService {
               message: 'The selected package does not belong to this service.',
             });
           }
+          bookedPrice = packages.rows[0].price;
         }
 
         await this.validateHorses(client, request.horses, principal.userId);
@@ -106,10 +109,13 @@ export class BookingService {
           `INSERT INTO bookings(
            customer_id, service_id, package_id, booking_method, slot_id,
            requested_date, requested_duration, location, request_details,
-           booked_total, status, payment_status
+           booked_total, booked_amount_halalas, currency_code, status, payment_status
          ) VALUES (
            $1, $2, $3, $4, $5, $6, $7::interval, $8, $9,
-           NULL, 'requested', NULL
+           $10::numeric,
+           CASE WHEN $10::numeric IS NULL THEN NULL
+             ELSE round($10::numeric * 100)::bigint END,
+           'SAR', 'requested', NULL
          )
          RETURNING id::text, status, created_at`,
           [
@@ -122,6 +128,7 @@ export class BookingService {
             requestedDuration,
             location,
             requestDetails,
+            bookedPrice,
           ],
         );
         const booking = bookingRows.rows[0];
@@ -199,8 +206,10 @@ export class BookingService {
        WHERE s.id = $1 AND s.is_open = true
          AND s.starts_at > now()
          AND NOT EXISTS (
-           SELECT 1 FROM bookings b
-           WHERE b.slot_id = s.id AND b.status NOT IN ('cancelled', 'rejected')
+           SELECT 1 FROM appointment_slot_reservations r
+           WHERE r.slot_id = s.id
+             AND (r.status = 'confirmed'
+               OR (r.status = 'held' AND r.expires_at > now()))
          )
        FOR UPDATE OF s`,
       [slotId],
@@ -218,7 +227,9 @@ export class BookingService {
       typeof error === 'object' &&
       error !== null &&
       'code' in error &&
-      error.code === '23505'
+      error.code === '23505' &&
+      'constraint' in error &&
+      error.constraint === 'one_active_reservation'
     );
   }
 }

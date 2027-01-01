@@ -5,6 +5,8 @@ import { horseName } from "@/components/staff/useHorseLabels";
 import tableStyles from "@/components/staff/HorseTable.module.css";
 import styles from "../../staff.module.css";
 import { getBookingData, type StaffBooking } from "../booking-data";
+import ApproveBookingButton from "../ApproveBookingButton";
+import RetryInvoiceButton from "../RetryInvoiceButton";
 
 function readFields(value: string | null) {
   if (!value) return {};
@@ -78,14 +80,38 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
     { label: t("locationNotes"), value: location.notes },
     { label: t("request"), value: details.requestText || details.text },
     { label: t("customerNote"), value: details.customerNote },
-    { label: t("bookedTotal"), value: booking.booked_total },
+    {
+      label: t("bookedTotal"),
+      value: booking.booked_amount_halalas
+        ? format.number(Number(booking.booked_amount_halalas) / 100, {
+            style: "currency",
+            currency: "SAR",
+          })
+        : booking.booked_total,
+    },
     { label: t("paymentStatus"), value: booking.payment_label?.[locale] || booking.payment_status },
+    {
+      label: t("invoiceStatus"),
+      value: booking.invoice_status
+        ? t(`invoiceStatuses.${booking.invoice_status}` as never)
+        : booking.payment_status === "paid" ? t("invoiceStatuses.missing") : null,
+    },
+    {
+      label: t("paymentReview"),
+      value: booking.requires_staff_payment_review ? t("paymentReviewRequired") : null,
+    },
   ];
 
   return (
     <section>
       {back}
       <h1 className={styles.pageTitle}>{t("booking", { id: booking.id })}</h1>
+      {booking.status === "requested" && !booking.requires_staff_payment_review && (
+        <ApproveBookingButton bookingId={booking.id} />
+      )}
+      {booking.payment_status === "paid" && booking.invoice_status !== "issued" && (
+        <RetryInvoiceButton bookingId={booking.id} />
+      )}
       <dl className={styles.bookingDetails}>
         {fields.map(({ label, value }) => {
           if (!value || (Array.isArray(value) && value.length === 0)) return null;

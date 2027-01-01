@@ -8,7 +8,11 @@ export type BookingPayment = {
   customer_name: string;
   payment_status: string | null;
   payment_label: Localized | null;
+  invoice_status: string | null;
   booked_total: string | null;
+  booked_amount_halalas: string | null;
+  currency_code: string;
+  requires_staff_payment_review: boolean;
   created_at: string;
 };
 

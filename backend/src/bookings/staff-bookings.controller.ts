@@ -18,7 +18,11 @@ interface BookingPayment {
   customer_name: string;
   payment_status: string | null;
   payment_label: { ar: string; en: string } | null;
+  invoice_status: string | null;
   booked_total: string | null;
+  booked_amount_halalas: string | null;
+  currency_code: string;
+  requires_staff_payment_review: boolean;
   created_at: Date;
 }
 
@@ -42,13 +46,16 @@ interface StaffBookingRead extends BookingPayment {
 
 const paymentFields = `
   b.id::text, b.customer_id::text, u.display_name AS customer_name,
-  b.payment_status, b.booked_total::text, b.created_at,
+  b.payment_status, b.booked_total::text, b.booked_amount_halalas::text,
+  b.currency_code, b.requires_staff_payment_review, b.created_at,
   CASE WHEN b.payment_status IS NOT NULL THEN
     json_build_object(
       'ar', COALESCE(pay.label_ar, b.payment_status),
       'en', COALESCE(pay.label_en, b.payment_status)
     )
-  END AS payment_label`;
+  END AS payment_label,
+  (SELECT ir.status FROM invoice_records ir WHERE ir.booking_id = b.id
+   ORDER BY ir.created_at DESC, ir.id DESC LIMIT 1) AS invoice_status`;
 
 const bookingQuery = `
   SELECT ${paymentFields},

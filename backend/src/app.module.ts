@@ -9,6 +9,7 @@ import { BookingsModule } from './bookings/bookings.module.js';
 import { HorsesModule } from './horses/horses.module.js';
 import { StaffCustomersController } from './customers/staff-customers.controller.js';
 import { StaffDashboardController } from './dashboard/staff-dashboard.controller.js';
+import { PaymentsModule } from './payments/payments.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +26,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     DatabaseModule,
     AuthModule,
     BookingsModule,
+    PaymentsModule,
     HorsesModule,
   ],
   controllers: [

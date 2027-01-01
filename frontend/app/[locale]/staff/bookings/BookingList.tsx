@@ -55,12 +55,27 @@ export default async function BookingList({ payments = false }: { payments?: boo
                 <td role="cell" data-label={valueTitle}>
                   {"service_name_ar" in row
                     ? <bdi>{locale === "ar" ? row.service_name_ar : row.service_name_en}</bdi>
-                    : row.booked_total ?? "—"}
+                    : row.booked_amount_halalas
+                      ? format.number(Number(row.booked_amount_halalas) / 100, {
+                          style: "currency",
+                          currency: "SAR",
+                        })
+                      : row.booked_total ?? "—"}
                 </td>
                 <td role="cell" data-label={statusTitle}>
+                  {row.requires_staff_payment_review && (
+                    <strong className="block text-amber-800">{t("paymentReviewRequired")}</strong>
+                  )}
                   {"status_label" in row
                     ? row.status_label?.[locale] || row.status
-                    : row.payment_label?.[locale] || row.payment_status || "—"}
+                    : <>
+                        {row.payment_label?.[locale] || row.payment_status || "—"}
+                        {payments && row.payment_status === "paid" && (
+                          <span className="mt-1 block text-sm">
+                            {t(`invoiceStatuses.${row.invoice_status || "missing"}` as never)}
+                          </span>
+                        )}
+                      </>}
                 </td>
                 <td role="cell" data-label={t("created")}>
                   {format.dateTime(new Date(row.created_at), { dateStyle: "medium", timeZone: "UTC" })}
