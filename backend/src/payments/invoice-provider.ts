@@ -44,5 +44,3 @@ export class FakeInvoiceProvider implements InvoiceProvider {
     return { ...invoice };
   }
 }
-
-\n
